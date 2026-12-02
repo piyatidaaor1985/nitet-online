@@ -7,7 +7,7 @@
 <meta name="description" content="ห้องนิเทศก์ออนไลน์ ศน.ปิยะธิดา ช่างประเสริฐ ศึกษานิเทศก์ชำนาญการพิเศษ สพป.สุรินทร์ เขต 1">
 <script>
 /* ===== ตั้งค่าที่เดียว: ลิงก์ Web app ของ Apps Script (ลงท้ายด้วย /exec) อยู่ระหว่างเครื่องหมาย ' ' ===== */
-window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbzmt5OZAoZJHTtE0QvziRNTocrjXp8MJY0wvtwi6VGTqc1Y63m5p4IyWSXy2SY4LY2bZA/exec';
+window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbz3NbAFHM94_UvFW9oP62y1_fCZi42VuHO4VWUSN2hdGLYqVX0YQVbItRR8ZeNA3cu_tg/exec';
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -312,6 +312,8 @@ td input{padding:7px 9px;border-radius:8px}
 .alb .cv img{width:100%;height:100%;object-fit:cover}
 .alb div.in{padding:10px 14px}
 .rtgrid .rowtools button.clr{border-color:#E9B4B3;background:#fff;color:var(--err)}
+.rtgrid .rowtools button.del{border-color:#E9B4B3;background:#fff;color:var(--err);padding:4px 7px;display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.rtgrid .rowtools button.del:hover{background:#FDECEC}
 .chip small{font-weight:400;opacity:.8}
 fieldset>.grid,fieldset>div{clear:both}
 .fl{position:relative}
@@ -455,6 +457,13 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
 #reportDoc .pg table.fm{font-size:13.5pt;margin-top:4px}
 #reportDoc .pg table.fm td,#reportDoc .pg table.fm th{padding:1px 4px}
 #reportDoc .pg .sign{margin-top:16px}
+/* ----- ลบนักเรียนรายคน ----- */
+.mglist{margin-top:10px;max-height:240px;overflow:auto;border:1px solid var(--line,#EED3DF);border-radius:12px;padding:4px}
+.mglist label{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:400;margin:0}
+.mglist label:hover{background:#FFF1F6}
+.mglist input{width:20px;height:20px;flex:0 0 auto;margin:0}
+.mglist .no{min-width:2.2em;color:var(--muted);text-align:right}
+.mglist small{margin-left:auto;color:var(--muted)}
 /* ----- ครูผู้ประเมิน ----- */
 .evalbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:-6px 0 14px;padding:10px 14px;border-radius:14px;background:#F4FBF9;border:1px solid #BFE6DE}
 .evalbar:empty{display:none}
@@ -927,7 +936,7 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
         <button class="btn ok sm" onclick="downloadScoreSheet()">ดาวน์โหลดแบบบันทึก</button>
         <button class="btn primary sm" onclick="$('scFile').click()">นำเข้าคะแนน</button>
         <input type="file" id="scFile" accept=".xlsx,.xls" class="hide" onchange="importScores(this)"></div>
-      <button class="btn danger sm" onclick="openManage()">ล้าง / ลบข้อมูล</button>
+      <button class="btn danger sm" onclick="openManage()">ลบนักเรียน / ล้างผล</button>
     </div>
     <div class="tabs" id="enExams" role="tablist" style="margin:4px 0 12px;flex-wrap:wrap"></div>
     <div id="enWarn"></div>
@@ -1146,11 +1155,14 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
 </div></dialog>
 
 <dialog id="dManage"><div>
-  <h3 style="margin-top:0">ล้าง / ลบข้อมูล ห้อง <span id="mgRoom"></span></h3>
-  <p style="margin:0 0 14px;color:var(--muted)">ใช้เมื่อกรอกผิดหรือนำเข้ารายชื่อผิด ข้อมูลที่ลบแล้วกู้คืนไม่ได้ ระบบจะให้พิมพ์ชื่อห้องเพื่อยืนยันก่อนทุกครั้ง</p>
-  <div class="card" style="margin-bottom:10px"><b>ล้างผลการสอบครั้งที่ <span id="mgRound"></span> ทั้งห้อง</b><br><span style="color:var(--muted);font-size:15px">ลบเฉพาะผลที่บันทึกในครั้งนี้ รายชื่อนักเรียนยังอยู่ กรอกใหม่ได้ทันที</span><br><button class="btn soft" style="margin-top:8px" onclick="clearRoomResults()">ล้างผลทั้งห้อง</button></div>
+  <h3 style="margin-top:0">ลบนักเรียน / ล้างผล ห้อง <span id="mgRoom"></span></h3>
+  <p style="margin:0 0 14px;color:var(--muted)">ข้อมูลที่ลบแล้วกู้คืนไม่ได้ ระบบจะถามยืนยันก่อนทุกครั้ง</p>
+  <div class="card" style="margin-bottom:10px;border-color:#E9B4B3"><b style="color:var(--err)">ลบนักเรียนรายคน</b><br><span style="color:var(--muted);font-size:15px">เช่น นักเรียนย้ายโรงเรียน หรือรายชื่อที่ใส่ไว้ทดลองระบบ เลือกได้หลายคน ผลการสอบทุกครั้งของคนที่ลบจะหายไปด้วย</span>
+    <div class="mglist" id="mgList"></div>
+    <button class="btn danger" id="bMgDel" style="margin-top:8px" onclick="deleteSelStudents()" disabled>ลบนักเรียนที่เลือก</button></div>
+  <div class="card" id="mgClear" style="margin-bottom:10px"><b>ล้างผลการสอบครั้งที่ <span id="mgRound"></span> ทั้งห้อง</b><br><span style="color:var(--muted);font-size:15px">ลบเฉพาะผลที่บันทึกในครั้งนี้ รายชื่อนักเรียนยังอยู่ กรอกใหม่ได้ทันที</span><br><button class="btn soft" style="margin-top:8px" onclick="clearRoomResults()">ล้างผลทั้งห้อง</button></div>
   <div class="card" style="border-color:#E9B4B3"><b style="color:var(--err)">ลบรายชื่อนักเรียนทั้งห้อง (<span id="mgCount"></span> คน)</b><br><span style="color:var(--muted);font-size:15px">ลบรายชื่อและผลการสอบทุกครั้งของห้องนี้ ใช้เมื่อนำเข้าไฟล์ผิด แล้วนำเข้าใหม่</span><br><button class="btn danger" style="margin-top:8px" onclick="deleteRoomStudents()">ลบรายชื่อทั้งห้อง</button></div>
-  <p style="margin:12px 0 0;font-size:14.5px;color:var(--muted)">ลบหรือล้างผลทีละคน: กดชื่อนักเรียนในตาราง หรือกดปุ่ม "ล้างผล" ท้ายแถว</p>
+  <p style="margin:12px 0 0;font-size:14.5px;color:var(--muted)">แก้ชื่อ เลขที่ หรือย้ายห้อง: กดชื่อนักเรียนในตาราง</p>
   <div class="actions" style="margin-top:14px"><button type="button" class="btn soft" onclick="dManage.close()">ปิด</button></div>
   <div id="mMg"></div>
 </div></dialog>
@@ -1951,7 +1963,7 @@ function renderGrid(){
       <td><input type="checkbox" ${lock ? 'disabled' : ''} ${r.absent ? 'checked' : ''} aria-label="${esc(s.name)} ขาดสอบ" onchange="setAbsent('${s.id}',this.checked)" style="width:20px;height:20px;accent-color:var(--pink)"></td>
       ${cells.join('')}<td class="sum">${r.absent ? '–' : c.p1}</td>${X.p2 ? `<td class="sum">${r.absent ? '–' : c.p2}</td>` : ''}<td class="sum"><b>${r.absent || !c.complete ? '–' : pctTxt(c.pct)}</b></td>
       <td class="sum">${r.absent ? 'ขาดสอบ' : c.complete ? '<span class="tag-ok">ครบ</span>' : c.started ? '<span class="tag-part">ยังไม่ครบ</span>' : '–'}</td>
-      ${!lock ? `<td class="rowtools">${P1 && !r.absent ? `<button type="button" onclick="fillRow('${s.id}',1)">✓ ทั้งแถว</button><button type="button" onclick="fillRow('${s.id}',0)">ที่เหลือ ✗</button>` : ''}${c.started ? `<button type="button" class="clr" onclick="clearRow('${s.id}')">ล้างผล</button>` : ''}</td>` : ''}</tr>`;
+      ${!lock ? `<td class="rowtools">${P1 && !r.absent ? `<button type="button" onclick="fillRow('${s.id}',1)">✓ ทั้งแถว</button><button type="button" onclick="fillRow('${s.id}',0)">ที่เหลือ ✗</button>` : ''}${c.started ? `<button type="button" class="clr" onclick="clearRow('${s.id}')">ล้างผล</button>` : ''}<button type="button" class="del" onclick="delRow('${s.id}')" title="ลบนักเรียนคนนี้" aria-label="ลบ ${esc(s.name)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></td>` : ''}</tr>`;
   });
   if (!list.length) h += `<tr><td colspan="${W + (X.p2 ? 8 : 7)}" style="padding:24px;color:var(--muted);text-align:left">${EN.room ? 'ยังไม่มีนักเรียนในห้องนี้' : 'ยังไม่มีรายชื่อนักเรียน'} ดาวน์โหลดไฟล์ตัวอย่าง กรอกรายชื่อ แล้วกด "นำเข้ารายชื่อจาก Excel" หรือกด "+ เพิ่มนักเรียนทีละคน"</td></tr>`;
   h += '</tbody>';
@@ -2013,10 +2025,22 @@ async function clearRow(id){
   } catch(e){ toast(e.message); }
 }
 function openManage(){
-  if (!EN.data || enLocked()) return toast('ครั้งนี้ปิดการบันทึกแล้ว');
+  if (!EN.data) return;
   if (!EN.room || !enStudents().length) return toast('ยังไม่มีนักเรียนในห้องนี้');
+  $('mgClear').hidden = enLocked();
   $('mgRoom').textContent = EN.room; $('mgRound').textContent = EN.round; $('mgCount').textContent = enStudents().length;
-  msg('mMg'); $('dManage').showModal();
+  $('mgList').innerHTML = enStudents().map(s => `<label><input type="checkbox" value="${esc(s.id)}" onchange="mgSel()"><span class="no">${s.no}</span><span>${esc(s.name)}</span>${EN.data.results[s.id] ? '<small>มีผลสอบ</small>' : ''}</label>`).join('');
+  mgSel(); msg('mMg'); $('dManage').showModal();
+}
+function mgPicked(){ return [...$('mgList').querySelectorAll('input:checked')].map(i => i.value); }
+function mgSel(){ const n = mgPicked().length, b = $('bMgDel'); b.disabled = !n; b.textContent = n ? `ลบนักเรียนที่เลือก (${n} คน)` : 'ลบนักเรียนที่เลือก'; }
+async function deleteSelStudents(){
+  const ids = mgPicked(); if (!ids.length) return;
+  const names = ids.map(id => { const s = EN.data.students.find(x => x.id === id); return `เลขที่ ${s.no} ${s.name}`; });
+  if (!confirm(`ลบนักเรียน ${ids.length} คน ออกจากห้อง ${EN.room}\n\n${names.slice(0, 15).join('\n')}${names.length > 15 ? '\n…' : ''}\n\nผลการสอบทุกครั้งของนักเรียนเหล่านี้จะถูกลบด้วย กู้คืนไม่ได้`)) return;
+  busy('bMgDel', true, 'กำลังลบ…');
+  try { const n = await api('schoolDeleteStudents', store.get(), ids); $('dManage').close(); toast(`ลบนักเรียนแล้ว ${n} คน`); ids.forEach(id => EN.dirty.delete(id)); await loadEntry(); }
+  catch(e){ msg('mMg', e.message); busy('bMgDel', false); mgSel(); }
 }
 async function clearRoomResults(){
   const ids = enStudents().map(x => x.id);
@@ -2029,6 +2053,16 @@ async function deleteRoomStudents(){
   if (prompt(`ลบรายชื่อนักเรียนทั้งห้อง ${EN.room} (${ids.length} คน) และผลการสอบทุกครั้ง\nพิมพ์ชื่อห้อง "${EN.room}" เพื่อยืนยัน`) !== EN.room) return msg('mMg', 'ยกเลิก: ชื่อห้องไม่ตรง');
   try { const n = await api('schoolDeleteStudents', store.get(), ids); $('dManage').close(); toast(`ลบรายชื่อแล้ว ${n} คน`); EN.dirty.clear(); EN.room = ''; await loadEntry(); }
   catch(e){ msg('mMg', e.message); }
+}
+async function delRow(id){
+  const s = EN.data.students.find(x => x.id === id); if (!s) return;
+  if (!confirm(`ลบ ${s.name} (ห้อง ${s.room} เลขที่ ${s.no}) ออกจากรายชื่อ?\nเช่น ย้ายโรงเรียน หรือใส่ไว้ทดลอง ผลการสอบทุกครั้งของคนนี้จะถูกลบด้วย กู้คืนไม่ได้`)) return;
+  try {
+    await api('schoolDeleteStudent', store.get(), id);
+    EN.data.students = EN.data.students.filter(x => x.id !== id); delete EN.data.results[id]; delete EN.rows[id]; EN.dirty.delete(id);
+    if (!EN.data.students.some(x => x.room === EN.room)) EN.room = enRooms()[0] || '';
+    renderEntry(); toast(`ลบ ${s.name} แล้ว`);
+  } catch(e){ toast(e.message); }
 }
 async function clearOneFromEdit(){ $('dEditStu').close(); await clearRow(ES_ID); }
 
@@ -2220,7 +2254,8 @@ async function saveEditStu(e){
   busy('bEs', false);
 }
 async function deleteStu(){
-  if (!confirm('ลบนักเรียนคนนี้และผลการสอบทุกครั้งของนักเรียนคนนี้?')) return;
+  const s = EN.data.students.find(x => x.id === ES_ID) || {};
+  if (!confirm(`ลบ ${s.name || 'นักเรียนคนนี้'} (ห้อง ${s.room || ''} เลขที่ ${s.no || ''}) และผลการสอบทุกครั้ง?\nใช้กรณีย้ายโรงเรียนหรือใส่ไว้ทดลอง กู้คืนไม่ได้`)) return;
   try { await api('schoolDeleteStudent', store.get(), ES_ID); $('dEditStu').close(); toast('ลบแล้ว'); EN.dirty.delete(ES_ID); await loadEntry(); }
   catch(err){ msg('mEs', err.message); }
 }
