@@ -7,7 +7,7 @@
 <meta name="description" content="ห้องนิเทศก์ออนไลน์ ศน.ปิยะธิดา ช่างประเสริฐ ศึกษานิเทศก์ชำนาญการพิเศษ สพป.สุรินทร์ เขต 1">
 <script>
 /* ===== ตั้งค่าที่เดียว: ลิงก์ Web app ของ Apps Script (ลงท้ายด้วย /exec) อยู่ระหว่างเครื่องหมาย ' ' ===== */
-window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbz3NbAFHM94_UvFW9oP62y1_fCZi42VuHO4VWUSN2hdGLYqVX0YQVbItRR8ZeNA3cu_tg/exec';
+window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbzQufKnY-5dkpeqA45FePHhAFj3tncLG93QaYpmWd59yUXSESPi5QocbL9xZWPS3F8oJA/exec';
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -457,6 +457,17 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
 #reportDoc .pg table.fm{font-size:13.5pt;margin-top:4px}
 #reportDoc .pg table.fm td,#reportDoc .pg table.fm th{padding:1px 4px}
 #reportDoc .pg .sign{margin-top:16px}
+/* ----- ไฟล์ข้อสอบให้ดาวน์โหลด ----- */
+.dlbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 16px}
+.dlbar:empty{display:none}
+.dlbar small{color:var(--muted)}
+.frow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 0;border-top:1px solid #EEE6F6}
+.frow>b{flex:0 0 130px}.frow>span{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+/* ----- อัปโหลดข้อสอบ Word ----- */
+.docup{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:14px 16px;border-radius:16px;background:#F3EEFF;border:1px dashed #B9A6F2}
+.docup>div{flex:1 1 300px;line-height:1.5}
+.docup small{color:var(--muted);font-size:14px}
+#rtP2Edit textarea{min-height:58px;font-size:15px}
 /* ----- ลบนักเรียนรายคน ----- */
 .mglist{margin-top:10px;max-height:240px;overflow:auto;border:1px solid var(--line,#EED3DF);border-radius:12px;padding:4px}
 .mglist label{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:400;margin:0}
@@ -611,6 +622,9 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
       </div>
     </div>
     <div class="actions noprint" id="rtActions" style="margin-bottom:16px"></div>
+    <div class="tabs noprint" id="rtRounds" role="tablist" style="margin:0 0 14px;flex-wrap:wrap"></div>
+    <div class="dlbar noprint" id="rtFiles"></div>
+    <div id="rtComp" class="hide"></div>
     <div id="rtGuideEx" class="hide">
       <div class="card soft-bg" style="border:none">
         <h3 style="margin:0 0 8px;font-size:20px">ขั้นตอนการสอบและบันทึกผล</h3>
@@ -861,12 +875,30 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
       <div class="card">
         <div class="tabs" id="arExams" role="tablist" style="margin:0 0 14px;flex-wrap:wrap"></div>
         <div class="row" style="align-items:center"><h3 style="margin:0;flex:1 1 260px">ข้อสอบ <span class="exl">Pre RT ป.1</span></h3><label class="grp" style="display:flex;gap:8px;align-items:center;flex:0 0 auto;font-weight:600">ชุดข้อสอบ <select id="rtSetSel" style="width:auto" onchange="loadRTEdit()"><option value="1">ชุดที่ 1</option><option value="2">ชุดที่ 2</option><option value="3">ชุดที่ 3</option><option value="4">ชุดที่ 4</option></select></label></div>
+        <div class="docup" id="rtDocBox">
+          <div><b>อัปโหลดไฟล์ Word ให้ระบบใส่ข้อสอบให้</b><br><small>เลือกไฟล์ .docx ของข้อสอบ (แนะนำ <b>ฉบับกรรมการ</b> เพราะมีเฉลย คำอ่าน และแนวคำตอบ) ระบบจะอ่านแล้วเติมตารางด้านล่างให้ตรวจก่อนกดบันทึก</small></div>
+          <label class="btn primary" style="flex:0 0 auto;cursor:pointer">เลือกไฟล์ Word<input type="file" id="rtDocx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden onchange="importExamDocx(this)"></label>
+        </div>
+        <div id="rtDocMsg"></div>
+        <div class="row hide" id="rtKindBox" style="align-items:center;margin:0 0 12px"><label for="rtKind" style="flex:0 0 auto;margin:0;font-weight:600">รูปแบบชุดนี้</label>
+          <select id="rtKind" style="flex:0 1 320px" onchange="rtKindChange()"><option value="oral">การอ่านออกเสียง (อ่านคำ + อ่านข้อความ 10 ประโยค)</option><option value="comp">การอ่านรู้เรื่อง (ตอบรายข้อ + เขียนเล่าเรื่อง)</option></select></div>
         <p class="sub" id="rtEditSub" style="margin:0 0 12px">แก้คำ คำอ่าน หรือลักษณะคำ แล้วกดบันทึก หน้าห้อง RT จะเปลี่ยนทันที</p>
         <div class="row hide" id="rtGen" style="align-items:center;margin-bottom:12px"><span style="flex:0 0 auto;font-weight:600">สร้างตารางข้อสอบ</span><input id="rtGenN" type="number" min="1" max="100" placeholder="จำนวนข้อ" style="flex:0 1 140px"><button type="button" class="btn soft" style="flex:0 0 auto" onclick="rtGenRows()">สร้าง</button><span style="flex:1 1 220px;font-size:14px;color:var(--muted)">ใส่เฉพาะเฉลยและตัวชี้วัดก็พอ เนื้อหาข้อสอบไม่บังคับ</span></div>
         <div class="scroll"><table><thead><tr id="rtEditHead"><th>ข้อ</th><th>คำ</th><th>อ่านว่า</th><th>ลักษณะคำ</th><th></th></tr></thead><tbody id="rtEdit"></tbody></table></div>
         <button class="btn soft sm" style="margin-top:10px" id="bRtAdd" onclick="rtAddRow()">+ เพิ่มคำ</button>
         <div id="rtPassBox"><label for="rtPass" style="margin-top:18px">ตอนที่ 2 ข้อความ</label>
         <textarea id="rtPass"></textarea></div>
+        <div id="rtP2Box" class="hide" style="margin-top:18px">
+          <div class="row" style="align-items:center;margin-bottom:8px"><b style="flex:1 1 260px;font-size:17px">ตอนที่ 2 เขียนเล่าเรื่องจากภาพ (แนวคำตอบ)</b>
+            <label for="rtP2Max" style="flex:0 0 auto;margin:0">คะแนนเต็มข้อละ</label><input id="rtP2Max" type="number" min="1" max="9" value="2" style="flex:0 0 80px"></div>
+          <div class="scroll"><table><thead><tr><th>ข้อ</th><th>แนวคำตอบ (คะแนนเต็ม)</th><th>ตัวอย่างคำตอบได้บางส่วน</th><th>คำตอบอื่นที่ยอมรับ</th><th></th></tr></thead><tbody id="rtP2Edit"></tbody></table></div>
+          <button class="btn soft sm" style="margin-top:10px" onclick="RTP2.push({answer:'',partial:'',note:''});renderP2Edit()">+ เพิ่มข้อตอนที่ 2</button>
+        </div>
+        <div class="card" id="rtFilesBox" style="margin-top:18px;background:#FBF8FF">
+          <b style="font-size:17px">ไฟล์ข้อสอบให้ครูดาวน์โหลด (ชุดนี้)</b>
+          <p style="margin:2px 0 10px;font-size:14.5px;color:var(--muted)">แนบไฟล์ Word หรือ PDF ฉบับเต็ม (มีรูปภาพ) แสดงเป็นปุ่มดาวน์โหลดในห้อง Pre RT ฉบับกรรมการดาวน์โหลดได้เฉพาะโรงเรียนและ ศน. ที่เข้าสู่ระบบ ไฟล์ Word ที่อัปโหลดด้านบนจะแนบให้เองเมื่อกดบันทึกข้อสอบ</p>
+          <div id="rtFileRows"></div>
+        </div>
         <button class="btn primary" id="bRT" style="margin-top:14px" onclick="saveRT()">บันทึกข้อสอบ</button>
         <div id="mRT"></div>
       </div>
@@ -1217,7 +1249,15 @@ const EXF = {
   on9: { id:'on9', label:'Pre O-NET ม.3', name:'Pre O-NET', grade:'ม.3', p2:false, unit:'ข้อ', ok:'ตอบถูก', no:'ตอบผิด', cat:'ตัวชี้วัด', tag:'PreONET_ม3', room:'on9', full:'วิชาภาษาไทย Pre O-NET ม.3' }
 };
 function XM(){ return EXF[EX]; }
-function P2of(r){ return r && r.exam && r.exam.p2 === false ? 0 : 30; }
+/** รูปแบบตอนที่ 2 ของแบบทดสอบในครั้งนั้น (อ่านออกเสียง: 10 ประโยค × 3  อ่านรู้เรื่อง: 5 ข้อ × 2) */
+function shp(e){
+  const B = EXF[(e && e.id) || EX] || XM(); e = e || B;
+  const p2 = e.p2 === undefined ? !!B.p2 : !!e.p2, n = p2 ? (e.p2n || 10) : 0, mx = p2 ? (e.p2max == null ? 3 : e.p2max) : 0, comp = e.kind === 'comp';
+  return { p2, n, mx, P2: n * mx, comp, kind: e.kind || (p2 ? 'oral' : 'mc'), u2: e.p2Unit || 'ประโยค', n1: e.p1Name || 'การอ่านคำ', n2: e.p2Name || 'การอ่านข้อความ',
+    lv: e.lv || ['ปรับปรุง', 'พอใช้', 'ดี', 'ดีมาก'], unit: comp ? 'ข้อ' : B.unit, ok: comp ? 'ถูก' : B.ok, no: comp ? 'ผิด' : B.no,
+    kindName: e.kindName || 'การอ่านออกเสียง', full: e.full || B.full, levels: Array.from({ length: mx + 1 }, (_, i) => mx - i) };
+}
+function P2of(r){ return r && r.exam ? shp(r.exam).P2 : 30; }
 function exLabels(){ document.querySelectorAll('.exl').forEach(e => e.textContent = XM().label); document.querySelectorAll('.exf').forEach(e => e.textContent = XM().full); }
 function exTabs(id, fn){ const el = $(id); if (!el) return; el.innerHTML = Object.values(EXF).map(e => `<button role="tab" type="button" class="${e.id === EX ? 'on' : ''}" onclick="${fn}('${e.id}')">${e.label}</button>`).join(''); }
 /* แปลคำศัพท์ของ RT (อ่านคำ) เป็นของแบบทดสอบรายข้อ (ถูก/ผิด) */
@@ -1244,7 +1284,20 @@ function postEx(root, r){
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { const t = trx(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
 }
+/* คำศัพท์ของชุดอ่านรู้เรื่อง (Pre RT แบบที่ 2) */
+const TRC = [['อ่านได้ครบ', 'ตอบถูกครบ'], [/ครบ (\d+) คำ/g, 'ครบ $1 ข้อ'], ['อ่านครบทุกคำ', 'ตอบถูกทุกข้อ'], ['5 คำที่อ่านได้น้อยที่สุด', '5 ข้อที่ตอบถูกน้อยที่สุด'],
+  ['คำที่ควรเร่งสอนซ่อมเสริม', 'ข้อที่ควรเร่งสอนซ่อมเสริม'], ['คำที่ต้องแก้ไข', 'ข้อที่ต้องแก้ไข'], ['ผลการอ่านรายคน รายคำ', 'ผลรายคน รายข้อ'], ['ผลการอ่านรายคำ', 'ผลรายข้อ'],
+  ['ตอนที่ 1 อ่านคำ', 'ตอนที่ 1 อ่านรู้เรื่องคำ'], ['ตอนที่ 2 อ่านข้อความ', 'ตอนที่ 2 เขียนเล่าเรื่องจากภาพ'], ['(สัดส่วนประโยค)', '(สัดส่วนระดับคะแนน)'],
+  ['อ่านไม่ได้', 'ตอบผิด'], ['อ่านได้', 'ตอบถูก'], ['ลักษณะคำ', 'ตัวชี้วัด'], ['การอ่านออกเสียง', 'การอ่านรู้เรื่อง'], ['รายคำ', 'รายข้อ'], ['ดูคำในตารางที่', 'ดูข้อในตารางที่'], ['ตอนที่ 1 ยังไม่ครบ 20 คำ', 'ตอนที่ 1 ยังไม่ครบ']];
+function isComp(r){ return !!(r && r.exam && r.exam.kind === 'comp'); }
+function cx(t, r){ if (!isComp(r)) return t; t = String(t); TRC.forEach(([a, b]) => { t = typeof a === 'string' ? t.split(a).join(b) : t.replace(a, b); }); return t; }
 function exDoc(m, r){
+  if (isComp(r)) {
+    const c = v => typeof v === 'string' ? cx(v, r) : v;
+    m.head = m.head.map(c); m.summary = m.summary.map(x => x.map(c));
+    m.tables.forEach(t => { t.title = c(t.title); t.head = t.head.map(c); t.rows = t.rows.map(row => Array.isArray(row) ? row.map(c) : row); });
+    return m;
+  }
   if (!r || !r.exam || r.exam.p2) return m;
   m.head = m.head.map(trx);
   m.summary = m.summary.filter(x => !/ตอนที่ 2/.test(x[0])).map(x => [trx(String(x[0])), x[1]]);
@@ -1434,28 +1487,65 @@ function enter(p){
 }
 
 /* ---------- ห้อง RT ---------- */
-async function loadRT(force){
-  if (RT && RT._ex === EX && !force) return renderRT();
-  try { RT = await api('getRT', 1, EX); RT._ex = EX; renderRT(); } catch(e){ $('rtTable').innerHTML = `<tr><td colspan="4">${esc(e.message)}</td></tr>`; }
+let RTR = 0;
+async function loadRT(force, round){
+  if (round) RTR = round;
+  if (RT && RT._ex === EX && RT.round === RTR && RT._auth === !!ME && !force) return renderRT();
+  try { RT = await api('getRTRound', RTR || 1, EX, store.get() || null); RT._ex = EX; RT._auth = !!ME;
+    if (!RTR) { RTR = 1; }
+    renderRT(); } catch(e){ $('rtTable').innerHTML = `<tr><td colspan="4">${esc(e.message)}</td></tr>`; }
+}
+function rtRoundTabs(){
+  const X = XM(), rs = RT.rounds || [];
+  $('rtRounds').innerHTML = rs.map(x => `<button role="tab" type="button" class="${x.round === RT.round ? 'on' : ''}" onclick="loadRT(false,${x.round})">ครั้งที่ ${x.round}${X.id === 'rt1' ? ` · ${x.kind === 'comp' ? 'อ่านรู้เรื่อง' : 'อ่านออกเสียง'}` : ''} <small style="opacity:.75">(ชุดที่ ${x.set})</small></button>`).join('');
+  const fs = RT.files || [], st = fs.find(f => f.role === 'student'), cm = fs.find(f => f.role === 'committee');
+  $('rtFiles').innerHTML = !fs.length ? (RT.kind === 'comp' ? '<small>ไฟล์ข้อสอบฉบับเต็ม (มีรูปภาพ) รอ ศน. แนบในระบบ</small>' : '')
+    : `<b>ดาวน์โหลดข้อสอบชุดที่ ${RT.setNo}</b>${st ? `<a class="btn primary sm" href="${esc(st.download)}" target="_blank" rel="noopener">⬇ ฉบับนักเรียน</a>` : ''}${cm ? `<a class="btn soft sm" href="${esc(cm.download)}" target="_blank" rel="noopener">⬇ ฉบับกรรมการ (เฉลย)</a>` : ME ? '' : '<small>เข้าสู่ระบบเพื่อดาวน์โหลดฉบับกรรมการ</small>'}`;
 }
 function renderRT(){
-  const X = XM();
+  const X = XM(), C = RT.kind === 'comp';
+  rtRoundTabs();
+  $('rtComp').classList.toggle('hide', !C);
+  if (C) { ['rtGuide', 'rtStudent', 'rtGuideEx', 'rtTabs'].forEach(id => $(id).classList.add('hide')); return renderComp(); }
   $('rtGuideEx').classList.toggle('hide', X.p2); $('rtTabs').classList.toggle('hide', !X.p2);
   if (!X.p2) { rtTab('guide'); $('rtGuide').classList.add('hide');
     document.querySelectorAll('.exg').forEach(e => e.textContent = X.grade);
     const n = RT.words.length;
-    $('rtSub').textContent = n ? `${X.full.replace(/ (Pre|ป\.|ม\.).*$/, '')}  ${n} ข้อ  คะแนนเต็ม ${n}` : 'กำลังเตรียมข้อสอบ';
+    $('rtSub').textContent = n ? `${X.full.replace(/ (Pre|ป\.|ม\.).*$/, '')}  ครั้งที่ ${RT.round} ชุดที่ ${RT.setNo}  ${n} ข้อ  คะแนนเต็ม ${n}` : 'กำลังเตรียมข้อสอบ';
     $('rtExBody').innerHTML = !n ? `<div class="empty" style="padding:30px 20px"><b style="font-size:20px">ยังไม่มีข้อสอบ</b><br>รอ ศน. ใส่ข้อสอบในระบบ ระหว่างนี้โรงเรียนนำเข้ารายชื่อนักเรียน${esc(X.grade)}ไว้ก่อนได้</div>`
       : `<h3 style="margin:0 0 10px;font-size:20px">รายการข้อสอบและตัวชี้วัด</h3><div class="scroll card" style="padding:8px 16px"><table><thead><tr><th>ข้อ</th><th>เนื้อหา / ข้อสอบ</th><th>ตัวชี้วัด</th>${ME ? '<th>เฉลย</th>' : ''}</tr></thead><tbody>${RT.words.map(w => `<tr><td>${w.no}</td><td style="text-align:left">${esc(w.text)}</td><td>${esc(w.category)}</td>${ME ? `<td>${esc(w.reading)}</td>` : ''}</tr>`).join('')}</tbody></table></div>${ME ? '' : '<p style="font-size:14px;color:var(--muted)">เฉลยแสดงเมื่อเข้าสู่ระบบ</p>'}`;
     return; }
-  $('rtGuide').classList.toggle('hide', !$('tbGuide').classList.contains('on'));
-  $('rtSub').textContent = 'การอ่านออกเสียง ชุดที่ 1 คะแนนเต็ม ' + (RT.words.length + 30);
+  $('rtGuide').classList.toggle('hide', !$('tbGuide').classList.contains('on')); $('rtStudent').classList.toggle('hide', $('tbGuide').classList.contains('on'));
+  if (!RT.words.length) { $('rtSub').textContent = `การอ่านออกเสียง ครั้งที่ ${RT.round} ชุดที่ ${RT.setNo} ยังไม่มีข้อสอบ`; }
+  else $('rtSub').textContent = `การอ่านออกเสียง ครั้งที่ ${RT.round} ชุดที่ ${RT.setNo} คะแนนเต็ม ` + (RT.words.length + 30);
   $('rtTable').innerHTML = RT.words.map(w => `<tr><td>${w.no}</td><td style="font-size:20px;font-weight:600">${esc(w.text)}</td><td>${esc(w.reading)}</td><td>${esc(w.category)}</td></tr>`).join('');
   $('rtWords').innerHTML = RT.words.map(w => `<div class="word"><small>ข้อ ${w.no}</small><b>${esc(w.text)}</b></div>`).join('');
   $('rtPassage').textContent = RT.passage;
-  $('printArea').innerHTML = `<h2>แบบทดสอบการอ่านออกเสียง Pre RT ป.1 ชุดที่ 1 (ฉบับนักเรียน)</h2><p>สพป.สุรินทร์ เขต 1 ข้อสอบมี 2 ตอน ให้เวลาอ่านภายใน 10 นาที</p>
+  $('printArea').innerHTML = `<h2>แบบทดสอบการอ่านออกเสียง Pre RT ป.1 ชุดที่ ${RT.setNo} (ฉบับนักเรียน)</h2><p>สพป.สุรินทร์ เขต 1 ข้อสอบมี 2 ตอน ให้เวลาอ่านภายใน 10 นาที</p>
     <h3>ตอนที่ 1 การอ่านคำ</h3><div class="words">${RT.words.map(w => `<div class="word">${w.no}. ${esc(w.text)}</div>`).join('')}</div>
     <h3>ตอนที่ 2 การอ่านข้อความ</h3><p style="line-height:2">${esc(RT.passage)}</p>`;
+}
+/** ห้อง Pre RT: ชุดการอ่านรู้เรื่อง (สอบด้วยกระดาษ มีรูปภาพ) */
+function renderComp(){
+  const W = RT.words.length, n = RT.p2items.length, mx = RT.p2max || 2, full = W + n * mx, lock = RT.locked;
+  $('rtSub').textContent = `การอ่านรู้เรื่อง ครั้งที่ ${RT.round} ชุดที่ ${RT.setNo} คะแนนเต็ม ${full}`;
+  if (!W) { $('rtComp').innerHTML = '<div class="empty" style="padding:30px 20px"><b style="font-size:20px">ยังไม่มีข้อสอบ</b><br>รอ ศน. ใส่ข้อสอบในระบบ</div>'; return; }
+  const lv = Array.from({ length: mx + 1 }, (_, i) => mx - i), lvTxt = { 2: 'สื่อความหมายเป็นประโยคได้ถูกต้อง สอดคล้องกับภาพ และมีใจความครบถ้วน', 1: 'สื่อความเกี่ยวข้องกับภาพได้บางส่วน แต่ยังไม่เป็นประโยคสมบูรณ์ หรือสื่อความได้ไม่ครบ', 0: 'ไม่ตอบ หรือเขียนไม่สามารถสื่อความได้ตามภาพ' };
+  $('rtComp').innerHTML = `<div class="card soft-bg" style="border:none"><h3 style="margin:0 0 8px;font-size:20px">ขั้นตอนการสอบ</h3><ol style="margin:0;padding-left:22px">
+      <li>สอบพร้อมกันทั้งห้อง เวลา 30 นาที ใช้<b>ฉบับนักเรียน</b> (กระดาษ มีรูปภาพ) ดาวน์โหลดได้จากปุ่มด้านบน</li>
+      <li>ตอนที่ 1 ข้อ 1–${W} นักเรียนนำตัวอักษรใต้รูปภาพมาเขียนหน้าคำที่สัมพันธ์กัน ตอบถูกข้อละ 1 คะแนน (${W} คะแนน) ไม่หักคะแนนเพราะเขียนตัวอักษรผิดรูป</li>
+      <li>ตอนที่ 2 ข้อ ${W + 1}–${W + n} เขียนเล่าเรื่องจากภาพด้วยประโยคง่าย ๆ ข้อละ 0–${mx} คะแนน ตามเกณฑ์ด้านล่าง (${n * mx} คะแนน)</li>
+      <li>ตรวจแล้วกด <b>บันทึกผล</b> เลือก <b>ครั้งที่ ${RT.round}</b> กรอกตอนที่ 1 ถูก/ผิด และตอนที่ 2 เลือกคะแนนรายข้อ</li>
+      <li>คะแนนเต็ม ${full} คะแนน ร้อยละ = คะแนนรวม × ${Math.round(100 / full * 100) / 100}</li></ol></div>
+    <h3 style="margin:26px 0 10px;font-size:20px">ตอนที่ 1 การอ่านรู้เรื่องคำ ${lock ? '' : 'และเฉลย'}</h3>
+    <div class="scroll card" style="padding:8px 16px"><table><thead><tr><th>ข้อ</th><th>คำ</th>${lock ? '' : '<th>เฉลย</th>'}<th>ตัวชี้วัด</th></tr></thead><tbody>
+      ${RT.words.map(w => `<tr><td>${w.no}</td><td style="font-size:20px;font-weight:600">${esc(w.text)}</td>${lock ? '' : `<td style="font-size:20px;font-weight:700;color:var(--pink-d)">${esc(w.reading)}</td>`}<td>${esc(w.category)}</td></tr>`).join('')}</tbody></table></div>
+    <h3 style="margin:22px 0 10px;font-size:20px">ตอนที่ 2 การเขียนเล่าเรื่องจากภาพ ${lock ? '' : '(แนวคำตอบ)'}</h3>
+    ${lock ? '<p class="msg" style="margin:0 0 10px">เฉลยและแนวคำตอบแสดงเมื่อโรงเรียนหรือ ศน. เข้าสู่ระบบ</p>' : `<div class="scroll card" style="padding:8px 16px"><table><thead><tr><th>ข้อ</th><th>แนวคำตอบ ${mx} คะแนน</th><th>คำตอบอื่นที่ยอมรับ</th><th>ตัวอย่าง 1 คะแนน</th></tr></thead><tbody>
+      ${RT.p2items.map((x, i) => `<tr><td>${W + i + 1}</td><td style="text-align:left">${esc(x.answer)}</td><td style="text-align:left">${esc(x.note)}</td><td style="text-align:left">${esc(x.partial)}</td></tr>`).join('')}</tbody></table></div>`}
+    <h3 style="margin:22px 0 10px;font-size:20px">เกณฑ์การให้คะแนนการเขียนประโยค</h3>
+    <div class="scroll card" style="padding:8px 16px"><table class="crit"><tbody>${lv.map(v => `<tr><td>${v} คะแนน</td><td>${esc(lvTxt[v] || '')}</td></tr>`).join('')}</tbody></table></div>
+    <p style="font-size:15px;color:var(--muted)">หมายเหตุ พิจารณาความคลาดเคลื่อนด้านการสะกดตามระดับความชัดเจนของการสื่อความ หลีกเลี่ยงตัดสินจากการสะกดอย่างเดียว</p>`;
 }
 function rtTab(t){ $('rtGuide').classList.toggle('hide', t !== 'guide'); $('rtStudent').classList.toggle('hide', t !== 'student'); $('tbGuide').classList.toggle('on', t === 'guide'); $('tbStudent').classList.toggle('on', t === 'student'); }
 function openReader(i){ if (!RT) return; RD = i; $('reader').classList.remove('hide'); showReader(); }
@@ -1787,37 +1877,219 @@ async function deleteContent(id){
   try { await api('adminDeleteContent', store.get(), id); toast('ลบแล้ว'); renderCt(true); } catch(e){ alert(e.message); }
 }
 
-let RTE = [];
+let RTE = [], RTP2 = [], RTK = 'oral', RTDOC = null, RTFILES = [];
+function rtIsComp(){ return EX === 'rt1' && RTK === 'comp'; }
 function arEx(ex){ EX = ex; RT = null; loadRTEdit(); }
 function rtGenRows(){
   const n = +$('rtGenN').value; if (!(n >= 1 && n <= 100)) return toast('ใส่จำนวนข้อ 1–100');
   if (RTE.length && !confirm(`สร้างตาราง ${n} ข้อ (ข้อมูลที่กรอกไว้ ${RTE.length} ข้อจะถูกปรับตามจำนวนใหม่)`)) return;
   RTE = Array.from({ length: n }, (_, i) => RTE[i] || { text: '', reading: '', category: '' }); renderRTEdit();
 }
-async function loadRTEdit(){
+async function loadRTEdit(keepMsg){
   exTabs('arExams', 'arEx'); exLabels();
-  const X = XM();
-  $('rtEditSub').textContent = X.p2 ? 'แก้คำ คำอ่าน หรือลักษณะคำ แล้วกดบันทึก หน้าห้อง RT จะเปลี่ยนทันที'
-    : `เลือกชุด แล้วกำหนดจำนวนข้อ ใส่เฉลยและตัวชี้วัดของแต่ละข้อ กดบันทึก โรงเรียนจะบันทึกผลถูก/ผิดรายข้อได้ทันที (ชุดที่ใช้ในแต่ละครั้ง ตั้งได้ที่แท็บตั้งค่า)`;
-  $('rtGen').classList.toggle('hide', X.p2); $('rtPassBox').classList.toggle('hide', !X.p2);
-  $('bRtAdd').textContent = X.p2 ? '+ เพิ่มคำ' : '+ เพิ่มข้อ';
-  $('rtEditHead').innerHTML = X.p2 ? '<th>ข้อ</th><th>คำ</th><th>อ่านว่า</th><th>ลักษณะคำ</th><th></th>' : '<th>ข้อ</th><th>เนื้อหา / ข้อสอบ (ไม่บังคับ)</th><th>เฉลย</th><th>ตัวชี้วัด</th><th></th>';
-  try { const r = await api('getRT', +$('rtSetSel').value || 1, EX); RTE = r.words.map(w => ({ text: !X.p2 && w.text === 'ข้อ ' + w.no ? '' : w.text, reading:w.reading, category:w.category })); $('rtPass').value = r.passage; $('rtGenN').value = RTE.length || ''; renderRTEdit(); }
+  $('rtDocBox').classList.toggle('hide', EX !== 'rt1'); if (!keepMsg) $('rtDocMsg').innerHTML = '';
+  try { const r = await api('adminGetRT', store.get(), +$('rtSetSel').value || 1, EX), X = XM();
+    RTK = EX === 'rt1' ? (r.kind || 'oral') : 'mc'; if (EX === 'rt1') $('rtKind').value = RTK;
+    RTE = r.words.map(w => ({ text: !X.p2 && w.text === 'ข้อ ' + w.no ? '' : w.text, reading: w.reading, category: w.category }));
+    $('rtPass').value = r.passage || ''; $('rtGenN').value = RTE.length || '';
+    RTP2 = (r.p2items || []).map(x => ({ answer: x.answer || '', partial: x.partial || '', note: x.note || '' })); $('rtP2Max').value = r.p2max || 2;
+    RTFILES = r.files || []; renderSetFiles(); rtLayout(); }
   catch(e){ msg('mRT', e.message); }
+}
+const FROLE = { student: 'ฉบับนักเรียน', committee: 'ฉบับกรรมการ (มีเฉลย)' };
+function renderSetFiles(){
+  $('rtFileRows').innerHTML = Object.keys(FROLE).map(k => { const f = RTFILES.find(x => x.role === k);
+    return `<div class="frow"><b>${FROLE[k]}</b><span>${f ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>` : '<span style="color:var(--muted)">ยังไม่มีไฟล์</span>'}</span>
+      <label class="btn soft sm" style="cursor:pointer">${f ? 'เปลี่ยนไฟล์' : 'แนบไฟล์'}<input type="file" hidden accept=".docx,.doc,.pdf" onchange="uploadSetFile('${k}',this)"></label>
+      ${f ? `<button type="button" class="btn danger sm" onclick="removeSetFile('${k}')">ลบ</button>` : ''}</div>`; }).join('');
+}
+async function uploadSetFile(role, inp, file){
+  const f = file || inp.files[0]; if (inp) inp.value = ''; if (!f) return;
+  if (f.size > 20 * 1024 * 1024) return toast('ไฟล์ใหญ่เกิน 20 MB');
+  const set = +$('rtSetSel').value || 1;
+  try { toast('กำลังอัปโหลด ' + f.name + '…'); await api('adminSetFileUpload', store.get(), set, EX, role, await fileB64(f));
+    RTFILES = (await api('adminGetRT', store.get(), set, EX)).files || []; renderSetFiles(); RT = null; toast('แนบ' + FROLE[role] + 'แล้ว'); return true; }
+  catch(e){ toast(e.message); return false; }
+}
+async function removeSetFile(role){
+  if (!confirm('ลบไฟล์' + FROLE[role] + 'ของชุดนี้?')) return;
+  const set = +$('rtSetSel').value || 1;
+  try { await api('adminSetFileRemove', store.get(), set, EX, role); RTFILES = RTFILES.filter(x => x.role !== role); renderSetFiles(); RT = null; toast('ลบไฟล์แล้ว'); } catch(e){ toast(e.message); }
+}
+function rtKindChange(){ RTK = $('rtKind').value; if (RTK === 'comp' && !RTP2.length) RTP2 = Array.from({ length: 5 }, () => ({ answer: '', partial: '', note: '' })); rtLayout(); }
+function rtLayout(){
+  const X = XM(), C = rtIsComp();
+  $('rtKindBox').classList.toggle('hide', EX !== 'rt1');
+  $('rtEditSub').textContent = C ? 'ตอนที่ 1 ใส่คำและเฉลย (ตัวอักษรใต้ภาพ) ตอนที่ 2 ใส่แนวคำตอบและคะแนนเต็มต่อข้อ แล้วกดบันทึก'
+    : X.p2 ? 'แก้คำ คำอ่าน หรือลักษณะคำ แล้วกดบันทึก หน้าห้อง RT จะเปลี่ยนทันที'
+    : `เลือกชุด แล้วกำหนดจำนวนข้อ ใส่เฉลยและตัวชี้วัดของแต่ละข้อ กดบันทึก โรงเรียนจะบันทึกผลถูก/ผิดรายข้อได้ทันที (ชุดที่ใช้ในแต่ละครั้ง ตั้งได้ที่แท็บตั้งค่า)`;
+  $('rtGen').classList.toggle('hide', X.p2 && !C); $('rtPassBox').classList.toggle('hide', !X.p2 || C); $('rtP2Box').classList.toggle('hide', !C);
+  $('bRtAdd').textContent = X.p2 && !C ? '+ เพิ่มคำ' : '+ เพิ่มข้อ';
+  $('rtEditHead').innerHTML = C ? '<th>ข้อ</th><th>คำ / ข้อสอบ</th><th>เฉลย</th><th>ตัวชี้วัด</th><th></th>'
+    : X.p2 ? '<th>ข้อ</th><th>คำ</th><th>อ่านว่า</th><th>ลักษณะคำ</th><th></th>' : '<th>ข้อ</th><th>เนื้อหา / ข้อสอบ (ไม่บังคับ)</th><th>เฉลย</th><th>ตัวชี้วัด</th><th></th>';
+  renderRTEdit(); renderP2Edit();
 }
 function renderRTEdit(){
+  const X = XM(), C = rtIsComp(), oral = X.p2 && !C;
   $('rtEdit').innerHTML = RTE.map((w, i) => `<tr><td>${i + 1}</td>
-    <td><input value="${esc(w.text)}" oninput="RTE[${i}].text=this.value" aria-label="คำข้อ ${i+1}"></td>
-    <td><input value="${esc(w.reading)}" oninput="RTE[${i}].reading=this.value" aria-label="${XM().p2 ? 'อ่านว่า' : 'เฉลย'} ข้อ ${i+1}" ${XM().p2 ? '' : 'style="max-width:110px"'}></td>
-    <td><input value="${esc(w.category)}" oninput="RTE[${i}].category=this.value" aria-label="${XM().cat} ข้อ ${i+1}" ${XM().p2 ? '' : 'placeholder="เช่น ท 1.1 ป.3/2"'}></td>
+    <td><input value="${esc(w.text)}" oninput="RTE[${i}].text=this.value" aria-label="${oral ? 'คำ' : 'ข้อสอบ'}ข้อ ${i+1}"></td>
+    <td><input value="${esc(w.reading)}" oninput="RTE[${i}].reading=this.value" aria-label="${oral ? 'อ่านว่า' : 'เฉลย'} ข้อ ${i+1}" ${oral ? '' : 'style="max-width:110px"'}></td>
+    <td><input value="${esc(w.category)}" oninput="RTE[${i}].category=this.value" aria-label="${oral ? X.cat : 'ตัวชี้วัด'} ข้อ ${i+1}" ${oral ? '' : 'placeholder="เช่น ท 1.1 ป.1/2"'}></td>
     <td><button class="btn danger sm" onclick="RTE.splice(${i},1);renderRTEdit()" aria-label="ลบข้อ ${i+1}">ลบ</button></td></tr>`).join('');
 }
-function rtAddRow(){ RTE.push({ text:'', reading:'', category:'' }); renderRTEdit(); }
+function renderP2Edit(){
+  const W = RTE.length;
+  $('rtP2Edit').innerHTML = RTP2.map((x, i) => `<tr><td>${W + i + 1}</td>
+    ${['answer', 'partial', 'note'].map(k => `<td><textarea oninput="RTP2[${i}].${k}=this.value" aria-label="ข้อ ${W + i + 1} ${{ answer: 'แนวคำตอบ', partial: 'ตัวอย่างคำตอบได้บางส่วน', note: 'คำตอบอื่นที่ยอมรับ' }[k]}">${esc(x[k])}</textarea></td>`).join('')}
+    <td><button class="btn danger sm" onclick="RTP2.splice(${i},1);renderP2Edit()" aria-label="ลบข้อ ${W + i + 1}">ลบ</button></td></tr>`).join('');
+}
+function rtAddRow(){ RTE.push({ text:'', reading:'', category:'' }); renderRTEdit(); renderP2Edit(); }
 async function saveRT(){
-  msg('mRT'); busy('bRT', true, 'กำลังบันทึก…');
-  try { await api('adminSaveRT', store.get(), RTE, $('rtPass').value, +$('rtSetSel').value || 1, EX); RT = null; META = null; msg('mRT', `บันทึกข้อสอบ ${XM().label} ชุดที่ ${+$('rtSetSel').value || 1} แล้ว (${RTE.length} ${XM().unit})`, 'ok'); }
+  msg('mRT'); const set = +$('rtSetSel').value || 1, C = rtIsComp();
+  if (C && !RTP2.length) return msg('mRT', 'ชุดอ่านรู้เรื่องต้องมีข้อในตอนที่ 2 อย่างน้อย 1 ข้อ');
+  busy('bRT', true, 'กำลังบันทึก…');
+  try {
+    await api('adminSaveRT', store.get(), RTE, $('rtPass').value, set, EX, EX === 'rt1' ? { kind: RTK, p2items: RTP2, p2n: RTP2.length, p2max: +$('rtP2Max').value || 2 } : null);
+    RT = null; META = null;
+    const doc = RTDOC; RTDOC = null; let att = '';
+    if (doc && doc.file && (doc.set || set) === set) att = (await uploadSetFile(doc.committee ? 'committee' : 'student', null, doc.file)) ? `  แนบไฟล์${doc.committee ? 'ฉบับกรรมการ' : 'ฉบับนักเรียน'}ให้ครูดาวน์โหลดแล้ว` : '';
+    const full = RTE.length + (C ? RTP2.length * (+$('rtP2Max').value || 2) : XM().p2 ? 30 : 0);
+    let note = '';
+    try { const c = await api('adminGetRTConfig', store.get(), EX), used = [1, 2, 3, 4].filter(r => +c.sets[r] === set);
+      if (!used.length && confirm(`ยังไม่มีครั้งใดใช้ชุดที่ ${set}\nตั้งให้ "ครั้งที่ ${set}" ใช้ชุดที่ ${set} เลยไหม?\n(ถ้าโรงเรียนบันทึกผลครั้งที่ ${set} ไว้แล้วด้วยชุดเดิม ต้องบันทึกใหม่)`)) {
+        const sets = Object.assign({}, c.sets, { [set]: set });
+        await api('adminSetRTConfig', store.get(), { threshold: c.threshold, sets, open: c.open, years: c.years, year: c.year }, EX); used.push(set); }
+      note = used.length ? `  ใช้กับครั้งที่ ${used.join(', ')}` : '  (ยังไม่มีครั้งใดใช้ชุดนี้ ตั้งได้ที่แท็บตั้งค่า)'; } catch(e){}
+    msg('mRT', `บันทึกข้อสอบ ${XM().label} ชุดที่ ${set} แล้ว (${C ? 'การอ่านรู้เรื่อง ' : ''}${RTE.length} ${C ? 'ข้อ' : XM().unit}${C ? ` + ตอนที่ 2 ${RTP2.length} ข้อ` : ''} คะแนนเต็ม ${full})${note}${att}`, 'ok'); }
   catch(e){ msg('mRT', e.message); }
   busy('bRT', false, 'บันทึกข้อสอบ');
+}
+/* ---------- อ่านข้อสอบจากไฟล์ Word ---------- */
+/* ตัวอ่านไฟล์ Word (.docx) ของแบบทดสอบ: ใช้ใน Js1 และทดสอบใน node */
+async function docxXml(buf){
+  const u8 = new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('ไฟล์นี้ไม่ใช่ไฟล์ Word (.docx)');
+  let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true);
+  for (let i = 0; i < n; i++) {
+    const meth = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), fl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + fl));
+    if (name === 'word/document.xml') {
+      const ds = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), data = u8.subarray(ds, ds + csize);
+      if (meth === 0) return new TextDecoder().decode(data);
+      const st = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return await new Response(st).text();
+    }
+    p += 46 + fl + xl + cl;
+  }
+  throw new Error('ไม่พบเนื้อหาในไฟล์ Word');
+}
+const ARAB = t => String(t).replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
+/** แยกเป็นลำดับบล็อก: {p:'ข้อความ'} หรือ {t:[[cell,...],...]} */
+function docxBlocks(xml){
+  const ent = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const ptext = px => ent((px.match(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>|<w:tab\/>|<w:br\/>/g) || []).map(x => x === '<w:tab/>' ? ' ' : x === '<w:br/>' ? '\n' : x.replace(/<[^>]+>/g, '')).join(''));
+  const body = xml.slice(xml.indexOf('<w:body'));
+  const out = []; let i = 0;
+  const re = /<w:tbl>|<w:p[\s>]/g; let m;
+  while ((m = re.exec(body))) {
+    if (m[0] === '<w:tbl>') {
+      let depth = 0, j = m.index, k;
+      const tre = /<w:tbl>|<\/w:tbl>/g; tre.lastIndex = m.index;
+      while ((k = tre.exec(body))) { depth += k[0] === '<w:tbl>' ? 1 : -1; if (!depth) { j = k.index + 8; break; } }
+      const tx = body.slice(m.index, j);
+      const rows = (tx.match(/<w:tr[\s>][\s\S]*?<\/w:tr>/g) || []).map(tr => (tr.match(/<w:tc>[\s\S]*?<\/w:tc>/g) || []).map(tc => (tc.match(/<w:p[\s>][\s\S]*?<\/w:p>/g) || []).map(ptext).join('\n').trim()));
+      out.push({ t: rows }); re.lastIndex = j;
+    } else {
+      const end = body.indexOf('</w:p>', m.index); if (end < 0) break;
+      const t = ptext(body.slice(m.index, end)).trim(); if (t) out.push({ p: t }); re.lastIndex = end + 6;
+    }
+  }
+  return out;
+}
+/** อ่านแบบทดสอบ Pre RT จากบล็อกของไฟล์ Word: อ่านออกเสียง หรือ อ่านรู้เรื่อง (ฉบับกรรมการให้ผลครบที่สุด) */
+function parseExamDoc(blocks){
+  const N = t => ARAB(t).replace(/ํา/g, 'ำ').replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim();
+  const B = blocks.map(b => b.p !== undefined ? { p: N(b.p) } : { t: b.t.map(r => r.map(N)) });
+  const paras = B.filter(b => b.p !== undefined).map(b => b.p), all = paras.join('\n');
+  const kind = /อ่านรู้เรื่อง/.test(paras.slice(0, 12).join(' ')) ? 'comp' : 'oral';
+  const setM = all.match(/ชุดที่\s*(\d+)/), committee = /ฉบับกรรมการ|เฉลย/.test(all);
+  const out = { kind, set: setM ? +setM[1] : null, committee, words: [], passage: '', p2items: [], p2n: 0, p2max: 0, warn: [] };
+  const idxOf = re => B.findIndex(b => b.p !== undefined && re.test(b.p));
+  const p2At = idxOf(/^ตอนที่\s*2/);
+  const indic = (from, to) => { for (let i = from; i < (to < 0 ? B.length : to); i++) { const m = B[i].p && B[i].p.match(/ตัวชี้วัด\s*(ท\s*\d+\.\d+\s*ป\.\s*\d+\/\d+)/); if (m) return m[1].replace(/\s+/g, ' '); } return ''; };
+  if (kind === 'oral') {
+    const tb = B.find(b => b.t && b.t[0] && b.t[0].some(c => c === 'คำ') && b.t[0].some(c => /^ข้อ$/.test(c)));
+    if (tb) {
+      const h = tb.t[0], cW = h.indexOf('คำ'), cR = h.findIndex(c => /อ่านว่า/.test(c)), cC = h.findIndex(c => /ลักษณะ/.test(c));
+      tb.t.slice(1).filter(r => /^\d+$/.test(r[0]) && r[cW]).forEach(r => out.words.push({ text: r[cW], reading: cR > -1 ? r[cR] || '' : '', category: cC > -1 ? r[cC] || '' : '' }));
+    } else {
+      const items = [];
+      B.slice(0, p2At < 0 ? B.length : p2At).forEach(b => { (b.t ? b.t.flat() : [b.p]).forEach(c => { let m; const re = /(?:^|\s)(\d{1,2})\.\s*([^\s\d.…][^\s…]*)/g; while ((m = re.exec(c))) items.push([+m[1], m[2]]); }); });
+      items.filter(x => x[0] >= 1 && x[0] <= 100).sort((a, b) => a[0] - b[0]).forEach((x, i, a) => { if (!i || a[i - 1][0] !== x[0]) out.words.push({ text: x[1], reading: '', category: '' }); });
+      if (out.words.length) out.warn.push('ไฟล์ฉบับนักเรียนไม่มีคำอ่านและลักษณะคำ ใส่เพิ่มในตารางได้ หรืออัปโหลดฉบับกรรมการแทน');
+    }
+    const numT = B.filter(b => b.t && b.t.length >= 2 && b.t[0].length > 1 && b.t[0].every(c => /^\d+$/.test(c)));
+    if (numT.length) out.passage = numT.flatMap(b => b.t.slice(1).flat()).filter(Boolean).join(' ');
+    else if (p2At > -1) out.passage = B.slice(p2At).filter(b => b.p && b.p.length > 60 && !/^(ให้|กำหนด|คำชี้แจง|ตอนที่)/.test(b.p)).map(b => b.p).sort((a, b) => b.length - a.length)[0] || '';
+    if (!out.passage) out.warn.push('ไม่พบข้อความตอนที่ 2 กรุณาพิมพ์เพิ่ม');
+    const cat = indic(0, p2At); if (cat) out.words.forEach(w => { if (!w.category) w.category = cat; });
+  } else {
+    const items = {};
+    B.slice(0, p2At < 0 ? B.length : p2At).forEach(b => { if (!b.p) return;
+      const re = /([ก-ฮ])?[….\s]*?(\d{1,2})\.\s*([^….\d][^….]*?)\s*(?=[….]|$)/g; let m;
+      const line = b.p.replace(/^[….\s]+/, '');
+      if (!/^([ก-ฮ][….]+)?\d{1,2}\./.test(line.replace(/\s+/g, '')) && !/^[ก-ฮ]?\s*[….]/.test(b.p)) return;
+      while ((m = re.exec(b.p))) { const no = +m[2], t = m[3].trim(); if (no >= 1 && no <= 60 && t && !items[no]) items[no] = { text: t, reading: m[1] || '', category: '' }; } });
+    Object.keys(items).map(Number).sort((a, b) => a - b).forEach(k => out.words.push(items[k]));
+    const cat = indic(0, p2At); out.words.forEach(w => w.category = cat);
+    if (out.words.length && out.words.every(w => !w.reading)) out.warn.push('ไฟล์ฉบับนักเรียนไม่มีเฉลย ใส่เฉลยเพิ่มได้ หรืออัปโหลดฉบับกรรมการแทน');
+    const crit = B.filter(b => b.t && b.t[0] && /^ข้อ\s*\d+/.test(b.t[0][0]) && b.t[0].slice(1).join(' ').match(/แนวคำตอบ|คะแนน/));
+    const grab = (t, re) => { const m = t.match(re); return m ? m[1].replace(/\s+/g, ' ').trim() : ''; };
+    crit.forEach(b => { const t = b.t[0].slice(1).join('\n');
+      out.p2items.push({ no: +b.t[0][0].match(/\d+/)[0], answer: grab(t, /แนวคำตอบ[^:]*:\s*([\s\S]*?)(?=คำตอบอื่น|ตัวอย่าง|$)/), note: grab(t, /คำตอบอื่นที่ยอมรับ\s*:\s*([\s\S]*?)(?=ตัวอย่าง|แนวคำตอบ|$)/),
+        partial: grab(t, /ตัวอย่าง\s*\d*\s*คะแนน\s*:\s*([\s\S]*?)(?=คำตอบอื่น|แนวคำตอบ|$)/) }); });
+    if (!out.p2items.length && p2At > -1) {
+      const nos = B.slice(p2At).filter(b => b.p && /^\[?\]?\s*\d{1,2}\.?$/.test(b.p.replace(/[\[\]\s]/g, '') + '')).map(b => +b.p.match(/\d+/)[0]);
+      [...new Set(nos)].sort((a, b) => a - b).forEach(no => out.p2items.push({ no, answer: '', note: '', partial: '' }));
+      if (out.p2items.length) out.warn.push('ไฟล์ฉบับนักเรียนไม่มีแนวคำตอบตอนที่ 2 ใส่เพิ่มได้ หรืออัปโหลดฉบับกรรมการแทน');
+    }
+    out.p2n = out.p2items.length;
+    const seg = p2At > -1 ? B.slice(p2At).filter(b => b.p).map(b => b.p).join(' ') : '';
+    const mx = seg.match(/ข้อละ\s*(\d)\s*คะแนน/) || all.match(/แนวคำตอบ\s*(\d)\s*คะแนน/) || B.flatMap(b => b.t ? b.t.flat() : []).join(' ').match(/แนวคำตอบ\s*(\d)\s*คะแนน/);
+    out.p2max = mx ? +mx[1] : 2;
+    if (!mx) out.warn.push('ไม่พบคะแนนเต็มต่อข้อของตอนที่ 2 ระบบตั้งไว้ข้อละ 2 คะแนน');
+    if (!out.p2n) out.warn.push('ไม่พบข้อของตอนที่ 2');
+  }
+  if (!out.words.length) out.warn.push('ไม่พบรายการข้อสอบตอนที่ 1 ในไฟล์นี้');
+  const fullM = all.match(/คะแนนเต็ม\s*(\d+)\s*คะแนน/);
+  out.full = out.words.length + (kind === 'oral' ? 30 : out.p2n * out.p2max);
+  if (fullM && +fullM[1] !== out.full && (kind === 'comp')) out.warn.push(`ไฟล์ระบุคะแนนเต็ม ${fullM[1]} แต่ข้อสอบที่อ่านได้รวม ${out.full} คะแนน กรุณาตรวจ`);
+  return out;
+}
+
+async function importExamDocx(inp){
+  const f = inp.files[0]; inp.value = ''; if (!f) return;
+  if (!/\.docx$/i.test(f.name)) return toast('รองรับไฟล์ Word แบบ .docx (ถ้าเป็น .doc ให้เปิดแล้วบันทึกเป็น .docx ก่อน)');
+  $('rtDocMsg').innerHTML = '<div class="msg">กำลังอ่านไฟล์…</div>';
+  try {
+    if (typeof DecompressionStream === 'undefined') throw new Error('เบราว์เซอร์นี้อ่านไฟล์ Word ไม่ได้ กรุณาใช้ Chrome หรือ Edge รุ่นใหม่');
+    const r = parseExamDoc(docxBlocks(await docxXml(await f.arrayBuffer())));
+    if (!r.words.length) throw new Error('อ่านข้อสอบจากไฟล์นี้ไม่ได้ (ไม่พบรายการข้อสอบตอนที่ 1) ตรวจว่าเป็นไฟล์ข้อสอบ Pre RT');
+    if (r.set >= 1 && r.set <= 4 && +$('rtSetSel').value !== r.set) $('rtSetSel').value = r.set;
+    RTK = r.kind; $('rtKind').value = r.kind; RTDOC = r; r.file = f;
+    try { RTFILES = (await api('adminGetRT', store.get(), +$('rtSetSel').value || 1, EX)).files || []; renderSetFiles(); } catch(e){}
+    RTE = r.words.map(w => ({ text: w.text, reading: w.reading, category: w.category }));
+    $('rtPass').value = r.passage || ''; $('rtGenN').value = RTE.length;
+    RTP2 = r.p2items.map(x => ({ answer: x.answer, partial: x.partial, note: x.note })); $('rtP2Max').value = r.p2max || 2;
+    rtLayout();
+    const kn = r.kind === 'comp' ? 'การอ่านรู้เรื่อง' : 'การอ่านออกเสียง';
+    $('rtDocMsg').innerHTML = `<div class="msg ok" style="margin:0 0 12px"><b>อ่านไฟล์แล้ว: ${kn} ชุดที่ ${r.set || +$('rtSetSel').value} (${r.committee ? 'ฉบับกรรมการ' : 'ฉบับนักเรียน'})</b><br>
+      ตอนที่ 1 ${r.words.length} ${r.kind === 'comp' ? 'ข้อ' : 'คำ'}${r.kind === 'comp' ? `  ตอนที่ 2 ${r.p2n} ข้อ ข้อละ ${r.p2max} คะแนน` : '  ตอนที่ 2 อ่านข้อความ 10 ประโยค'}  รวมคะแนนเต็ม ${r.full}
+      <br>ตรวจข้อมูลในตาราง แก้ได้ทุกช่อง แล้วกด <b>บันทึกข้อสอบ</b> (ยังไม่บันทึกจนกว่าจะกด)
+      ${r.warn.length ? `<ul style="margin:6px 0 0;padding-left:20px;color:var(--warn)">${r.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}</div>`;
+    $('rtDocMsg').scrollIntoView({ block: 'nearest' });
+  } catch(e){ $('rtDocMsg').innerHTML = `<div class="msg err" style="margin:0 0 12px">${esc(e.message)}</div>`; }
 }
 async function saveSettings(){
   msg('mSet'); busy('bSet', true);
@@ -1856,8 +2128,9 @@ const ICO_BUD = '<svg class="ico-f" viewBox="0 0 24 24" aria-hidden="true"><circ
 const ICO_BEAR = '<svg class="ico-b" viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="10" r="6" fill="#B07A55"/><circle cx="31" cy="10" r="6" fill="#B07A55"/><circle cx="9" cy="10" r="3" fill="#F6C7A8"/><circle cx="31" cy="10" r="3" fill="#F6C7A8"/><circle cx="20" cy="22" r="14" fill="#C68B62"/><ellipse cx="20" cy="27" rx="7" ry="5.5" fill="#F6DCC3"/><circle cx="14.5" cy="19.5" r="1.8" fill="#3A2418"/><circle cx="25.5" cy="19.5" r="1.8" fill="#3A2418"/><ellipse cx="20" cy="24.5" rx="2.4" ry="1.7" fill="#3A2418"/><path d="M17.5 28.2q2.5 2 5 0" stroke="#3A2418" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="11" cy="25" r="2.3" fill="#FF9EC0" opacity=".8"/><circle cx="29" cy="25" r="2.3" fill="#FF9EC0" opacity=".8"/><path d="M14 4l2 3 4-4 4 4 2-3 1 6H13z" fill="#FFC93C" stroke="#E0A400" stroke-width=".8"/></svg>';
 function badge(c, W){
   if (c.absent || !c.complete) return '';
-  if (c.total === W + (XM().p2 ? 30 : 0)) return `<span class="kid-badge full">${ICO_BEAR}คะแนนเต็ม!</span>`;
-  if (c.p1 === W) return `<span class="kid-badge words">${ICO_FLOWER}${XM().p2 ? 'อ่านครบทุกคำ' : 'ตอบถูกทุกข้อ'}</span>`;
+  const S = ES();
+  if (c.total === W + S.P2) return `<span class="kid-badge full">${ICO_BEAR}คะแนนเต็ม!</span>`;
+  if (c.p1 === W) return `<span class="kid-badge words">${ICO_FLOWER}${S.p2 && !S.comp ? 'อ่านครบทุกคำ' : 'ตอบถูกทุกข้อ'}</span>`;
   return '';
 }
 
@@ -1873,6 +2146,7 @@ function renderRtActions(){
 
 /* ---------- บันทึกผลแบบตาราง (โรงเรียน) ---------- */
 const EN = { year: '', round: 1, room: '', part: 1, data: null, rows: {}, dirty: new Set(), cheer: null };
+function ES(){ return shp(EN.data && EN.data.exam); }
 async function openEntry(){ go('rtentry'); await loadEntry(); }
 function enEx(ex){ if (ex === EX) return; if (EN.dirty.size && !confirm('มีผลที่ยังไม่บันทึก ' + EN.dirty.size + ' คน ต้องการทิ้งการแก้ไขหรือไม่?')) return;
   EN.dirty.clear(); EX = ex; EN.room = ''; EN.part = 1; RT = null; exLabels(); loadEntry(); }
@@ -1884,12 +2158,12 @@ async function loadEntry(){
   try { EN.data = await api('schoolRTInit', store.get(), EN.round, EN.year || '', EX); }
   catch(e){ $('enWarn').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; return; }
   EN.year = EN.data.year; EN.dirty.clear(); EN.rows = {};
-  const W = EN.data.words.length;
+  const W = EN.data.words.length, S = ES();
   EN.data.students.forEach(s => {
     const r = EN.data.results[s.id];
     EN.rows[s.id] = { absent: !!(r && r.absent),
       w: Array.from({ length: W }, (_, i) => r && r.words ? (r.words[i] === '1' ? 1 : r.words[i] === '0' ? 0 : null) : null),
-      s: Array.from({ length: 10 }, (_, i) => r && r.sentences && /[0-3]/.test(r.sentences[i] || '') ? Number(r.sentences[i]) : null) };
+      s: Array.from({ length: S.n || 10 }, (_, i) => r && r.sentences && /^[0-9]$/.test(r.sentences[i] || '') && +r.sentences[i] <= S.mx ? Number(r.sentences[i]) : null) };
   });
   const rooms = enRooms();
   if (!rooms.includes(EN.room)) EN.room = rooms[0] || '';
@@ -1900,10 +2174,11 @@ function enStudents(){ return EN.data.students.filter(s => s.room === EN.room).s
 function enLocked(){ return !EN.data || !EN.data.approved || !EN.data.open; }
 function rowCalc(id){
   const r = EN.rows[id], W = EN.data.words.length;
-  const P2 = XM().p2, p1 = r.w.filter(x => x === 1).length, p2 = P2 ? r.s.reduce((a, x) => a + (x || 0), 0) : 0;
+  const S = ES(), P2 = S.p2, p1 = r.w.filter(x => x === 1).length, p2 = P2 ? r.s.reduce((a, x) => a + (x || 0), 0) : 0;
   const complete = r.absent || (W > 0 && !r.w.includes(null) && (!P2 || !r.s.includes(null)));
-  return { absent: r.absent, p1, p2, total: p1 + p2, pct: W + (P2 ? 30 : 0) ? (p1 + p2) / (W + (P2 ? 30 : 0)) * 100 : 0, complete, started: r.absent || r.w.some(x => x !== null) || r.s.some(x => x !== null) };
+  return { absent: r.absent, p1, p2, total: p1 + p2, pct: W + S.P2 ? (p1 + p2) / (W + S.P2) * 100 : 0, complete, started: r.absent || r.w.some(x => x !== null) || r.s.some(x => x !== null) };
 }
+function exfOf(r){ if (r && r.exam && r.exam.id === 'rt1') document.querySelectorAll('.exf').forEach(e => e.textContent = isComp(r) ? cx(XM().full, r) : XM().full); }
 function renderEntry(){
   const d = EN.data;
   yearOptions('enYear', EN.year, d.years);
@@ -1939,10 +2214,11 @@ async function saveEval(){
 }
 function switchRound(r){ if (EN.dirty.size && !confirm('มีผลที่ยังไม่บันทึก ต้องการทิ้งการแก้ไขหรือไม่?')) return; EN.dirty.clear(); EN.round = r; loadEntry(); }
 function renderGrid(){
-  const X = XM(); if (!X.p2) EN.part = 1;
-  const d = EN.data, W = d.words.length, list = enStudents(), lock = enLocked(), P1 = EN.part === 1, P2C = X.p2 ? 30 : 0;
+  const X = Object.assign({}, XM()), S = ES(); X.p2 = S.p2; X.ok = S.ok; X.no = S.no; if (!X.p2) EN.part = 1;
+  const d = EN.data, W = d.words.length, list = enStudents(), lock = enLocked(), P1 = EN.part === 1, P2C = S.P2;
   $('enP1').classList.toggle('on', P1); $('enP2').classList.toggle('on', !P1);
-  $('enP1').textContent = X.p2 ? 'ตอนที่ 1 อ่านคำ' : 'คะแนนรายข้อ'; $('enP2').classList.toggle('hide', !X.p2);
+  $('enP1').textContent = !X.p2 ? 'คะแนนรายข้อ' : S.comp ? 'ตอนที่ 1 อ่านรู้เรื่องคำ' : 'ตอนที่ 1 อ่านคำ'; $('enP2').classList.toggle('hide', !X.p2);
+  $('enP2').textContent = S.comp ? 'ตอนที่ 2 เขียนเล่าเรื่องจากภาพ' : 'ตอนที่ 2 อ่านข้อความ';
   if (!W) {
     $('enHint').textContent = '';
     $('enGrid').innerHTML = `<tr><td style="padding:26px 20px;text-align:left;line-height:1.8"><b style="font-size:19px">ครั้งที่ ${EN.round} ยังไม่มีข้อสอบ ${esc(X.label)}</b><br>รอ ศน. ใส่ข้อสอบในระบบ ระหว่างนี้นำเข้ารายชื่อนักเรียนชั้น ${esc(X.grade)} ไว้ก่อนได้` +
@@ -1951,15 +2227,15 @@ function renderGrid(){
     $('enFull').innerHTML = `${ICO_BEAR}<span>0 คน</span>`; $('enBar').classList.add('dim'); return;
   }
   $('enHint').innerHTML = P1 ? `แตะช่อง 1 ครั้ง = ${ICO_FLOWER} ${X.ok}  แตะอีกครั้ง = ${ICO_BUD} ${X.no}  เด็กที่ได้คะแนนเต็มจะได้น้องหมี ${ICO_BEAR}`
-                               : 'เลือกคะแนนรายประโยค 3 ดีมาก  2 ดี  1 พอใช้  0 ปรับปรุง';
+                               : `เลือกคะแนนราย${S.u2} ` + S.levels.map(v => `${v} ${S.lv[v]}`).join('  ');
   const cols = P1 ? d.words.map((w, i) => X.p2 ? `<th class="w" title="${esc(w.category)}"><small>${i + 1}</small>${esc(w.text)}</th>` : `<th class="w" title="${esc(w.category)}"><small>ข้อ</small>${i + 1}</th>`)
-                  : Array.from({ length: 10 }, (_, i) => `<th class="w"><small>ประโยค</small>${i + 1}</th>`);
-  let h = `<thead><tr><th class="c0">เลขที่</th><th class="c1">ชื่อ–สกุล</th><th>ขาดสอบ</th>${cols.join('')}${X.p2 ? `<th>ตอน 1<br><small>/${W}</small></th><th>ตอน 2<br><small>/30</small></th>` : `<th>คะแนน<br><small>/${W}</small></th>`}<th>ร้อยละ</th><th>สถานะ</th>${!lock ? '<th>เครื่องมือ</th>' : ''}</tr></thead><tbody>`;
+                  : Array.from({ length: S.n }, (_, i) => `<th class="w"><small>${S.comp ? 'ข้อ' : 'ประโยค'}</small>${S.comp ? W + i + 1 : i + 1}</th>`);
+  let h = `<thead><tr><th class="c0">เลขที่</th><th class="c1">ชื่อ–สกุล</th><th>ขาดสอบ</th>${cols.join('')}${X.p2 ? `<th>ตอน 1<br><small>/${W}</small></th><th>ตอน 2<br><small>/${S.P2}</small></th>` : `<th>คะแนน<br><small>/${W}</small></th>`}<th>ร้อยละ</th><th>สถานะ</th>${!lock ? '<th>เครื่องมือ</th>' : ''}</tr></thead><tbody>`;
   list.forEach(s => {
     const r = EN.rows[s.id], c = rowCalc(s.id), dis = lock || r.absent ? 'disabled' : '';
     const cells = P1 ? r.w.map((v, i) => `<td><button type="button" class="cell ${v === 1 ? 'ok' : v === 0 ? 'no' : ''}" ${dis} aria-label="${esc(s.name)} ${X.p2 ? 'คำ ' + esc(d.words[i].text) : 'ข้อ ' + (i + 1)}: ${v === 1 ? X.ok : v === 0 ? X.no : 'ยังไม่บันทึก'}" onclick="tapCell('${s.id}',${i})">${v === 1 ? ICO_FLOWER : v === 0 ? ICO_BUD : '·'}</button></td>`)
-                     : r.s.map((v, i) => `<td><select class="${v === null ? '' : 's' + v}" ${dis} aria-label="${esc(s.name)} ประโยคที่ ${i + 1}" onchange="setSent('${s.id}',${i},this.value)"><option value=""${v === null ? ' selected' : ''}>–</option>${[3, 2, 1, 0].map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${o}</option>`).join('')}</select></td>`);
-    h += `<tr class="${r.absent ? 'absent' : ''}"><td class="c0"><b>${s.no}</b></td><td class="c1"><button type="button" onclick="openEditStu('${s.id}')" title="แก้ไขข้อมูลนักเรียน">${esc(s.name)}${badge(c, W).replace('kid-badge', 'kid-badge' + (EN.cheer === s.id ? ' pop' : ''))}${EN.dirty.has(s.id) ? '<small style="color:var(--pink-d)">● ยังไม่บันทึก</small>' : ''}</button>${!P1 && !lock && !r.absent ? `<span class="fillall"><small>ทั้งแถว</small>${[3, 2, 1, 0].map(v => `<button type="button" class="s${v}" onclick="fillSent('${s.id}',${v})" aria-label="${esc(s.name)} ให้ ${v} คะแนนทุกประโยค">${v}</button>`).join('')}</span>` : ''}</td>
+                     : r.s.map((v, i) => `<td><select class="${v === null ? '' : 's' + v}" ${dis} aria-label="${esc(s.name)} ${S.u2}ที่ ${S.comp ? W + i + 1 : i + 1}" onchange="setSent('${s.id}',${i},this.value)"><option value=""${v === null ? ' selected' : ''}>–</option>${S.levels.map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${o}</option>`).join('')}</select></td>`);
+    h += `<tr class="${r.absent ? 'absent' : ''}"><td class="c0"><b>${s.no}</b></td><td class="c1"><button type="button" onclick="openEditStu('${s.id}')" title="แก้ไขข้อมูลนักเรียน">${esc(s.name)}${badge(c, W).replace('kid-badge', 'kid-badge' + (EN.cheer === s.id ? ' pop' : ''))}${EN.dirty.has(s.id) ? '<small style="color:var(--pink-d)">● ยังไม่บันทึก</small>' : ''}</button>${!P1 && !lock && !r.absent ? `<span class="fillall"><small>ทั้งแถว</small>${S.levels.map(v => `<button type="button" class="s${v}" onclick="fillSent('${s.id}',${v})" aria-label="${esc(s.name)} ให้ ${v} คะแนนทุก${S.u2}">${v}</button>`).join('')}</span>` : ''}</td>
       <td><input type="checkbox" ${lock ? 'disabled' : ''} ${r.absent ? 'checked' : ''} aria-label="${esc(s.name)} ขาดสอบ" onchange="setAbsent('${s.id}',this.checked)" style="width:20px;height:20px;accent-color:var(--pink)"></td>
       ${cells.join('')}<td class="sum">${r.absent ? '–' : c.p1}</td>${X.p2 ? `<td class="sum">${r.absent ? '–' : c.p2}</td>` : ''}<td class="sum"><b>${r.absent || !c.complete ? '–' : pctTxt(c.pct)}</b></td>
       <td class="sum">${r.absent ? 'ขาดสอบ' : c.complete ? '<span class="tag-ok">ครบ</span>' : c.started ? '<span class="tag-part">ยังไม่ครบ</span>' : '–'}</td>
@@ -1970,8 +2246,8 @@ function renderGrid(){
   const tested = list.filter(s => !EN.rows[s.id].absent);
   if (tested.length) {
     const foot = P1 ? d.words.map((w, i) => { const ok = tested.filter(s => EN.rows[s.id].w[i] === 1).length; return `<td>${ok}/${tested.length}<br>${pctTxt(ok / tested.length * 100)}</td>`; })
-                    : Array.from({ length: 10 }, (_, i) => { const v = tested.map(s => EN.rows[s.id].s[i]).filter(x => x !== null); return `<td>เฉลี่ย<br>${v.length ? (Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10) : '–'}</td>`; });
-    h += `<tfoot><tr><td class="c0"></td><td class="c1">${P1 ? X.ok + ' (คน / ร้อยละ)' : 'คะแนนเฉลี่ยรายประโยค'}</td><td></td>${foot.join('')}<td colspan="${(!lock ? 5 : 4) - (X.p2 ? 0 : 1)}"></td></tr></tfoot>`;
+                    : Array.from({ length: S.n }, (_, i) => { const v = tested.map(s => EN.rows[s.id].s[i]).filter(x => x !== null); return `<td>เฉลี่ย<br>${v.length ? (Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10) : '–'}</td>`; });
+    h += `<tfoot><tr><td class="c0"></td><td class="c1">${P1 ? X.ok + ' (คน / ร้อยละ)' : 'คะแนนเฉลี่ยราย' + S.u2}</td><td></td>${foot.join('')}<td colspan="${(!lock ? 5 : 4) - (X.p2 ? 0 : 1)}"></td></tr></tfoot>`;
   }
   $('enGrid').innerHTML = h;
   const done = list.filter(s => rowCalc(s.id).complete && (EN.data.results[s.id] || EN.dirty.has(s.id))).length;
@@ -1985,7 +2261,7 @@ function renderGrid(){
   EN.cheer = null;
   $('enBar').classList.toggle('dim', lock);
 }
-function touch(id){ EN.dirty.add(id); const c = rowCalc(id), W = EN.data.words.length; if (c.complete && !c.absent && (c.total === W + (XM().p2 ? 30 : 0) || c.p1 === W)) EN.cheer = id; const x = $('enGridWrap'), sl = x.scrollLeft, st = x.scrollTop; renderGrid(); x.scrollLeft = sl; x.scrollTop = st; }
+function touch(id){ EN.dirty.add(id); const c = rowCalc(id), W = EN.data.words.length; if (c.complete && !c.absent && (c.total === W + ES().P2 || c.p1 === W)) EN.cheer = id; const x = $('enGridWrap'), sl = x.scrollLeft, st = x.scrollTop; renderGrid(); x.scrollLeft = sl; x.scrollTop = st; }
 function tapCell(id, i){ const r = EN.rows[id]; r.w[i] = r.w[i] === 1 ? 0 : 1; touch(id); }
 function setSent(id, i, v){ EN.rows[id].s[i] = v === '' ? null : +v; touch(id); }
 function setAbsent(id, on){ EN.rows[id].absent = on; touch(id); }
@@ -2015,7 +2291,7 @@ async function saveTestDate(){
 }
 
 /* ---------- ล้างข้อมูล (กรณีกรอกผิด) ---------- */
-function blankRow(id){ const W = EN.data.words.length; EN.rows[id] = { absent: false, w: Array(W).fill(null), s: Array(10).fill(null) }; }
+function blankRow(id){ const W = EN.data.words.length; EN.rows[id] = { absent: false, w: Array(W).fill(null), s: Array(ES().n || 10).fill(null) }; }
 async function clearRow(id){
   const st = EN.data.students.find(x => x.id === id);
   if (!confirm(`ล้างผลการสอบครั้งที่ ${EN.round} ของ ${st.name} ?\nรายชื่อยังอยู่ กรอกผลใหม่ได้`)) return;
@@ -2080,10 +2356,10 @@ async function downloadTemplate(){
 }
 /* ---------- คะแนนผ่าน Excel: ดาวน์โหลดแบบบันทึก (1 แผ่นงานต่อห้อง) และนำเข้ากลับ ---------- */
 const SC_ID = 'รหัสระบบ (ห้ามแก้ไข)';
-function scHead(){ const X = XM(), d = EN.data;
-  return ['เลขที่', 'ชื่อ–สกุล', 'ขาดสอบ'].concat(d.words.map((w, i) => X.p2 ? `${i + 1}. ${w.text}` : `ข้อ ${i + 1}`), X.p2 ? Array.from({ length: 10 }, (_, i) => `ประโยค ${i + 1}`) : [], [SC_ID]); }
+function scHead(){ const X = XM(), d = EN.data, S = ES(), W = d.words.length;
+  return ['เลขที่', 'ชื่อ–สกุล', 'ขาดสอบ'].concat(d.words.map((w, i) => S.p2 ? `${i + 1}. ${w.text}` : `ข้อ ${i + 1}`), S.p2 ? Array.from({ length: S.n }, (_, i) => S.comp ? `ข้อ ${W + i + 1}` : `ประโยค ${i + 1}`) : [], [SC_ID]); }
 async function downloadScoreSheet(){
-  const d = EN.data, X = XM();
+  const d = EN.data, X = XM(), S = ES();
   if (!d || !d.students.length) return toast('ยังไม่มีรายชื่อนักเรียน นำเข้ารายชื่อก่อน');
   if (!d.words.length) return toast('ครั้งนี้ยังไม่มีข้อสอบ');
   try {
@@ -2091,10 +2367,10 @@ async function downloadScoreSheet(){
     enRooms().forEach((room, ri) => {
       const list = d.students.filter(s => s.room === room).sort((a, b) => a.no - b.no);
       const rows = list.map(s => { const r = EN.rows[s.id];
-        return [s.no, s.name, r.absent ? 1 : ''].concat(r.w.map(v => v === null ? '' : v), X.p2 ? r.s.map(v => v === null ? '' : v) : [], [s.id]); });
+        return [s.no, s.name, r.absent ? 1 : ''].concat(r.w.map(v => v === null ? '' : v), S.p2 ? r.s.map(v => v === null ? '' : v) : [], [s.id]); });
       const ev = evNow(room) || evData().last[room] || {};
       const aoa = [[`แบบบันทึกผล ${X.label} ครั้งที่ ${EN.round} ปีการศึกษา ${EN.year}  ${ME.name || ''}`], ['ห้อง', room, 'ครูผู้ประเมิน', ev.name || '', 'ตำแหน่ง', ev.position || ''],
-        [(X.p2 ? 'ตอนที่ 1 ใส่ 1 = อ่านได้  0 = อ่านไม่ได้ | ตอนที่ 2 ใส่คะแนนประโยคละ 0–3 | ขาดสอบใส่ 1'
+        [(S.p2 ? `ตอนที่ 1 ใส่ 1 = ${S.ok}  0 = ${S.no} | ตอนที่ 2 ใส่คะแนน${S.u2}ละ 0–${S.mx} | ขาดสอบใส่ 1`
                 : 'ใส่ 1 = ตอบถูก  0 = ตอบผิด | ขาดสอบใส่ 1') + ' | พิมพ์ชื่อครูผู้ประเมินในช่องสีเหลือง | ห้ามแก้ไขคอลัมน์รหัสระบบและห้ามเพิ่มแถว'], head].concat(rows);
       const ws = XL.utils.aoa_to_sheet(aoa), last = head.length - 1;
       ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: last } }, { s: { r: 2, c: 0 }, e: { r: 2, c: last } }];
@@ -2115,14 +2391,14 @@ function scVal(v, kind){
   const t = String(v ?? '').trim().replace(/\s+/g, '');
   if (t === '') return null;
   if (kind === 'w') { if (/^(1|✓|✔|\/|ถ|ถูก|ได้|y|Y)$/.test(t)) return 1; if (/^(0|✗|✘|x|X|ผ|ผิด|ไม่ได้|n|N)$/.test(t)) return 0; return NaN; }
-  if (kind === 's') { const n = Number(t); return [0, 1, 2, 3].includes(n) ? n : NaN; }
+  if (kind === 's') { const n = Number(t), mx = ES().mx; return Number.isInteger(n) && n >= 0 && n <= mx ? n : NaN; }
   return /^(0|ไม่|n|N|-)$/.test(t) ? false : true; // ขาดสอบ
 }
 async function importScores(inp){
   const f = inp.files[0]; inp.value = ''; if (!f) return;
   if (enLocked()) return toast('ครั้งนี้บันทึกไม่ได้ (ปิดการบันทึกหรือรออนุมัติ)');
   if (EN.dirty.size) return toast('กดบันทึกผลที่แก้ไขไว้ก่อน แล้วค่อยนำเข้า');
-  const d = EN.data, X = XM(), W = d.words.length, head = scHead();
+  const d = EN.data, X = XM(), S = ES(), W = d.words.length, head = scHead(), N2 = S.p2 ? S.n : 0;
   if (!W) return toast('ครั้งนี้ยังไม่มีข้อสอบ');
   try {
     const XL = await loadXLSX(), wb = XL.read(await f.arrayBuffer(), { type: 'array' });
@@ -2137,27 +2413,27 @@ async function importScores(inp){
       rows.slice(0, hi).forEach(r => { const k = r.findIndex(v => String(v).trim() === 'ครูผู้ประเมิน'), p = r.findIndex(v => String(v).trim() === 'ตำแหน่ง');
         if (k > -1) evName = String(r[k + 1] || '').trim(); if (p > -1) evPos = String(r[p + 1] || '').trim(); });
       const sheetRooms = new Set();
-      if (cAbs < 0 || cId - cAbs - 1 !== W + (X.p2 ? 10 : 0)) { errs.push(`แผ่นงาน "${sn}": จำนวนคอลัมน์ไม่ตรงกับข้อสอบครั้งนี้ (${X.label} ครั้งที่ ${EN.round}) ให้ดาวน์โหลดแบบบันทึกใหม่`); return; }
+      if (cAbs < 0 || cId - cAbs - 1 !== W + N2) { errs.push(`แผ่นงาน "${sn}": จำนวนคอลัมน์ไม่ตรงกับข้อสอบครั้งนี้ (${X.label} ครั้งที่ ${EN.round}) ให้ดาวน์โหลดแบบบันทึกใหม่`); return; }
       rows.slice(hi + 1).forEach((r, k) => {
         const id = String(r[cId] || '').trim(), line = `แผ่นงาน "${sn}" แถว ${hi + k + 2}`;
         const cells = r.slice(cAbs, cId); if (!id && cells.every(v => String(v).trim() === '')) return;
         const st = byId[id]; if (!st) { unknown.push(`${line} เลขที่ ${r[cNo] || '?'}`); return; }
         const absent = scVal(r[cAbs], 'a') === true;
         const w = Array.from({ length: W }, (_, i) => scVal(r[cAbs + 1 + i], 'w'));
-        const s = X.p2 ? Array.from({ length: 10 }, (_, i) => scVal(r[cAbs + 1 + W + i], 's')) : Array(10).fill(null);
+        const s = S.p2 ? Array.from({ length: N2 }, (_, i) => scVal(r[cAbs + 1 + W + i], 's')) : Array(S.n || 10).fill(null);
         const bad = [];
         w.forEach((v, i) => { if (Number.isNaN(v)) bad.push(head[3 + i]); });
-        s.forEach((v, i) => { if (Number.isNaN(v)) bad.push(`ประโยค ${i + 1}`); });
+        s.forEach((v, i) => { if (Number.isNaN(v)) bad.push(head[3 + W + i]); });
         if (bad.length) { errs.push(`${line} เลขที่ ${st.no} ${st.name}: ค่าไม่ถูกต้องที่ ${bad.slice(0, 4).join(', ')}${bad.length > 4 ? ' …' : ''}`); return; }
         if (!absent && w.every(v => v === null) && s.every(v => v === null)) { blank++; return; }
-        out[id] = { absent, w: absent ? Array(W).fill(null) : w, s: absent ? Array(10).fill(null) : s }; sheetRooms.add(st.room);
+        out[id] = { absent, w: absent ? Array(W).fill(null) : w, s: absent ? Array(s.length).fill(null) : s }; sheetRooms.add(st.room);
       });
       sheetRooms.forEach(rm => { if (evName) evIn[rm] = { name: evName, position: evPos };
         else if (!evNow(rm)) errs.push(`แผ่นงาน "${sn}": ยังไม่มีชื่อครูผู้ประเมินห้อง ${rm} พิมพ์ในช่องสีเหลืองถัดจากคำว่า "ครูผู้ประเมิน"`); });
     });
     const ids = Object.keys(out);
     if (!ids.length && !errs.length) return toast('ไม่พบคะแนนในไฟล์ ตรวจว่าใช้แบบบันทึกที่ดาวน์โหลดจากระบบ');
-    const full = ids.filter(id => out[id].absent || (!out[id].w.includes(null) && (!X.p2 || !out[id].s.includes(null)))).length;
+    const full = ids.filter(id => out[id].absent || (!out[id].w.includes(null) && (!S.p2 || !out[id].s.includes(null)))).length;
     const changed = ids.filter(id => JSON.stringify(out[id]) !== JSON.stringify({ absent: EN.rows[id].absent, w: EN.rows[id].w, s: EN.rows[id].s })).length;
     const rooms = [...new Set(ids.map(id => byId[id].room))];
     SCI = out; SCI_EV = evIn;
@@ -2317,7 +2593,7 @@ const enrCells = x => `<td>${x.enrolled ?? '–'}</td><td>${pctTxt(x.testedPct)}
 function kpiCards(r){
   const s = r.summary, W = r.words.length;
   const kp = [...enrCards(r),
-    ['คะแนนเฉลี่ย', pctTxt(s.avgPct), `ตอน 1 ${numTxt(s.avgP1)}/${W}  ตอน 2 ${numTxt(s.avgP2)}/30`, '#FFF2B8', '#5E4300'],
+    ['คะแนนเฉลี่ย', pctTxt(s.avgPct), `ตอน 1 ${numTxt(s.avgP1)}/${W}  ตอน 2 ${numTxt(s.avgP2)}/${P2of(r)}`, '#FFF2B8', '#5E4300'],
     [`อ่านได้ครบ ${W} คำ`, s.allWords, s.tested ? pctTxt(s.allWords / s.tested * 100) + ' ของผู้สอบ' : '', '#E8F6F3', '#0B4A44'],
     ['ต้องเร่งพัฒนา', s.below, s.tested ? pctTxt(s.below / s.tested * 100) + ' ของผู้สอบ' : '', '#FDE8EA', '#7A1F2A']];
   if (['area', 'net'].includes(r.level)) kp.splice(3, 0, ['โรงเรียนที่ส่งผล', `${r.schoolsSubmitted}/${r.schoolsTotal}`, '', '#E6DCFF', '#35227A']);
@@ -2330,7 +2606,7 @@ function wordsPanel(r){
     <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px">
       <div class="card"><h3 style="margin:0 0 8px">ตามลักษณะคำ</h3>${s.cats.map(c => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #F8E6EE;font-size:15px"><span>${esc(c.name)} <small style="color:var(--muted)">(${esc(c.words.join(', '))})</small></span><b>${pctTxt(c.pct)}</b></div>`).join('')}</div>
       <div class="card" style="background:#FDE8EA;border:none;color:#7A1F2A"><h3 style="margin:0 0 6px">คำที่ควรเร่งสอนซ่อมเสริม</h3><p style="margin:0;font-weight:700;font-size:18px">${weak.length ? weak.map(w => esc(w.text)).join('  ') : '–'}</p></div>
-      <div class="card" style="background:#E8F6F3;border:none;color:#0B4A44"><h3 style="margin:0 0 6px">ตอนที่ 2 อ่านข้อความ (สัดส่วนประโยค)</h3><p style="margin:0">ดีมาก ${pctTxt(s.sentLevels[0])}  ดี ${pctTxt(s.sentLevels[1])}  พอใช้ ${pctTxt(s.sentLevels[2])}  ปรับปรุง ${pctTxt(s.sentLevels[3])}</p></div>
+      <div class="card" style="background:#E8F6F3;border:none;color:#0B4A44"><h3 style="margin:0 0 6px">ตอนที่ 2 อ่านข้อความ (สัดส่วนประโยค)</h3><p style="margin:0">${shp(r.exam).levels.map((v, i) => `${shp(r.exam).lv[v]} ${pctTxt((s.sentLevels || [])[i])}`).join('  ')}</p></div>
     </div></div>`;
 }
 function trendPanel(r){
@@ -2367,10 +2643,10 @@ function renderReport(r){
   h += trendPanel(r);
   if ((r.level === 'room' || r.level === 'student') && r.students.length) {
     h += `<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">ผลรายคนรายคำ (ไม่แสดงชื่อ)  ${ICO_FLOWER} อ่านได้  ${ICO_BUD} อ่านไม่ได้  ${ICO_BEAR} คะแนนเต็ม</h3><div class="scroll"><table class="mx"><thead><tr><th>เลขที่</th>${r.words.map(w => `<th>${esc(w.text)}</th>`).join('')}<th>ตอน 1</th><th>ตอน 2</th><th>ร้อยละ</th><th>ผล</th></tr></thead><tbody>
-      ${r.students.map(x => `<tr><td><b>${x.no}</b></td>${x.absent ? `<td colspan="${W}" style="color:var(--muted)">ขาดสอบ</td>` : r.words.map((w, i) => x.words[i] === '1' ? `<td>${ICO_FLOWER}</td>` : `<td>${ICO_BUD}</td>`).join('')}<td>${x.absent ? '–' : x.p1}</td><td>${x.absent ? '–' : numTxt(x.p2)}</td><td>${x.absent ? '–' : pctTxt(x.pct)}</td><td>${x.absent ? 'ขาดสอบ' : x.pct === null ? '<span style="color:var(--warn)">รอตอนที่ 2</span>' : x.total === W + 30 ? `<span class="kid-badge full">${ICO_BEAR}เต็ม!</span>` : x.pct < r.threshold ? '<span class="no">เร่งพัฒนา</span>' : '<span class="ok">ผ่าน</span>'}</td></tr>`).join('')}
+      ${r.students.map(x => `<tr><td><b>${x.no}</b></td>${x.absent ? `<td colspan="${W}" style="color:var(--muted)">ขาดสอบ</td>` : r.words.map((w, i) => x.words[i] === '1' ? `<td>${ICO_FLOWER}</td>` : `<td>${ICO_BUD}</td>`).join('')}<td>${x.absent ? '–' : x.p1}</td><td>${x.absent ? '–' : numTxt(x.p2)}</td><td>${x.absent ? '–' : pctTxt(x.pct)}</td><td>${x.absent ? 'ขาดสอบ' : x.pct === null ? '<span style="color:var(--warn)">รอตอนที่ 2</span>' : x.total === W + P2of(r) ? `<span class="kid-badge full">${ICO_BEAR}เต็ม!</span>` : x.pct < r.threshold ? '<span class="no">เร่งพัฒนา</span>' : '<span class="ok">ผ่าน</span>'}</td></tr>`).join('')}
       <tr><td><b>อ่านได้</b></td>${s.wordPct.map(p => `<td>${pctTxt(p)}</td>`).join('')}<td colspan="4"></td></tr></tbody></table></div></div>`;
   }
-  $('rpBody').innerHTML = h; postEx($('rpBody'), r);
+  $('rpBody').innerHTML = cx(h, r); postEx($('rpBody'), r); exfOf(r);
 }
 
 /* ---------- เอกสารรายงานแบบทางการ (PDF / Excel) ---------- */
@@ -2378,7 +2654,7 @@ function docModel(r){
   const s = r.summary, W = r.words.length, words = wordView(r);
   const place = r.level === 'area' ? AREA_NAME : r.level === 'net' ? NET_FULL + r.network : (r.schoolName || r.title);
   const P2 = P2of(r);
-  const head = [r.exam && r.exam.id !== 'rt1' ? 'แบบรายงานผลการประเมิน' + r.exam.full : 'แบบรายงานผลการประเมินความสามารถด้านการอ่านออกเสียง (Pre RT) ชั้นประถมศึกษาปีที่ 1',
+  const head = [r.exam && r.exam.id !== 'rt1' ? 'แบบรายงานผลการประเมิน' + r.exam.full : 'แบบรายงานผลการประเมินความสามารถด้าน' + (isComp(r) ? 'การอ่านรู้เรื่อง' : 'การอ่านออกเสียง') + ' (Pre RT) ชั้นประถมศึกษาปีที่ 1',
     place + (r.level === 'room' || r.level === 'student' ? ' ห้อง ' + r.key.split('|')[1] : ''),
     r.level === 'area' ? 'ห้องนิเทศก์ออนไลน์ ศน.ปิยะธิดา ช่างประเสริฐ' : (r.network && r.level !== 'net' ? NET_FULL + r.network + '  ' : '') + AREA_NAME,
     `ครั้งที่ ${r.round}  ปีการศึกษา ${r.year}` + (r.testDate ? `  วันที่สอบ ${thDateLong(r.testDate)}` : '')];
@@ -2388,7 +2664,7 @@ function docModel(r){
     ...(hasEnr(r) && r.enrolled !== null ? [['ร้อยละของนักเรียนที่เข้าสอบ', r.testedPct ?? '-']] : []),
     ...(hasEnr(r) && r.enrollMissing ? [['โรงเรียนที่ยังไม่แจ้งจำนวนนักเรียน', r.enrollMissing]] : []),
     ['จำนวนนักเรียนขาดสอบ (คน)', s.absent],
-    [`ตอนที่ 1 อ่านคำ เฉลี่ย (เต็ม ${W})`, numTxt(s.avgP1)], ['ตอนที่ 2 อ่านข้อความ เฉลี่ย (เต็ม 30)', numTxt(s.avgP2)],
+    [`ตอนที่ 1 อ่านคำ เฉลี่ย (เต็ม ${W})`, numTxt(s.avgP1)], [`ตอนที่ 2 อ่านข้อความ เฉลี่ย (เต็ม ${P2})`, numTxt(s.avgP2)],
     ['คะแนนเฉลี่ยร้อยละ', s.avgPct === null ? '–' : s.avgPct], [`อ่านได้ครบ ${W} คำ (คน)`, s.allWords], [`ต้องเร่งพัฒนา ต่ำกว่าร้อยละ ${r.threshold} (คน)`, s.below]];
   const tables = [];
   if ((r.level === 'room' || r.level === 'student') && r.students.length) {
@@ -2396,7 +2672,7 @@ function docModel(r){
     rows.push(['อ่านได้', ...words.map(w => w.ok ?? '')]);
     rows.push(['ร้อยละ', ...words.map(w => w.pct === null ? '' : Math.round(w.pct))]);
     tables.push({ title: 'ตารางที่ 1 ผลการอ่านรายคน รายคำ (✓ อ่านได้  ✗ อ่านไม่ได้) หัวตารางคือข้อที่ ดูคำในตารางที่ 3', head: ['เลขที่', ...r.words.map((w, i) => String(i + 1))], rows, wide: true });
-    tables.push({ title: 'ตารางที่ 2 คะแนนรายคน', head: ['เลขที่', `ตอนที่ 1 (${W})`, 'ตอนที่ 2 (30)', `รวม (${W + P2})`, 'ร้อยละ', 'ผลการประเมิน'],
+    tables.push({ title: 'ตารางที่ 2 คะแนนรายคน', head: ['เลขที่', `ตอนที่ 1 (${W})`, `ตอนที่ 2 (${P2})`, `รวม (${W + P2})`, 'ร้อยละ', 'ผลการประเมิน'],
       rows: r.students.map(x => x.absent ? [x.no, '-', '-', '-', '-', 'ขาดสอบ'] : [x.no, x.p1, x.p2 ?? '-', x.total ?? '-', x.pct ?? '-', x.pct === null ? 'รอตอนที่ 2' : x.total === W + P2 ? 'ผ่าน (คะแนนเต็ม)' : x.pct < r.threshold ? 'เร่งพัฒนา' : 'ผ่าน']) });
   }
   tables.push({ title: `ตารางที่ ${tables.length + 1} ผลการอ่านรายคำ`, head: ['ข้อ', 'คำ', 'ลักษณะคำ', 'อ่านได้ (คน)', 'ร้อยละ'],
@@ -2598,7 +2874,7 @@ function renderDash(r){
       <div class="heat">${words.map(w => { const c = heat(w.pct); return `<div style="background:${c[0]};color:${c[1]}"><small>${esc(w.category)}</small><b>${esc(w.text)}</b>${pctTxt(w.pct)}</div>`; }).join('')}</div></div>`;
   h += `<div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">ตามลักษณะคำ</h3><div class="grid">${s.cats.map(c => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #F8E6EE"><span>${esc(c.name)}</span><b>${pctTxt(c.pct)}</b></div>`).join('')}</div></div>
     <p style="margin:14px 0 0;font-size:14px;color:var(--muted)">แสดงรายโรงเรียนเมื่อมีผู้สอบอย่างน้อย ${META.min} คน เพื่อคุ้มครองข้อมูลนักเรียน ข้อมูลอัปเดตทุก 2 นาที</p>`;
-  $('dsBody').innerHTML = h; postEx($('dsBody'), r);
+  $('dsBody').innerHTML = cx(h, r); postEx($('dsBody'), r); exfOf(r);
 }
 
 /* ---------- ตั้งค่า RT (ศน.) ---------- */
@@ -2609,7 +2885,8 @@ async function loadRTConfig(){
   try {
     RTC = await api('adminGetRTConfig', store.get(), EX);
     $('rtTh').value = RTC.threshold;
-    [1, 2, 3, 4].forEach(r => { $('rtSet' + r).value = RTC.sets[r] || 1; $('rtOpen' + r).checked = RTC.open.includes(r); });
+    [1, 2, 3, 4].forEach(r => { [...$('rtSet' + r).options].forEach(o => { const k = (RTC.setKinds || {})[o.value]; o.textContent = o.value + (EX === 'rt1' ? (k === 'comp' ? ' (อ่านรู้เรื่อง)' : k === 'oral' ? ' (อ่านออกเสียง)' : ' (ยังไม่มีข้อสอบ)') : ''); });
+      $('rtSet' + r).value = RTC.sets[r] || 1; $('rtOpen' + r).checked = RTC.open.includes(r); });
     renderYears();
   } catch(e){ msg('mRTC', e.message); }
 }
@@ -2719,12 +2996,12 @@ const PAGE_CSS = '<style>@page{size:A4 portrait;margin:15mm 12mm 12mm 15mm}</sty
 
 /* แบบสรุปคะแนน รายชื่อนักเรียน (โรงเรียน / ห้อง) */
 function schoolSumForm(f){
-  const E = f.exam, p2 = E.p2, W = f.W, MX = f.MX;
+  const E = f.exam, p2 = E.p2, W = f.W, MX = f.MX, S = shp(E);
   if (!W) { toast('ครั้งนี้ยังไม่มีข้อสอบ'); return null; }
   if (!f.rows.length) { toast('ยังไม่มีรายชื่อนักเรียน'); return null; }
-  const title = p2 ? 'แบบสรุปคะแนนแบบทดสอบการอ่านออกเสียง' : 'แบบสรุปคะแนนแบบทดสอบ' + E.full;
+  const title = p2 ? 'แบบสรุปคะแนนแบบทดสอบ' + S.kindName : 'แบบสรุปคะแนนแบบทดสอบ' + E.full;
   const sub = `${E.label || E.name + ' ' + E.grade}  ครั้งที่ ${f.round}  ปีการศึกษา ${f.year}` + (f.testDate ? `  วันที่สอบ ${thDateLong(f.testDate)}` : '');
-  const head = p2 ? ['ที่', 'ชื่อ-สกุล', `ตอนที่ 1\nการอ่านคำ\n(${W})`, 'ตอนที่ 2\nการอ่านข้อความ\n(30)', `รวม\n\n(${MX})`, `คิดเป็นร้อยละ\n${MX === 50 ? '(คะแนนรวมที่ได้×2)\n' : ''}(100)`]
+  const head = p2 ? ['ที่', 'ชื่อ-สกุล', `ตอนที่ 1\n${S.n1}\n(${W})`, `ตอนที่ 2\n${S.n2}\n(${S.P2})`, `รวม\n\n(${MX})`, `คิดเป็นร้อยละ\n${MX === 50 ? '(คะแนนรวมที่ได้×2)\n' : ''}(100)`]
                   : ['ที่', 'ชื่อ-สกุล', `คะแนน\n(${W})`, 'คิดเป็นร้อยละ\n(100)'];
   const nc = head.length, rooms = [...new Set(f.rows.map(x => x.room))];
   const cells = x => x.status === 'absent' ? [{ v: 'ขาดสอบ', span: nc - 2 }] : x.status === 'none' ? [{ v: 'ยังไม่บันทึกผล', span: nc - 2 }]
@@ -2756,11 +3033,11 @@ function schoolSumForm(f){
 
 /* แบบสรุปคะแนน รายโรงเรียน (เขต / เครือข่าย) */
 function areaSumForm(f){
-  const E = f.exam, p2 = E.p2, W = f.W, MX = f.MX;
+  const E = f.exam, p2 = E.p2, W = f.W, MX = f.MX, S = shp(E);
   if (!W) { toast('ครั้งนี้ยังไม่มีข้อสอบ'); return null; }
-  const title = (p2 ? 'แบบสรุปคะแนนแบบทดสอบการอ่านออกเสียง' : 'แบบสรุปคะแนนแบบทดสอบ' + E.full) + (f.level === 'net' ? ' ระดับเครือข่าย' : ' ระดับเขตพื้นที่');
+  const title = (p2 ? 'แบบสรุปคะแนนแบบทดสอบ' + S.kindName : 'แบบสรุปคะแนนแบบทดสอบ' + E.full) + (f.level === 'net' ? ' ระดับเครือข่าย' : ' ระดับเขตพื้นที่');
   const sub = `${E.label || E.name + ' ' + E.grade}  ครั้งที่ ${f.round}  ปีการศึกษา ${f.year}`;
-  const head = ['ที่', 'โรงเรียน', 'นักเรียน\nทั้งหมด', 'เข้าสอบ', 'ร้อยละ\nเข้าสอบ'].concat(p2 ? [`ตอนที่ 1\nเฉลี่ย\n(${W})`, 'ตอนที่ 2\nเฉลี่ย\n(30)', `รวม\nเฉลี่ย\n(${MX})`] : [`คะแนน\nเฉลี่ย\n(${W})`], ['ร้อยละ\nเฉลี่ย']);
+  const head = ['ที่', 'โรงเรียน', 'นักเรียน\nทั้งหมด', 'เข้าสอบ', 'ร้อยละ\nเข้าสอบ'].concat(p2 ? [`ตอนที่ 1\nเฉลี่ย\n(${W})`, `ตอนที่ 2\nเฉลี่ย\n(${S.P2})`, `รวม\nเฉลี่ย\n(${MX})`] : [`คะแนน\nเฉลี่ย\n(${W})`], ['ร้อยละ\nเฉลี่ย']);
   const nc = head.length;
   const agg = list => { const t = list.reduce((a, x) => ({ en: a.en + (x.enrolled || 0), enN: a.enN + (x.enrolled !== null ? 1 : 0), te: a.te + x.tested, sc: a.sc + x.scored, s1: a.s1 + x.sumP1, s2: a.s2 + x.sumP2, st: a.st + x.sumTotal }), { en: 0, enN: 0, te: 0, sc: 0, s1: 0, s2: 0, st: 0 });
     const en = t.enN ? t.en : null;
@@ -2793,28 +3070,30 @@ function areaSumForm(f){
 function indForm(f){
   const list = f.rows.filter(x => x.status === 'ok' || x.status === 'part');
   if (!list.length) { toast('ยังไม่มีนักเรียนที่บันทึกผลแล้ว'); return null; }
-  const W = f.W, lv = [3, 2, 1, 0], lvName = ['ดีมาก', 'ดี', 'พอใช้', 'ปรับปรุง'];
+  const S = shp(f.exam), W = f.W, lv = S.levels, C = S.comp;
+  const T = C ? 'แบบบันทึกการให้คะแนนการอ่านรู้เรื่อง' : 'แบบบันทึกการให้คะแนนอ่านออกเสียง';
+  const cw = Math.round(63 / lv.length * 100) / 100;
   const page = x => {
     const s = (x.sentences || '').split(''), cnt = lv.map(v => s.filter(c => c === String(v)).length);
-    return `<div class="pg"><h2>แบบบันทึกการให้คะแนนอ่านออกเสียง</h2>
+    return `<div class="pg"><h2>${T}</h2>
       <p class="c">${esc(THD(`Pre RT ป.1  ครั้งที่ ${f.round}  ปีการศึกษา ${f.year}`))}</p>
       <p style="margin:12px 0 0">ชื่อ – นามสกุล <span class="ln">${esc(x.name)}</span>  โรงเรียน <span class="ln">${esc(f.school)}</span>  ห้องที่ <span class="ln">${esc(THD(x.room))}</span>  เลขที่ <span class="ln">${esc(THD(x.no))}</span></p>
-      <p style="margin:12px 0 0;font-weight:700">ตอนที่ 1 การอ่านคำ</p>
+      <p style="margin:12px 0 0;font-weight:700">ตอนที่ 1 ${S.n1}</p>
       <table class="fm"><thead><tr><th>รายการ</th><th style="width:34%">คะแนนที่ได้</th></tr></thead>
-        <tbody><tr><td class="l">จำนวนคำที่อ่าน ${THD(W)} คำ (อ่านถูกต้องได้คำละ 1 คะแนน)<br><b>รวม ${THD(W)} คะแนน</b></td><td style="font-size:18pt;font-weight:700">${THD(x.p1)}</td></tr></tbody></table>
-      <p style="margin:12px 0 0;font-weight:700">ตอนที่ 2 การอ่านข้อความ</p>
-      <p style="margin:0">ให้กรรมการใส่เครื่องหมาย ✓ ลงใน ☐ ที่ตรงกับคะแนนที่นักเรียนอ่านประโยคได้</p>
-      <table class="fm"><colgroup><col style="width:15%"><col style="width:15.75%"><col style="width:15.75%"><col style="width:15.75%"><col style="width:15.75%"><col style="width:22%"></colgroup><thead><tr><th rowspan="2">ประโยคที่</th><th colspan="4">ระดับคุณภาพ (คะแนน)</th><th rowspan="2">รายการ</th></tr>
-        <tr>${lv.map((v, i) => `<th style="font-weight:400">${lvName[i]}<br>${THD(v)}</th>`).join('')}</tr></thead><tbody>
-        ${Array.from({ length: 10 }, (_, i) => `<tr><td>${THD(i + 1)}</td>${lv.map(v => `<td>${s[i] === String(v) ? '✓' : ''}</td>`).join('')}${i === 0 ? '<td rowspan="12" class="l" style="vertical-align:top">พิจารณาให้ระดับคุณภาพ (คะแนน) เป็น 3 2 1 และ 0 ตามเกณฑ์และแนวทางการให้คะแนน</td>' : ''}</tr>`).join('')}
+        <tbody><tr><td class="l">${C ? `จำนวน ${THD(W)} ข้อ (ตอบถูกได้ข้อละ 1 คะแนน)` : `จำนวนคำที่อ่าน ${THD(W)} คำ (อ่านถูกต้องได้คำละ 1 คะแนน)`}<br><b>รวม ${THD(W)} คะแนน</b></td><td style="font-size:18pt;font-weight:700">${THD(x.p1)}</td></tr></tbody></table>
+      <p style="margin:12px 0 0;font-weight:700">ตอนที่ 2 ${S.n2}</p>
+      <p style="margin:0">ให้กรรมการใส่เครื่องหมาย ✓ ลงใน ☐ ที่ตรงกับคะแนนที่นักเรียน${C ? 'เขียนได้' : 'อ่านประโยคได้'}</p>
+      <table class="fm"><colgroup><col style="width:15%">${lv.map(() => `<col style="width:${cw}%">`).join('')}<col style="width:22%"></colgroup><thead><tr><th rowspan="2">${C ? 'ข้อที่' : 'ประโยคที่'}</th><th colspan="${lv.length}">ระดับคุณภาพ (คะแนน)</th><th rowspan="2">รายการ</th></tr>
+        <tr>${lv.map(v => `<th style="font-weight:400">${S.lv[v]}<br>${THD(v)}</th>`).join('')}</tr></thead><tbody>
+        ${Array.from({ length: S.n }, (_, i) => `<tr><td>${THD(C ? W + i + 1 : i + 1)}</td>${lv.map(v => `<td>${s[i] === String(v) ? '✓' : ''}</td>`).join('')}${i === 0 ? `<td rowspan="${S.n + 2}" class="l" style="vertical-align:top">พิจารณาให้ระดับคุณภาพ (คะแนน) เป็น ${lv.join(' ')} ตามเกณฑ์และแนวทางการให้คะแนน</td>` : ''}</tr>`).join('')}
         <tr><td style="font-weight:700">รวมจำนวน ✓</td>${cnt.map(c => `<td>${THD(c)}</td>`).join('')}</tr>
         <tr><td style="font-weight:700">รวมคะแนน</td>${cnt.map((c, i) => `<td>${THD(c * lv[i])}</td>`).join('')}</tr></tbody></table>
       <table class="fm" style="margin-top:14px"><thead><tr><th>คะแนนเต็ม</th><th>คะแนนที่ได้</th></tr></thead><tbody>
-        <tr><td>ตอนที่ 1 (${THD(W)} คะแนน)</td><td>${THD(x.p1)}</td></tr><tr><td>ตอนที่ 2 (30 คะแนน)</td><td>${x.status === 'ok' ? THD(x.p2) : 'ยังไม่ครบ'}</td></tr>
+        <tr><td>ตอนที่ 1 (${THD(W)} คะแนน)</td><td>${THD(x.p1)}</td></tr><tr><td>ตอนที่ 2 (${THD(S.P2)} คะแนน)</td><td>${x.status === 'ok' ? THD(x.p2) : 'ยังไม่ครบ'}</td></tr>
         <tr style="font-weight:700"><td>รวมคะแนนเต็ม ${THD(f.MX)} คะแนน</td><td>${x.status === 'ok' ? THD(x.total) : '–'}</td></tr></tbody></table>
       <div class="sign" style="margin-top:28px"><div>ลงชื่อ ..................................................ครูผู้ประเมิน<br>(${esc(((f.evaluators || {})[x.room] || {}).name || '..................................................')})${((f.evaluators || {})[x.room] || {}).position ? '<br>' + esc(f.evaluators[x.room].position) : ''}</div></div></div>`;
   };
-  const title = 'แบบบันทึกการให้คะแนนอ่านออกเสียง';
+  const title = T;
   return { html: PAGE_CSS + list.map(page).join(''), title,
     fname: `แบบบันทึกการให้คะแนนรายคน_ครั้งที่${f.round}_${f.year}_${f.school}${f.room ? '_' + f.room : ''}`.replace(/[\\\/:*?"<>|\s]+/g, '_') };
 }
