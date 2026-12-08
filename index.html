@@ -466,6 +466,49 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
 .dlbar small{color:var(--muted)}
 .frow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 0;border-top:1px solid #EEE6F6}
 .frow>b{flex:0 0 130px}.frow>span{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+/* ----- สอบออนไลน์ (กระดาษคำตอบจำลอง) ----- */
+body.online-mode>header,body.online-mode footer,body.online-mode .helpfab{display:none!important}
+.onlbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:-6px 0 14px;padding:12px 14px;border-radius:14px;background:#EEF6FF;border:1px solid #B9D6F2}
+.onlbar:empty{display:none}.onlbar>b{color:#0B4170}.onlbar>span{flex:1 1 240px;font-size:14.5px;color:#33506E}
+.onqr img{width:132px;height:132px;border-radius:10px;background:#fff;display:block}
+.oncode{font-size:34px;font-weight:800;letter-spacing:8px;color:#0B4170;line-height:1.2}
+.onbadge{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;background:#E3F0FF;color:#0B4170;font-size:12.5px;cursor:pointer}
+.onarev{border:1px solid #EED3DF;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.onaitem{margin-top:8px}.onaitem select{width:auto;padding:4px 8px}
+.ordcmp{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.ordcmp span{padding:2px 7px;border-radius:8px;font-size:14px}.ordcmp .ok{background:#E3F7EF}.ordcmp .no{background:#FDE8EA}.ordcmp small{margin-left:4px;color:#7A1F2A}
+.onaessay{white-space:pre-wrap;background:#FFFDF6;border:1px solid #EBDDB0;border-radius:10px;padding:10px 12px;margin-top:6px;line-height:1.8;font-size:16px}
+#v-online .onhead{background:#FFF3EA;border:1px solid #F3C7A6;border-radius:12px;padding:10px 14px;line-height:1.7}
+.onnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.onnames button{display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid #F1D5E2;background:#fff;font:inherit;font-size:17px;cursor:pointer}
+.onnames button:hover{border-color:var(--pink)}.onnames button span{min-width:2em;color:var(--muted)}.onnames button small{margin-left:auto;color:var(--ok)}
+.onnames button:disabled{opacity:.55;cursor:default}
+#onExam{position:fixed;inset:0;display:flex;flex-direction:column;background:#F4F1EC;z-index:50}
+#onExam.hide{display:none}
+.onbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px;background:#fff;border-bottom:3px solid #E8742A}
+.onbar>div{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;line-height:1.3}.onbar>div span{font-size:14px;color:var(--muted)}
+.ontime{font-weight:800;color:#0B4170;font-variant-numeric:tabular-nums}.ontime.low{color:#C0262D}
+.ontabs{display:none;gap:4px}.ontabs button{border:1.5px solid #E8742A;background:#fff;color:#A2470F;border-radius:99px;padding:5px 12px;font:inherit;font-size:15px}.ontabs button.on{background:#E8742A;color:#fff}
+.onsplit{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.onbook{position:relative;border-right:1px solid #E5D9CC;background:#EDE8E2}.onbook iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.onbookopen{position:absolute;right:10px;bottom:10px}
+.onsheet{overflow:auto;padding:14px;background:#FFFDF9}
+.sheet-h{border:2px solid #E8742A;border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px;background:#FFF6EE}
+.sheet-h b{flex-basis:100%;color:#A2470F}.sheet-h small{flex-basis:100%;color:var(--muted)}
+.sheet-part{border:1.5px solid #E8742A;border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#fff}
+.sheet-t{font-weight:700;color:#A2470F;margin-bottom:8px}.sheet-t small{font-weight:400;color:#6E5563;margin-left:6px}
+.mcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 14px}
+.mcrow,.ordrow{display:flex;align-items:center;gap:3px;padding:2px 0}
+.mcrow .no{width:26px;text-align:right;margin-right:4px;font-weight:700;color:#A2470F}
+.bub{width:30px;height:30px;border-radius:50%;border:1.5px solid #E8742A;background:#fff;color:#C2531B;font-size:19px;line-height:1;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.bub.on{background:#2B1B24;border-color:#2B1B24;color:#2B1B24;box-shadow:inset 0 0 0 3px #2B1B24}
+.bub:disabled{cursor:default;opacity:.45}.ordrow.lock .bub.on{opacity:1;background:#6E5563;border-color:#6E5563}
+.ordwrap{display:flex;flex-direction:column;gap:12px}.ordbox{overflow-x:auto}
+.ordrow .no{flex:0 0 96px;font-size:14px;color:#A2470F}.ordrow .bub{width:27px;height:27px;font-size:17px;flex:0 0 auto}
+textarea.essay{width:100%;min-height:180px;line-height:2.1;font-size:18px;background:repeating-linear-gradient(#fff,#fff 37px,#E9D6C6 38px);border:1.5px solid #E8742A;border-radius:8px;padding:6px 10px}
+.onsheet .cnt{color:var(--muted)}
+.ondone{text-align:center;padding:18px}
+@media (max-width:900px){.ontabs{display:flex}.onsplit{grid-template-columns:1fr}
+  #v-online[data-pane="book"] .onsheet{display:none} #v-online[data-pane="sheet"] .onbook{display:none}}
 /* ----- ดูไฟล์ข้อสอบก่อนดาวน์โหลด ----- */
 #dPreview{max-width:1000px;width:96%;height:92vh;max-height:92vh;padding:0;display:none;flex-direction:column;overflow:hidden}
 #dPreview[open]{display:flex}
@@ -684,6 +727,27 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
       <div class="passage" id="rtPassage"></div>
     </div>
   </div>
+</section>
+
+<section id="v-online" class="hide" data-pane="book">
+  <div id="onJoin" class="wrap page" style="max-width:760px">
+    <h1 style="margin:0 0 4px">ห้องสอบออนไลน์</h1>
+    <p class="sub" style="margin:0 0 14px">ฝึกทำข้อสอบเหมือนสอบจริง อ่านข้อสอบแล้วระบายคำตอบในกระดาษคำตอบบนจอ</p>
+    <div class="card" id="onJoinBody"></div>
+  </div>
+  <div id="onExam" class="hide">
+    <div class="onbar"><div><b id="onTitle"></b><span id="onWho"></span></div>
+      <span class="ontabs"><button type="button" id="onTabBook" onclick="onPane('book')">📄 ข้อสอบ</button><button type="button" id="onTabSheet" onclick="onPane('sheet')">✏️ กระดาษคำตอบ</button></span>
+      <span id="onProg"></span><span id="onTime" class="ontime"></span>
+      <button type="button" class="btn primary sm" id="onSend" onclick="onSubmit()">ส่งคำตอบ</button></div>
+    <div class="onsplit">
+      <div class="onbook"><iframe id="onBook" title="ข้อสอบฉบับนักเรียน"></iframe>
+        <p id="onBookNone" class="pvwait" hidden>ครั้งนี้ยังไม่มีไฟล์ข้อสอบในระบบ ใช้ข้อสอบกระดาษที่ครูแจก</p>
+        <a id="onBookOpen" class="btn soft sm onbookopen" target="_blank" rel="noopener">เปิดข้อสอบเต็มจอ</a></div>
+      <div class="onsheet" id="onSheet"></div>
+    </div>
+  </div>
+  <div id="onDone" class="hide wrap page" style="max-width:640px"><div class="card" id="onDoneBody"></div></div>
 </section>
 
 <section id="v-soon" class="hide">
@@ -997,6 +1061,7 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
       </div>
     </div>
     <div class="evalbar" id="enEvalBar"></div>
+    <div class="onlbar" id="enOnline"></div>
     <div class="row" style="align-items:center;margin-bottom:10px">
       <div class="tabs" style="flex:0 0 auto" role="tablist">
         <button role="tab" id="enP1" class="on" onclick="EN.part=1;renderGrid()">ตอนที่ 1 อ่านคำ</button>
@@ -1191,6 +1256,9 @@ dialog::backdrop{background:rgba(43,27,36,.45)}
   <div id="mImp"></div>
 </div></dialog>
 
+<dialog id="dOnlAns" aria-labelledby="onaTitle" style="max-width:900px"><h3 id="onaTitle" style="margin-top:0">คำตอบสอบออนไลน์</h3>
+  <p id="onaNote" style="color:var(--muted);margin:0 0 10px"></p><div id="onaBody"></div>
+  <div class="row" style="margin-top:14px"><button class="btn primary" onclick="dOnlAns.close();renderGrid()">เสร็จ</button></div></dialog>
 <dialog id="dPreview" aria-labelledby="pvTitle"><div class="pvhead">
   <b id="pvTitle">ดูข้อสอบ</b>
   <span class="pvbtns"><a class="btn primary sm" id="pvDl" target="_blank" rel="noopener">⬇ ดาวน์โหลด</a><a class="btn soft sm" id="pvOpen" target="_blank" rel="noopener">เปิดแท็บใหม่</a><button type="button" class="btn ghost sm" onclick="closePreview()" aria-label="ปิด">✕ ปิด</button></span></div>
@@ -1257,7 +1325,7 @@ window.addEventListener('error', function (e) {
 const APP_URL = location.origin + location.pathname;
 const BOOT = (() => { const q = new URLSearchParams(location.search), lv = q.get('level'), ex = q.get('ex');
   return { page: q.get('page') === 'dash' ? 'dash' : '', embed: q.get('embed') === '1', level: ['area', 'net', 'school'].includes(lv) ? lv : 'area',
-           key: String(q.get('key') || '').slice(0, 60).replace(/[<>"'&]/g, ''), ex: ['rt1', 'nt3', 'on6', 'on9'].includes(ex) ? ex : 'rt1' }; })();
+           key: String(q.get('key') || '').slice(0, 60).replace(/[<>"'&]/g, ''), ex: ['rt1', 'nt3', 'on6', 'on9'].includes(ex) ? ex : 'rt1', online: String(q.get('online') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) }; })();
 </script>
 <script>
 let EX = 'rt1';
@@ -1278,7 +1346,9 @@ function shp(e){
     lv: e.lv || ['ปรับปรุง', 'พอใช้', 'ดี', 'ดีมาก'], unit: comp || nt ? 'ข้อ' : B.unit, ok: comp || nt ? 'ถูก' : B.ok, no: comp || nt ? 'ผิด' : B.no,
     kindName: e.kindName || 'การอ่านออกเสียง', full: e.full || B.full, levels: Array.from({ length: mx + 1 }, (_, i) => mx - i),
     lvOf: i => nt ? (steps[i] || [list[i], 0]) : Array.from({ length: mx + 1 }, (_, k) => mx - k), P1: W => W * w,
-    dec: c => c === '-' || c === undefined || c === '' ? null : (e.half ? parseInt(c, 36) / 2 : Number(c)) };
+    dec: c => c === '-' || c === undefined || c === '' ? null : (e.half ? parseInt(c, 36) / 2 : Number(c)),
+    L: (i, W) => (nt && (e.p2labels || [])[i]) || String(W + i + 1), type: i => (e.p2types || [])[i] || '',
+    stTxt: i => { const st = nt ? (steps[i] || []) : []; if (st.length > 6) { const d = Math.abs(st[0] - st[1]); return `0–${st[0]} (ทีละ ${d})`; } return st.join(' / '); } };
 }
 function P2of(r){ return r && r.exam ? shp(r.exam).P2 : 30; }
 function exLabels(){ document.querySelectorAll('.exl').forEach(e => e.textContent = XM().label); document.querySelectorAll('.exf').forEach(e => e.textContent = XM().full); }
@@ -1472,11 +1542,11 @@ function showPhoto(){ const p = LB[LBI]; $('lbImg').src = p.imageUrl; $('lbImg')
 function stepPhoto(d){ LBI = (LBI + d + LB.length) % LB.length; showPhoto(); }
 
 /* ---------- นำทาง ---------- */
-const VIEWS = ['home','thai','news','works','rt','soon','login','register','school','admin','rtentry','rtrep','dash','sped'];
+const VIEWS = ['home','thai','news','works','rt','soon','login','register','school','admin','rtentry','rtrep','dash','sped','online'];
 function toggleMenu(force){ const h = document.querySelector('header.top'), on = typeof force === 'boolean' ? force : !h.classList.contains('open');
   h.classList.toggle('open', on); $('menuBtn').setAttribute('aria-expanded', on); }
 function go(v, anchor){
-  toggleMenu(false);
+  toggleMenu(false); if (v !== 'online') onlineMode(false);
   VIEWS.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
   exLabels();
   document.body.classList.toggle('on-entry', v === 'rtentry');
@@ -1525,14 +1595,14 @@ async function loadRT(force, round){
 function rtRoundTabs(){
   const X = XM(), rs = RT.rounds || [];
   $('rtRounds').innerHTML = rs.map(x => `<button role="tab" type="button" class="${x.round === RT.round ? 'on' : ''}" onclick="loadRT(false,${x.round})">ครั้งที่ ${x.round}${X.id === 'rt1' ? ` · ${x.kind === 'comp' ? 'อ่านรู้เรื่อง' : 'อ่านออกเสียง'}` : ''} <small style="opacity:.75">(ชุดที่ ${x.set})</small></button>`).join('');
-  const fs = RT.files || [], st = fs.find(f => f.role === 'student'), cm = fs.find(f => f.role === 'committee');
+  const fs = RT.files || [], st = fs.find(f => f.role === 'student'), cm = fs.find(f => f.role === 'committee'), sh = fs.find(f => f.role === 'sheet'), cr = fs.find(f => f.role === 'criteria');
   $('rtFiles').innerHTML = !fs.length ? (RT.kind === 'comp' ? '<small>ไฟล์ข้อสอบฉบับเต็ม (มีรูปภาพ) รอ ศน. แนบในระบบ</small>' : '')
-    : `<b>ข้อสอบชุดที่ ${RT.setNo}</b>${st ? `<button type="button" class="btn primary sm" onclick="openPreview('student')">👁 ฉบับนักเรียน</button>` : ''}${cm ? `<button type="button" class="btn soft sm" onclick="openPreview('committee')">👁 ฉบับกรรมการ (เฉลย)</button>` : ME ? '' : '<small>เข้าสู่ระบบเพื่อดูฉบับกรรมการ</small>'}<small>กดเพื่อดูก่อน แล้วค่อยดาวน์โหลด</small>`;
+    : `<b>ข้อสอบชุดที่ ${RT.setNo}</b>${st ? `<button type="button" class="btn primary sm" onclick="openPreview('student')">👁 ฉบับนักเรียน</button>` : ''}${sh ? `<button type="button" class="btn soft sm" onclick="openPreview('sheet')">👁 กระดาษคำตอบ</button>` : ''}${cr ? `<button type="button" class="btn soft sm" onclick="openPreview('criteria')">👁 เกณฑ์การตรวจ</button>` : ''}${cm ? `<button type="button" class="btn soft sm" onclick="openPreview('committee')">👁 ฉบับกรรมการ (เฉลย)</button>` : ME ? '' : '<small>เข้าสู่ระบบเพื่อดูฉบับกรรมการ</small>'}<small>กดเพื่อดูก่อน แล้วค่อยดาวน์โหลด</small>`;
 }
 /* ดูไฟล์ข้อสอบในหน้าเว็บก่อนดาวน์โหลด (ตัวแสดงไฟล์ของ Google Drive) */
 function openPreview(role){
   const f = ((RT && RT.files) || []).find(x => x.role === role); if (!f) return;
-  $('pvTitle').textContent = (role === 'student' ? 'ฉบับนักเรียน' : 'ฉบับกรรมการ (เฉลย)') + ' · ' + f.name;
+  $('pvTitle').textContent = ({ student: 'ฉบับนักเรียน', committee: 'ฉบับกรรมการ (เฉลย)', sheet: 'กระดาษคำตอบ', criteria: 'เกณฑ์การตรวจ' }[role] || '') + ' · ' + f.name;
   $('pvDl').href = f.download; $('pvOpen').href = f.url; $('pvWait').hidden = false;
   const fr = $('pvFrame'); fr.onload = () => { $('pvWait').hidden = true; }; fr.src = f.preview || f.url.replace(/\/view$/, '/preview');
   $('dPreview').showModal();
@@ -1573,7 +1643,8 @@ function renderNTRoom(){
   $('rtComp').innerHTML = `<div class="card soft-bg" style="border:none"><h3 style="margin:0 0 8px;font-size:20px">ขั้นตอนการสอบและบันทึกผล</h3><ol style="margin:0;padding-left:22px">
       <li>สอบพร้อมกันทั้งห้องตามเวลาที่กำหนดในแบบทดสอบ ใช้<b>ฉบับนักเรียน</b> ดาวน์โหลดได้จากปุ่มด้านบน</li>
       <li>ตอนที่ 1 แบบเลือกตอบ ข้อ 1–${W} ตอบถูกข้อละ ${w} คะแนน (${W * w} คะแนน) ครูตรวจแล้วกรอก <b>1 = ถูก 0 = ผิด</b> ระบบคูณ ${w} ให้เอง</li>
-      ${it.length ? `<li>ตอนที่ 2 แบบเขียนตอบ ข้อ ${W + 1}–${W + it.length} (${P2} คะแนน) ให้คะแนนตามเกณฑ์ ` + it.map((x, i) => `ข้อ ${W + i + 1} เต็ม ${x.max}`).join(', ') + '</li>' : ''}
+      ${it.length ? `<li>ตอนที่ 2${it.some(x => x.type === 'order') ? ' (เรียงลำดับ / เขียนตอบ)' : ' แบบเขียนตอบ'} ข้อ ${it[0].label || W + 1}–${it[it.length - 1].label || W + it.length} (${P2} คะแนน) ให้คะแนนตามเกณฑ์ ` + it.map((x, i) => `ข้อ ${x.label || W + i + 1} เต็ม ${x.max}`).join(', ') + '</li>' : ''}
+      <li><b>สอบออนไลน์ได้</b> ครูกด บันทึกผล → <b>เปิดสอบออนไลน์</b> นักเรียนสแกน QR แล้วเลือกชื่อตัวเอง ทำข้อสอบบนจอพร้อมกระดาษคำตอบแบบ สทศ. ระบบตรวจปรนัยให้ทันที</li>
       <li>เข้าสู่ระบบ กด <b>บันทึกผล</b> เลือก <b>ครั้งที่ ${RT.round}</b> แล้วกรอกคะแนนทั้ง 2 ตอน (หรือใช้ไฟล์ Excel)</li>
       <li>คะแนนเต็ม ${full} คะแนน ออก<b>แบบบันทึกคะแนน</b>แยกตามสาระได้ที่หน้าสารสนเทศโรงเรียน</li></ol></div>
     <h3 style="margin:26px 0 10px;font-size:20px">ตอนที่ 1 แบบเลือกตอบ ${lock ? '' : 'และเฉลย'}</h3>
@@ -1581,7 +1652,7 @@ function renderNTRoom(){
       ${RT.words.map(x => `<tr><td>${x.no}</td><td style="text-align:left">${esc(/^ข้อ \d+$/.test(x.text) ? '' : x.text)}</td><td style="text-align:left;white-space:nowrap">${esc(x.category)}</td>${lock ? '' : `<td style="font-size:19px;font-weight:700;color:var(--pink-d)">${esc(x.reading)}</td>`}</tr>`).join('')}</tbody></table></div>
     ${it.length ? `<h3 style="margin:22px 0 10px;font-size:20px">ตอนที่ 2 แบบเขียนตอบ ${lock ? '' : '(เกณฑ์การให้คะแนน)'}</h3>
     <div class="scroll card" style="padding:8px 16px"><table><thead><tr><th>ข้อ</th><th>คำถาม / รูปแบบ</th><th>ตัวชี้วัด</th><th>คะแนน</th>${lock ? '' : '<th>คะแนนเต็ม / แนวคำตอบ</th><th>คะแนนบางส่วน</th>'}</tr></thead><tbody>
-      ${it.map((x, i) => `<tr><td>${W + i + 1}</td><td style="text-align:left">${pre(x.note)}${x.type ? `<br><small style="color:var(--muted)">${esc(x.type)}</small>` : ''}</td><td style="text-align:left;white-space:nowrap">${esc(x.ind)}</td><td style="white-space:nowrap">เต็ม ${x.max}<br><small>(${(x.steps || []).join(' / ')})</small></td>${lock ? '' : `<td style="text-align:left;font-size:15px">${pre(x.answer)}</td><td style="text-align:left;font-size:15px">${pre(x.partial)}</td>`}</tr>`).join('')}</tbody></table></div>` : ''}
+      ${it.map((x, i) => `<tr><td>${esc(x.label || W + i + 1)}</td><td style="text-align:left">${pre(x.note)}${x.type ? `<br><small style="color:var(--muted)">${esc({ order: 'เรียงลำดับ', essay: 'อัตนัย เขียนตอบ' }[x.type] || x.type)}</small>` : ''}${x.given ? `<br><small>กำหนดให้: ${esc(x.given.split(',').map(g => `ลำดับที่ ${g.split('=')[0]} = หมายเลข ${g.split('=')[1]}`).join(', '))}</small>` : ''}</td><td style="text-align:left;white-space:nowrap">${esc(x.ind)}</td><td style="white-space:nowrap">เต็ม ${x.max}<br><small>(${(x.steps || []).length > 6 ? `0–${x.max} ทีละ ${Math.abs(x.steps[0] - x.steps[1])}` : (x.steps || []).join(' / ')})</small></td>${lock ? '' : `<td style="text-align:left;font-size:15px">${pre(x.answer)}</td><td style="text-align:left;font-size:15px">${pre(x.partial)}</td>`}</tr>`).join('')}</tbody></table></div>` : ''}
     ${lock ? '<p class="msg" style="margin:10px 0 0">เฉลยและเกณฑ์การให้คะแนนแสดงเมื่อโรงเรียนหรือ ศน. เข้าสู่ระบบ</p>' : ''}`;
 }
 /** ห้อง Pre RT: ชุดการอ่านรู้เรื่อง (สอบด้วยกระดาษ มีรูปภาพ) */
@@ -1955,11 +2026,11 @@ async function loadRTEdit(keepMsg){
     RTK = r.kind || (EX === 'rt1' ? 'oral' : 'mc'); $('rtKind').value = RTK;
     RTE = r.words.map(w => ({ text: (!X.p2 || RTK === 'nt') && w.text === 'ข้อ ' + w.no ? '' : w.text, reading: w.reading, category: w.category }));
     $('rtPass').value = r.passage || ''; $('rtGenN').value = RTE.length || ''; $('rtP1w').value = r.p1w || 1;
-    RTP2 = (r.p2items || []).map(x => ({ answer: x.answer || '', partial: x.partial || '', note: x.note || '', ind: x.ind || '', type: x.type || '', max: x.max || '', steps: (x.steps || []).join(', ') })); $('rtP2Max').value = r.p2max || 2;
+    RTP2 = (r.p2items || []).map(x => ({ answer: x.answer || '', partial: x.partial || '', note: x.note || '', ind: x.ind || '', type: x.type || '', max: x.max || '', steps: (x.steps || []).join(', '), label: x.label || '', key: x.key || '', given: x.given || '', words: x.words || '' })); $('rtP2Max').value = r.p2max || 2;
     RTFILES = r.files || []; renderSetFiles(); rtLayout(); }
   catch(e){ msg('mRT', e.message); }
 }
-const FROLE = { student: 'ฉบับนักเรียน', committee: 'ฉบับกรรมการ (มีเฉลย)' };
+const FROLE = { student: 'ฉบับนักเรียน', committee: 'ฉบับกรรมการ (มีเฉลย)', sheet: 'กระดาษคำตอบ', criteria: 'เกณฑ์การตรวจ / คู่มือ' };
 function renderSetFiles(){
   $('rtFileRows').innerHTML = Object.keys(FROLE).map(k => { const f = RTFILES.find(x => x.role === k);
     return `<div class="frow"><b>${FROLE[k]}</b><span>${f ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>` : '<span style="color:var(--muted)">ยังไม่มีไฟล์</span>'}</span>
@@ -2010,7 +2081,11 @@ function renderP2Edit(){
   if (rtIsNT()) {
     $('rtP2Head').innerHTML = '<tr><th>ข้อ</th><th>คำถาม / รูปแบบ</th><th>ตัวชี้วัด</th><th>คะแนนเต็ม</th><th>ระดับคะแนนที่ให้ได้</th><th>เกณฑ์คะแนนเต็ม / แนวคำตอบ</th><th>เกณฑ์คะแนนบางส่วน</th><th></th></tr>';
     $('rtP2Edit').innerHTML = RTP2.map((x, i) => `<tr><td>${W + i + 1}</td>
-      <td><textarea oninput="RTP2[${i}].note=this.value" aria-label="ข้อ ${W + i + 1} คำถาม">${esc(x.note)}</textarea><input value="${esc(x.type)}" oninput="RTP2[${i}].type=this.value" placeholder="รูปแบบ เช่น เขียนตอบสั้น" aria-label="ข้อ ${W + i + 1} รูปแบบ" style="margin-top:4px"></td>
+      <td><div style="display:flex;gap:6px;margin-bottom:4px"><input value="${esc(x.label || '')}" oninput="RTP2[${i}].label=this.value" placeholder="เลขข้อ" aria-label="ข้อ ${W + i + 1} เลขข้อที่แสดง" style="width:70px">
+        <select onchange="RTP2[${i}].type=this.value;renderP2Edit()" aria-label="ข้อ ${W + i + 1} รูปแบบ">${[['', 'เขียนตอบ'], ['order', 'เรียงลำดับ'], ['essay', 'อัตนัย (เรียงความ/สรุปความ)']].map(([v, t]) => `<option value="${v}"${(['order', 'essay'].includes(x.type) ? x.type : '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+        <textarea oninput="RTP2[${i}].note=this.value" aria-label="ข้อ ${W + i + 1} คำถาม" placeholder="คำถาม">${esc(x.note)}</textarea>
+        ${x.type === 'order' ? `<input value="${esc(x.key || '')}" oninput="RTP2[${i}].key=this.value" placeholder="เฉลยลำดับ เช่น 8,4,7,10" aria-label="ข้อ ${W + i + 1} เฉลยลำดับ" style="margin-top:4px">
+        <input value="${esc(x.given || '')}" oninput="RTP2[${i}].given=this.value" placeholder="ลำดับที่โจทย์ให้ไว้ เช่น 2=2,13=11" aria-label="ข้อ ${W + i + 1} ลำดับที่ให้ไว้" style="margin-top:4px">` : ''}</td>
       <td><input value="${esc(x.ind)}" oninput="RTP2[${i}].ind=this.value" placeholder="ท 2.1 ป.3/2" aria-label="ข้อ ${W + i + 1} ตัวชี้วัด" style="min-width:120px"></td>
       <td><input type="number" min="0.5" max="17" step="0.5" value="${esc(x.max)}" oninput="RTP2[${i}].max=+this.value" aria-label="ข้อ ${W + i + 1} คะแนนเต็ม" style="width:80px"></td>
       <td><input value="${esc(x.steps)}" oninput="RTP2[${i}].steps=this.value" placeholder="เช่น 5, 2.5, 0 (เว้นว่าง = ทุกคะแนน)" aria-label="ข้อ ${W + i + 1} ระดับคะแนน" style="min-width:130px"></td>
@@ -2151,10 +2226,53 @@ function parseExamDoc(blocks){
   return out;
 }
 
+/** แบบเฉลยรูปแบบ O-NET ป.6 (ตารางเฉลย + เรียงลำดับ + อัตนัย) */
+function parseONetKey(L, all){
+  const out = { kind: 'nt', set: null, committee: true, words: [], p2items: [], p1w: 1, warn: [] };
+  const key = {};
+  L.forEach(t => { const m = t.match(/^(\d{1,2})\s+([1-5])(?:\s+(\d{1,2})\s+([1-5]))?$/); if (m) { key[+m[1]] = m[2]; if (m[3]) key[+m[3]] = m[4]; } });
+  const nM = all.match(/จำนวน\s*(\d+)\s*ข้อ\s*\n?\s*\(?\s*ข้อ\s*1\s*[-–]\s*(\d+)/) || all.match(/ข้อ\s*1\s*[-–]\s*(\d+)\s*\)?\s*ข้อละ/);
+  const n = Math.max(...Object.keys(key).map(Number), nM ? +(nM[2] || nM[1]) : 0);
+  const w = all.match(/ข้อละ\s*(\d+(?:\.\d+)?)\s*คะแนน\s*รวม/); out.p1w = w ? +w[1] : 1;
+  for (let i = 1; i <= n; i++) out.words.push({ text: 'ข้อ ' + i, reading: key[i] || '', category: '' });
+  // ตอนที่ 2 เรียงลำดับ: หัวข้อย่อย 21.1, 21.2 ...
+  const heads = []; L.forEach((t, i) => { const m = t.match(/^(\d{1,2}\.\d)\s+(.*)$/); if (m && /เรียง/.test(t + (L[i + 1] || ''))) heads.push({ label: m[1], i }); });
+  heads.forEach((h, k) => {
+    const end = k + 1 < heads.length ? heads[k + 1].i : (L.findIndex((t, q) => q > h.i && /^ตอนที่\s*3/.test(t)) + 1 || L.length) - 1;
+    const B = L.slice(h.i, end), txt = B.join(' ');
+    const mx = txt.match(/\(\s*(\d+(?:\.\d+)?)\s*คะแนน\s*\)/);
+    const words = {}; B.forEach(t => { let m; const re = /(?:^|\s)(\d{1,2})\.\s*([^\s\d.][^\s]*)/g; while ((m = re.exec(t))) if (!/คำลำดับ/.test(t)) words[+m[1]] = m[2]; });
+    const nW = Math.max(0, ...Object.keys(words).map(Number));
+    let order = []; B.forEach(t => { const m = t.match(/คำลำดับที่\s*(\d+)\s*ในประโยค\s*คือหมายเลข\s*(\d+)/); if (m && /^\d+\.\s*คำลำดับ/.test(t)) order[+m[1] - 1] = +m[2]; });
+    if (order.filter(Boolean).length < nW) { order = []; B.forEach(t => { const m = t.match(/^(\d{1,2})\s+(\S.*)$/); if (m && +m[1] <= nW && !/คะแนน/.test(t)) order.push(+m[1]); }); }
+    const given = []; let g; const gre = /ลำดับที่\s*(\d+)\s*ในประโยค\s*คือหมายเลข\s*(\d+)/g;
+    const intro = B.slice(0, 6).filter(t => !/^\d+\.\s*คำลำดับ/.test(t)).join(' ');
+    while ((g = gre.exec(intro))) given.push(+g[1] + '=' + +g[2]);
+    const max = mx ? +mx[1] : 0;
+    given.forEach(x => { const [p, v] = x.split('=').map(Number); if (order.length && order[p - 1] !== v) out.warn.push(`ข้อ ${h.label}: โจทย์บอกว่าคำลำดับที่ ${p} คือหมายเลข ${v} แต่เฉลยลำดับที่ ${p} คือหมายเลข ${order[p - 1]} (หมายเลข ${v} อยู่ลำดับที่ ${order.indexOf(v) + 1}) กรุณาตรวจต้นฉบับ`); });
+    if (order.length !== nW || !nW) out.warn.push(`ข้อ ${h.label}: อ่านเฉลยการเรียงลำดับได้ไม่ครบ กรุณาตรวจ`);
+    out.p2items.push({ no: 0, label: h.label, type: 'order', note: B[0].replace(/^\d+\.\d\s*/, '').slice(0, 300), ind: '', max,
+      steps: Array.from({ length: max + 1 }, (_, i) => max - i).join(', '), key: order.join(','), given: given.join(','),
+      answer: order.map(v => `${v} ${words[v] || ''}`.trim()).join(' / '), partial: '', words: Array.from({ length: nW }, (_, i) => words[i + 1] || '').join('|') });
+  });
+  const e = L.findIndex(t => /^ตอนที่\s*3/.test(t));
+  if (e > -1) {
+    const t = L[e], mx = t.match(/(\d+(?:\.\d+)?)\s*คะแนน/), lab = (t.match(/ข้อ\s*(\d+)\)/) || [])[1] || String(n + 2);
+    const max = mx ? +mx[1] : 0;
+    out.p2items.push({ no: 0, label: lab, type: 'essay', note: 'เขียนสรุปใจความสำคัญของบทอ่าน', ind: '', max,
+      steps: Array.from({ length: max * 2 + 1 }, (_, i) => max - i / 2).join(', '), answer: L.slice(e + 1).filter(x => !/^<<PAGE>>$|^\d{1,3}$/.test(x)).join('\n').slice(0, 3000), partial: '' });
+  }
+  out.full = out.words.length * out.p1w + out.p2items.reduce((a, x) => a + (x.max || 0), 0);
+  const fm = all.match(/คะแนนเต็ม\s*(\d+)\s*คะแนน/); if (fm && +fm[1] !== out.full) out.warn.push(`ไฟล์ระบุคะแนนเต็ม ${fm[1]} แต่อ่านได้รวม ${out.full} คะแนน`);
+  if (out.words.some(w => !w.reading)) out.warn.push('บางข้อไม่พบเฉลย กรุณาตรวจ');
+  out.warn.push('ไฟล์เฉลยไม่มีตัวชี้วัดรายข้อ ใส่เพิ่มในช่อง "ตัวชี้วัด" ได้ (ใช้แยกสาระในแบบบันทึกคะแนน)');
+  return out;
+}
 /** อ่านแบบทดสอบ NT / O-NET จากบรรทัดข้อความ (PDF หรือ Word): ตอนที่ 1 เลือกตอบ ตอนที่ 2 เขียนตอบ */
 function parseNTLines(lines){
   const L = lines.map(t => ARAB(t).replace(/ํา/g, 'ำ').replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim()).filter(Boolean);
   const all = L.join('\n');
+  if (/ข้อ\s*คำตอบ\s*ข้อ\s*คำตอบ/.test(all)) { const r = parseONetKey(L, all); const sm = all.match(/ชุดที่\s*(\d+)/); r.set = sm ? +sm[1] : null; return r; }
   const junk = t => /^\d{1,3}$/.test(t) || /^ชื่อ\.{3,}/.test(t) || /^โรงเรียน\.{3,}/.test(t) || /^<<PAGE>>$/.test(t) || /^[….\s\d]*$/.test(t.replace(/^\d+\.?\s*/, '')) || /^ตอบ\s*\d\.?$/.test(t);
   const setM = all.match(/ชุดที่\s*(\d+)/), committee = /\d\)\s*ถูก/.test(all) || /ฉบับเฉลย|ฉบับกรรมการ/.test(all.slice(0, 1500));
   const out = { kind: 'nt', set: setM ? +setM[1] : null, committee, words: [], p2items: [], p1w: 1, warn: [] };
@@ -2262,11 +2380,11 @@ async function importExamDocx(inp){
     try { RTFILES = (await api('adminGetRT', store.get(), +$('rtSetSel').value || 1, EX)).files || []; renderSetFiles(); } catch(e){}
     RTE = r.words.map(w => ({ text: w.text, reading: w.reading, category: w.category }));
     $('rtPass').value = r.passage || ''; $('rtGenN').value = RTE.length;
-    if (r.kind === 'nt') { $('rtP1w').value = r.p1w || 1; RTP2 = r.p2items.map(x => ({ note: x.note, ind: x.ind, type: x.type, max: x.max, steps: x.steps, answer: x.answer, partial: x.partial })); }
+    if (r.kind === 'nt') { $('rtP1w').value = r.p1w || 1; RTP2 = r.p2items.map(x => ({ note: x.note, ind: x.ind, type: x.type, max: x.max, steps: x.steps, answer: x.answer, partial: x.partial, label: x.label || '', key: x.key || '', given: x.given || '', words: x.words || '' })); }
     else { RTP2 = r.p2items.map(x => ({ answer: x.answer, partial: x.partial, note: x.note })); $('rtP2Max').value = r.p2max || 2; }
     rtLayout();
     const kn = r.kind === 'nt' ? 'เลือกตอบ + เขียนตอบ' : r.kind === 'comp' ? 'การอ่านรู้เรื่อง' : 'การอ่านออกเสียง';
-    const detail = r.kind === 'nt' ? `ตอนที่ 1 ${r.words.length} ข้อ ข้อละ ${r.p1w} คะแนน  ตอนที่ 2 ${r.p2items.length} ข้อ (${r.p2items.map(x => `ข้อ ${x.no} เต็ม ${x.max}`).join(', ')})`
+    const detail = r.kind === 'nt' ? `ตอนที่ 1 ${r.words.length} ข้อ ข้อละ ${r.p1w} คะแนน  ตอนที่ 2 ${r.p2items.length} ข้อ (${r.p2items.map(x => `ข้อ ${x.label || x.no} เต็ม ${x.max}`).join(', ')})`
       : `ตอนที่ 1 ${r.words.length} ${r.kind === 'comp' ? 'ข้อ' : 'คำ'}${r.kind === 'comp' ? `  ตอนที่ 2 ${r.p2n} ข้อ ข้อละ ${r.p2max} คะแนน` : '  ตอนที่ 2 อ่านข้อความ 10 ประโยค'}`;
     $('rtDocMsg').innerHTML = `<div class="msg ok" style="margin:0 0 12px"><b>อ่านไฟล์แล้ว: ${kn} ชุดที่ ${r.set || +$('rtSetSel').value} (${r.committee ? 'ฉบับกรรมการ/เฉลย' : 'ฉบับนักเรียน'})</b><br>
       ${detail}  รวมคะแนนเต็ม ${r.full}
@@ -2373,7 +2491,7 @@ function renderEntry(){
   $('enDate').value = d.testDate || ''; $('enDate').disabled = enLocked();
   $('enRooms').innerHTML = enRooms().map((r, i) => `<button class="chip ${r === EN.room ? 'on' : ''}" data-i="${i}">${esc(r)} <small>(${d.students.filter(x => x.room === r).length} คน)</small></button>`).join(' ') || '<span style="color:var(--muted)">ยังไม่มีห้อง</span>';
   $('enRooms').querySelectorAll('button').forEach(b => b.onclick = () => { EN.room = enRooms()[b.dataset.i]; renderEntry(); });
-  renderEval(); renderGrid();
+  renderEval(); renderGrid(); renderOnlineBar();
 }
 /* ---------- ครูผู้ประเมินรายห้อง ---------- */
 function evData(){ return (EN.data && EN.data.evaluators) || (EN.data.evaluators = { now: {}, last: {} }); }
@@ -2411,16 +2529,16 @@ function renderGrid(){
     $('enFull').innerHTML = `${ICO_BEAR}<span>0 คน</span>`; $('enBar').classList.add('dim'); return;
   }
   $('enHint').innerHTML = P1 ? `แตะช่อง 1 ครั้ง = ${ICO_FLOWER} ${X.ok}  แตะอีกครั้ง = ${ICO_BUD} ${X.no}${S.w > 1 ? `  (ตอบถูกข้อละ ${S.w} คะแนน ระบบคูณให้เอง)` : ''}  เด็กที่ได้คะแนนเต็มจะได้น้องหมี ${ICO_BEAR}`
-                               : S.nt ? 'เลือกคะแนนรายข้อตามเกณฑ์: ' + S.list.map((m, i) => `ข้อ ${W + i + 1} เต็ม ${m} (${S.lvOf(i).join(' / ')})`).join('  ')
+                               : S.nt ? 'เลือกคะแนนรายข้อตามเกณฑ์: ' + S.list.map((m, i) => `ข้อ ${S.L(i, W)} เต็ม ${m} (${S.stTxt(i)})`).join('  ')
                                : `เลือกคะแนนราย${S.u2} ` + S.levels.map(v => `${v} ${S.lv[v]}`).join('  ');
   const cols = P1 ? d.words.map((w, i) => X.p2 && !S.nt ? `<th class="w" title="${esc(w.category)}"><small>${i + 1}</small>${esc(w.text)}</th>` : `<th class="w" title="${esc(w.category)}"><small>ข้อ</small>${i + 1}</th>`)
-                  : Array.from({ length: S.n }, (_, i) => `<th class="w"><small>${S.comp || S.nt ? 'ข้อ' : 'ประโยค'}</small>${S.comp || S.nt ? W + i + 1 : i + 1}${S.nt ? `<small>เต็ม ${S.list[i]}</small>` : ''}</th>`);
+                  : Array.from({ length: S.n }, (_, i) => `<th class="w"><small>${S.comp || S.nt ? 'ข้อ' : 'ประโยค'}</small>${S.nt ? S.L(i, W) : S.comp ? W + i + 1 : i + 1}${S.nt ? `<small>เต็ม ${S.list[i]}</small>` : ''}</th>`);
   let h = `<thead><tr><th class="c0">เลขที่</th><th class="c1">ชื่อ–สกุล</th><th>ขาดสอบ</th>${cols.join('')}${X.p2 ? `<th>ตอน 1<br><small>/${S.P1(W)}</small></th><th>ตอน 2<br><small>/${S.P2}</small></th>` : `<th>คะแนน<br><small>/${W}</small></th>`}<th>ร้อยละ</th><th>สถานะ</th>${!lock ? '<th>เครื่องมือ</th>' : ''}</tr></thead><tbody>`;
   list.forEach(s => {
     const r = EN.rows[s.id], c = rowCalc(s.id), dis = lock || r.absent ? 'disabled' : '';
     const cells = P1 ? r.w.map((v, i) => `<td><button type="button" class="cell ${v === 1 ? 'ok' : v === 0 ? 'no' : ''}" ${dis} aria-label="${esc(s.name)} ${X.p2 ? 'คำ ' + esc(d.words[i].text) : 'ข้อ ' + (i + 1)}: ${v === 1 ? X.ok : v === 0 ? X.no : 'ยังไม่บันทึก'}" onclick="tapCell('${s.id}',${i})">${v === 1 ? ICO_FLOWER : v === 0 ? ICO_BUD : '·'}</button></td>`)
                      : r.s.map((v, i) => `<td><select class="${v === null ? '' : 's' + (S.nt ? (v === S.list[i] ? 3 : v ? 1 : 0) : v)}" ${dis} aria-label="${esc(s.name)} ${S.u2}ที่ ${S.comp || S.nt ? W + i + 1 : i + 1}" onchange="setSent('${s.id}',${i},this.value)"><option value=""${v === null ? ' selected' : ''}>–</option>${S.lvOf(i).map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${o}</option>`).join('')}</select></td>`);
-    h += `<tr class="${r.absent ? 'absent' : ''}"><td class="c0"><b>${s.no}</b></td><td class="c1"><button type="button" onclick="openEditStu('${s.id}')" title="แก้ไขข้อมูลนักเรียน">${esc(s.name)}${badge(c, W).replace('kid-badge', 'kid-badge' + (EN.cheer === s.id ? ' pop' : ''))}${EN.dirty.has(s.id) ? '<small style="color:var(--pink-d)">● ยังไม่บันทึก</small>' : ''}</button>${!P1 && !lock && !r.absent ? `<span class="fillall"><small>ทั้งแถว</small>${S.nt ? `<button type="button" class="s3" onclick="fillSent('${s.id}','max')" aria-label="${esc(s.name)} ให้คะแนนเต็มทุกข้อ">เต็ม</button><button type="button" class="s0" onclick="fillSent('${s.id}',0)" aria-label="${esc(s.name)} ให้ 0 คะแนนทุกข้อ">0</button>`
+    h += `<tr class="${r.absent ? 'absent' : ''}"><td class="c0"><b>${s.no}</b></td><td class="c1"><button type="button" onclick="openEditStu('${s.id}')" title="แก้ไขข้อมูลนักเรียน">${esc(s.name)}${badge(c, W).replace('kid-badge', 'kid-badge' + (EN.cheer === s.id ? ' pop' : ''))}${EN.dirty.has(s.id) ? '<small style="color:var(--pink-d)">● ยังไม่บันทึก</small>' : ''}</button>${onlineBadge(s.id)}${!P1 && !lock && !r.absent ? `<span class="fillall"><small>ทั้งแถว</small>${S.nt ? `<button type="button" class="s3" onclick="fillSent('${s.id}','max')" aria-label="${esc(s.name)} ให้คะแนนเต็มทุกข้อ">เต็ม</button><button type="button" class="s0" onclick="fillSent('${s.id}',0)" aria-label="${esc(s.name)} ให้ 0 คะแนนทุกข้อ">0</button>`
         : S.levels.map(v => `<button type="button" class="s${v}" onclick="fillSent('${s.id}',${v})" aria-label="${esc(s.name)} ให้ ${v} คะแนนทุก${S.u2}">${v}</button>`).join('')}</span>` : ''}</td>
       <td><input type="checkbox" ${lock ? 'disabled' : ''} ${r.absent ? 'checked' : ''} aria-label="${esc(s.name)} ขาดสอบ" onchange="setAbsent('${s.id}',this.checked)" style="width:20px;height:20px;accent-color:var(--pink)"></td>
       ${cells.join('')}<td class="sum">${r.absent ? '–' : c.p1}</td>${X.p2 ? `<td class="sum">${r.absent ? '–' : c.p2}</td>` : ''}<td class="sum"><b>${r.absent || !c.complete ? '–' : pctTxt(c.pct)}</b></td>
@@ -2543,7 +2661,7 @@ async function downloadTemplate(){
 /* ---------- คะแนนผ่าน Excel: ดาวน์โหลดแบบบันทึก (1 แผ่นงานต่อห้อง) และนำเข้ากลับ ---------- */
 const SC_ID = 'รหัสระบบ (ห้ามแก้ไข)';
 function scHead(){ const X = XM(), d = EN.data, S = ES(), W = d.words.length;
-  return ['เลขที่', 'ชื่อ–สกุล', 'ขาดสอบ'].concat(d.words.map((w, i) => S.p2 && !S.nt ? `${i + 1}. ${w.text}` : `ข้อ ${i + 1}`), S.p2 ? Array.from({ length: S.n }, (_, i) => S.nt ? `ข้อ ${W + i + 1} (เต็ม ${S.list[i]})` : S.comp ? `ข้อ ${W + i + 1}` : `ประโยค ${i + 1}`) : [], [SC_ID]); }
+  return ['เลขที่', 'ชื่อ–สกุล', 'ขาดสอบ'].concat(d.words.map((w, i) => S.p2 && !S.nt ? `${i + 1}. ${w.text}` : `ข้อ ${i + 1}`), S.p2 ? Array.from({ length: S.n }, (_, i) => S.nt ? `ข้อ ${S.L(i, W)} (เต็ม ${S.list[i]})` : S.comp ? `ข้อ ${W + i + 1}` : `ประโยค ${i + 1}`) : [], [SC_ID]); }
 async function downloadScoreSheet(){
   const d = EN.data, X = XM(), S = ES();
   if (!d || !d.students.length) return toast('ยังไม่มีรายชื่อนักเรียน นำเข้ารายชื่อก่อน');
@@ -2556,7 +2674,7 @@ async function downloadScoreSheet(){
         return [s.no, s.name, r.absent ? 1 : ''].concat(r.w.map(v => v === null ? '' : v), S.p2 ? r.s.map(v => v === null ? '' : v) : [], [s.id]); });
       const ev = evNow(room) || evData().last[room] || {};
       const aoa = [[`แบบบันทึกผล ${X.label} ครั้งที่ ${EN.round} ปีการศึกษา ${EN.year}  ${ME.name || ''}`], ['ห้อง', room, 'ครูผู้ประเมิน', ev.name || '', 'ตำแหน่ง', ev.position || ''],
-        [(S.nt ? `ตอนที่ 1 ใส่ 1 = ถูก  0 = ผิด (ระบบคูณข้อละ ${S.w} คะแนนให้เอง) | ตอนที่ 2 ใส่คะแนนที่ได้: ` + S.list.map((m, i) => `ข้อ ${W + i + 1} = ${S.lvOf(i).join('/')}`).join('  ') + ' | ขาดสอบใส่ 1'
+        [(S.nt ? `ตอนที่ 1 ใส่ 1 = ถูก  0 = ผิด (ระบบคูณข้อละ ${S.w} คะแนนให้เอง) | ตอนที่ 2 ใส่คะแนนที่ได้: ` + S.list.map((m, i) => `ข้อ ${S.L(i, W)} = ${S.stTxt(i).replace(/ \/ /g, '/')}`).join('  ') + ' | ขาดสอบใส่ 1'
           : S.p2 ? `ตอนที่ 1 ใส่ 1 = ${S.ok}  0 = ${S.no} | ตอนที่ 2 ใส่คะแนน${S.u2}ละ 0–${S.mx} | ขาดสอบใส่ 1`
                 : 'ใส่ 1 = ตอบถูก  0 = ตอบผิด | ขาดสอบใส่ 1') + ' | พิมพ์ชื่อครูผู้ประเมินในช่องสีเหลือง | ห้ามแก้ไขคอลัมน์รหัสระบบและห้ามเพิ่มแถว'], head].concat(rows);
       const ws = XL.utils.aoa_to_sheet(aoa), last = head.length - 1;
@@ -2793,7 +2911,7 @@ function wordsPanel(r){
     <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px">
       <div class="card"><h3 style="margin:0 0 8px">ตามลักษณะคำ</h3>${s.cats.map(c => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #F8E6EE;font-size:15px"><span>${esc(c.name)} <small style="color:var(--muted)">(${esc(c.words.join(', '))})</small></span><b>${pctTxt(c.pct)}</b></div>`).join('')}</div>
       <div class="card" style="background:#FDE8EA;border:none;color:#7A1F2A"><h3 style="margin:0 0 6px">คำที่ควรเร่งสอนซ่อมเสริม</h3><p style="margin:0;font-weight:700;font-size:18px">${weak.length ? weak.map(w => esc(w.text)).join('  ') : '–'}</p></div>
-      <div class="card" style="background:#E8F6F3;border:none;color:#0B4A44"><h3 style="margin:0 0 6px">ตอนที่ 2 อ่านข้อความ (สัดส่วนประโยค)</h3><p style="margin:0">${isNT(r) ? shp(r.exam).list.map((m, i) => `ข้อ ${r.words.length + i + 1}: ${(s.p2Avg || [])[i] ?? '–'}/${m}`).join('  ') : shp(r.exam).levels.map((v, i) => `${shp(r.exam).lv[v]} ${pctTxt((s.sentLevels || [])[i])}`).join('  ')}</p></div>
+      <div class="card" style="background:#E8F6F3;border:none;color:#0B4A44"><h3 style="margin:0 0 6px">ตอนที่ 2 อ่านข้อความ (สัดส่วนประโยค)</h3><p style="margin:0">${isNT(r) ? shp(r.exam).list.map((m, i) => `ข้อ ${shp(r.exam).L(i, r.words.length)}: ${(s.p2Avg || [])[i] ?? '–'}/${m}`).join('  ') : shp(r.exam).levels.map((v, i) => `${shp(r.exam).lv[v]} ${pctTxt((s.sentLevels || [])[i])}`).join('  ')}</p></div>
     </div></div>`;
 }
 function trendPanel(r){
@@ -3189,7 +3307,7 @@ function ntSheetForm(f){
   if (!W) { toast('ครั้งนี้ยังไม่มีข้อสอบ'); return null; }
   if (!f.rows.length) { toast('ยังไม่มีรายชื่อนักเรียน'); return null; }
   const items = (f.cats || []).slice(0, W).map((c, i) => ({ no: i + 1, cat: c, max: S.w, kind: 'w', i }))
-    .concat(S.list.map((m, j) => ({ no: W + j + 1, cat: (f.p2cats || [])[j] || '', max: m, kind: 's', i: j })));
+    .concat(S.list.map((m, j) => ({ no: W + j + 1, lab: S.L(j, W), cat: (f.p2cats || [])[j] || '', max: m, kind: 's', i: j })));
   const saraOf = c => { const m = String(c).match(/^([ก-ฮ])\s*(\d+)\.\d+/); return m ? m[1] + m[2] : 'z'; };
   const indOf = c => { const m = String(c).match(/([ปม])\.\s*(\d+\/\d+)/); return m ? m[1] + '.' + m[2] : (c || '–'); };
   const groups = [];
@@ -3208,12 +3326,12 @@ function ntSheetForm(f){
   const sub = `${E.label || E.name + ' ' + E.grade}  ครั้งที่ ${f.round}  ปีการศึกษา ${f.year}  ${f.school || ''}${f.room ? '  ห้อง ' + f.room : ''}`;
   const rows = f.rows.slice().sort((a, b) => String(a.room).localeCompare(String(b.room), 'th', { numeric: true }) || a.no - b.no);
   let h = `<style>@page{size:A4 landscape;margin:10mm 8mm 8mm 10mm}</style><h2>${esc(title)}</h2><p class="c">${esc(THD(sub))}</p>
-    <p class="c" style="font-size:12pt">หัวตาราง: ตัวชี้วัด (คะแนนเต็ม) และเลขข้อ  ตอนที่ 1 ข้อ 1–${W} ข้อละ ${n(S.w)} คะแนน  ตอนที่ 2 ข้อ ${W + 1}–${W + S.list.length}</p>
+    <p class="c" style="font-size:12pt">หัวตาราง: ตัวชี้วัด (คะแนนเต็ม) และเลขข้อ  ตอนที่ 1 ข้อ 1–${W} ข้อละ ${n(S.w)} คะแนน  ตอนที่ 2 ข้อ ${S.L(0, W)}–${S.L(S.list.length - 1, W)}</p>
     <table class="ntx"><colgroup><col style="width:2.6%"><col style="width:12.4%">${(() => { const u = 85 / (items.length + (groups.length + 2) * 1.75);
       return groups.map(g => g.items.map(() => `<col style="width:${u.toFixed(3)}%">`).join('') + `<col style="width:${(u * 1.75).toFixed(3)}%">`).join('') + `<col style="width:${(u * 1.75).toFixed(3)}%">`.repeat(2); })()}</colgroup><thead>
     <tr><th rowspan="3">ที่</th><th rowspan="3">ชื่อ – สกุล</th>${groups.map(g => `<th colspan="${g.items.length + 1}">${esc(gName(g)[0])}${gName(g)[1] ? '<br>' + esc(gName(g)[1]) : ''}</th>`).join('')}<th rowspan="3">รวม<br>(${n(f.MX)})</th><th rowspan="3">ร้อย<br>ละ</th></tr>
     <tr>${groups.map(g => g.items.map(it => `<th class="ind">${esc(indOf(it.cat).replace(/^[ปม]\.\s*/, ''))}<br>(${n(it.max)})</th>`).join('') + `<th rowspan="2">รวม<br>(${n(gMax(g))})</th>`).join('')}</tr>
-    <tr>${groups.map(g => g.items.map(it => `<th>${it.no}</th>`).join('')).join('')}</tr></thead><tbody>`;
+    <tr>${groups.map(g => g.items.map(it => `<th>${it.lab || it.no}</th>`).join('')).join('')}</tr></thead><tbody>`;
   const xrows = [];
   rows.forEach((x, k) => {
     const cells = [], ab = x.status === 'absent' ? 'ขาดสอบ' : x.status === 'none' ? 'ยังไม่บันทึกผล' : '';
@@ -3235,7 +3353,7 @@ function ntSheetForm(f){
   rooms.forEach(rm => { const e = EV[rm]; if (e && e.name && !evs.some(x => x.name === e.name)) evs.push({ name: e.name, pos: e.position || '', sub: 'ครูผู้ประเมิน' + (rooms.length > 1 ? ' ห้อง ' + rooms.filter(r => (EV[r] || {}).name === e.name).join(', ') : '') }); });
   h += signHtml(f.signers || {}, f.school, evs);
   const head = ['ที่', 'ชื่อ – สกุล'];
-  groups.forEach(g => { g.items.forEach(it => head.push(`ข้อ ${it.no} ${indOf(it.cat)} (${n(it.max)})`)); head.push(`${gName(g)[0]} รวม (${n(gMax(g))})`); });
+  groups.forEach(g => { g.items.forEach(it => head.push(`ข้อ ${it.lab || it.no} ${indOf(it.cat)} (${n(it.max)})`)); head.push(`${gName(g)[0]} รวม (${n(gMax(g))})`); });
   head.push(`รวม (${n(f.MX)})`, 'ร้อยละ');
   return { html: h, title, landscape: true, lines: [title, sub], head, rows: xrows, foot: [], widths: [5, 26].concat(Array(head.length - 2).fill(7)),
     fname: `แบบบันทึกคะแนน_${E.label || E.name}_ครั้งที่${f.round}_${f.year}_${f.school || ''}${f.room ? '_' + f.room : ''}`.replace(/[\\/:*?"<>|\s]+/g, '_') };
@@ -3693,18 +3811,181 @@ async function loadStats(){
   } catch(e){ $('stKpi').innerHTML = ''; msg('mSt', e.message); }
 }
 
+
+/* =====================================================================
+   สอบออนไลน์ (จำลองการสอบด้วยกระดาษคำตอบ): ฝั่งนักเรียน + ฝั่งครู
+   ===================================================================== */
+const ON = { code: '', data: null, sid: '', name: '', ans: null, end: 0, timer: null, sent: false };
+const BUB = ['', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳'];
+const onKey = () => 'onl_' + ON.code + '_' + ON.sid;
+function onStore(v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(onKey()) || 'null'); if (v === null) localStorage.removeItem(onKey()); else localStorage.setItem(onKey(), JSON.stringify(v)); } catch(e){ return null; } }
+function onlineMode(on){ document.body.classList.toggle('online-mode', on); }
+async function openOnline(code){
+  onlineMode(true); VIEWS.forEach(x => $('v-' + x).classList.add('hide')); $('v-online').classList.remove('hide');
+  ['onJoin', 'onExam', 'onDone'].forEach(id => $(id).classList.toggle('hide', id !== 'onJoin'));
+  ON.code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!ON.code) return onRenderJoin();
+  $('onJoinBody').innerHTML = '<p class="msg">กำลังเปิดห้องสอบ…</p>';
+  try { ON.data = await api('onlineJoin', ON.code); onRenderJoin(); }
+  catch(e){ ON.data = null; onRenderJoin(e.message); }
+}
+function onRenderJoin(err){
+  const d = ON.data;
+  if (!d) { $('onJoinBody').innerHTML = `${err ? `<p class="msg err">${esc(err)}</p>` : ''}
+      <label for="onCodeIn" style="font-size:18px">รหัสห้องสอบ (ครูเป็นผู้แจ้ง)</label>
+      <div class="row"><input id="onCodeIn" maxlength="8" autocomplete="off" style="text-transform:uppercase;font-size:26px;letter-spacing:6px;text-align:center;flex:1 1 200px" value="${esc(ON.code)}">
+      <button class="btn primary" style="flex:0 0 auto" onclick="openOnline($('onCodeIn').value)">เข้าห้องสอบ</button></div>`; return; }
+  $('onJoinBody').innerHTML = `<div class="onhead"><b>${esc(d.exam.label)}</b> ครั้งที่ ${d.round} ปีการศึกษา ${esc(d.year)}<br>${esc(d.school)}  ห้อง ${esc(d.room)}${d.minutes ? `  เวลา ${d.minutes} นาที` : ''}</div>
+    <h3 style="margin:16px 0 8px">แตะชื่อของตัวเอง</h3>
+    <div class="onnames">${d.students.map(s => `<button type="button" ${s.done ? 'disabled' : ''} onclick="onPick('${s.id}')"><span>${s.no}</span>${esc(s.name)}${s.done ? '<small>ส่งแล้ว</small>' : ''}</button>`).join('') || '<p>ยังไม่มีรายชื่อนักเรียน</p>'}</div>`;
+}
+function onPick(id){
+  const s = ON.data.students.find(x => x.id === id); if (!s) return;
+  if (!confirm(`ยืนยันว่าเป็น ${s.name} เลขที่ ${s.no} ใช่ไหม?\nเมื่อเริ่มแล้วเวลาจะเดินทันที`)) return;
+  ON.sid = id; ON.name = s.name; ON.sent = false;
+  const d = ON.data, saved = onStore();
+  ON.ans = saved && saved.ans ? saved.ans : { mc: Array(d.n).fill(null), order: {}, essay: {} };
+  d.parts.forEach((p, i) => { if (p.type === 'order' && !ON.ans.order[i]) { const a = Array(p.nWords).fill(null); onGiven(p).forEach(([k, v]) => a[k - 1] = v); ON.ans.order[i] = a; } });
+  ON.end = saved && saved.end ? saved.end : (d.minutes ? Date.now() + d.minutes * 60000 : 0);
+  onStore({ ans: ON.ans, end: ON.end });
+  ['onJoin', 'onExam', 'onDone'].forEach(x => $(x).classList.toggle('hide', x !== 'onExam'));
+  $('onWho').textContent = `${s.name}  เลขที่ ${s.no}`; $('onTitle').textContent = `${d.exam.label} ครั้งที่ ${d.round}`;
+  if (d.file) { $('onBook').src = d.file.preview; $('onBookOpen').href = d.file.url; $('onBookNone').hidden = true; } else { $('onBook').removeAttribute('src'); $('onBookNone').hidden = false; }
+  onRenderSheet(); onTick(); clearInterval(ON.timer); ON.timer = setInterval(onTick, 1000); onPane('book');
+}
+function onGiven(p){ return String(p.given || '').split(',').filter(Boolean).map(g => g.split('=').map(Number)).filter(([k, v]) => k > 0 && v > 0); }
+function onPane(p){ $('v-online').dataset.pane = p; $('onTabBook').classList.toggle('on', p === 'book'); $('onTabSheet').classList.toggle('on', p === 'sheet'); }
+function onTick(){
+  const el = $('onTime'); if (!ON.end) { el.textContent = 'ไม่จำกัดเวลา'; return; }
+  const left = Math.max(0, Math.round((ON.end - Date.now()) / 1000));
+  el.textContent = `เหลือเวลา ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; el.classList.toggle('low', left <= 300);
+  if (!left && !ON.sent) { clearInterval(ON.timer); toast('หมดเวลา ระบบส่งคำตอบให้อัตโนมัติ'); onSubmit(true); }
+}
+function onRenderSheet(){
+  const d = ON.data, a = ON.ans, cols = 5, per = Math.ceil(d.n / cols);
+  let h = `<div class="sheet-h"><b>กระดาษคำตอบ ${esc(d.exam.label)}</b><span>ชื่อ ${esc(ON.name)}</span><span>${esc(d.school)} ห้อง ${esc(d.room)}</span>
+    <small>จำลองรูปแบบกระดาษคำตอบการสอบระดับชาติ เพื่อฝึกการระบายคำตอบ</small></div>
+    <div class="sheet-part"><div class="sheet-t">ตอนที่ 1 : แบบปรนัย ${d.options} ตัวเลือก จำนวน ${d.n} ข้อ <small>ระบาย 1 คำตอบที่ถูกที่สุดในแต่ละข้อ</small></div>
+    <div class="mcgrid" style="--cols:${Math.min(cols, Math.ceil(d.n / 4))}">`;
+  for (let c = 0; c < cols; c++) { const from = c * per; if (from >= d.n) break;
+    h += '<div class="mccol">' + Array.from({ length: Math.min(per, d.n - from) }, (_, k) => { const i = from + k;
+      return `<div class="mcrow"><span class="no">${i + 1}</span>${Array.from({ length: d.options }, (_, o) => `<button type="button" class="bub${a.mc[i] === o + 1 ? ' on' : ''}" onclick="onMc(${i},${o + 1})" aria-label="ข้อ ${i + 1} ตัวเลือก ${o + 1}" aria-pressed="${a.mc[i] === o + 1}">${BUB[o + 1]}</button>`).join('')}</div>`; }).join('') + '</div>'; }
+  h += '</div></div>';
+  const orders = d.parts.map((p, i) => [p, i]).filter(([p]) => p.type === 'order');
+  if (orders.length) {
+    h += `<div class="sheet-part"><div class="sheet-t">ตอนที่ 2 : แบบเรียงลำดับ <small>ระบาย 1 หมายเลขในแต่ละลำดับคำ</small></div><div class="ordwrap">`;
+    orders.forEach(([p, i]) => { const g = new Map(onGiven(p));
+      h += `<div class="ordbox"><b>ข้อ ${esc(p.label)}</b> <small>(${p.max} คะแนน)</small>` + Array.from({ length: p.nWords }, (_, k) => { const pos = k + 1, lock = g.has(pos);
+        return `<div class="ordrow${lock ? ' lock' : ''}"><span class="no">คำลำดับที่ ${pos}</span>${Array.from({ length: p.nWords }, (_, v) => `<button type="button" class="bub${a.order[i][k] === v + 1 ? ' on' : ''}" ${lock ? 'disabled' : ''} onclick="onOrd(${i},${k},${v + 1})" aria-label="ข้อ ${esc(p.label)} คำลำดับที่ ${pos} หมายเลข ${v + 1}">${BUB[v + 1] || v + 1}</button>`).join('')}</div>`; }).join('') + '</div>'; });
+    h += '</div></div>';
+  }
+  d.parts.forEach((p, i) => { if (p.type === 'order') return;
+    h += `<div class="sheet-part"><div class="sheet-t">${p.type === 'essay' ? 'ตอนที่ 3 : แบบอัตนัย' : 'เขียนตอบ'} ข้อ ${esc(p.label)} <small>(${p.max} คะแนน)</small></div>
+      ${p.note ? `<p style="margin:0 0 6px">${esc(p.label)}. ${esc(p.note)}</p>` : ''}
+      <textarea class="essay" rows="${p.type === 'essay' ? 8 : 4}" oninput="onEssay(${i},this.value)" placeholder="พิมพ์คำตอบที่นี่" aria-label="คำตอบข้อ ${esc(p.label)}">${esc(a.essay[i] || '')}</textarea>
+      <small class="cnt" id="onCnt${i}">${(a.essay[i] || '').length} ตัวอักษร</small></div>`; });
+  $('onSheet').innerHTML = h; onProgress();
+}
+function onSave(){ onStore({ ans: ON.ans, end: ON.end }); onProgress(); }
+function onMc(i, v){ ON.ans.mc[i] = ON.ans.mc[i] === v ? null : v; onSave(); const row = $('onSheet').querySelectorAll('.mcrow')[i]; row.querySelectorAll('.bub').forEach((b, k) => { b.classList.toggle('on', ON.ans.mc[i] === k + 1); b.setAttribute('aria-pressed', ON.ans.mc[i] === k + 1); }); }
+function onOrd(i, k, v){ const a = ON.ans.order[i]; a[k] = a[k] === v ? null : v; onSave(); onRenderSheetKeep(); }
+function onRenderSheetKeep(){ const x = $('onSheet'), st = x.scrollTop; onRenderSheet(); x.scrollTop = st; }
+function onEssay(i, v){ ON.ans.essay[i] = v; const c = $('onCnt' + i); if (c) c.textContent = v.length + ' ตัวอักษร'; onStore({ ans: ON.ans, end: ON.end }); onProgress(); }
+function onCounts(){
+  const d = ON.data, a = ON.ans; let done = a.mc.filter(Boolean).length, all = d.n;
+  d.parts.forEach((p, i) => { all++; if (p.type === 'order' ? (a.order[i] || []).every(Boolean) : String(a.essay[i] || '').trim()) done++; });
+  return { done, all };
+}
+function onProgress(){ const c = onCounts(); $('onProg').textContent = `ตอบแล้ว ${c.done}/${c.all}`; }
+async function onSubmit(auto){
+  if (ON.sent) return;
+  const c = onCounts(), d = ON.data;
+  const dup = Object.entries(ON.ans.order).filter(([i, a]) => { const v = a.filter(Boolean); return new Set(v).size !== v.length; }).map(([i]) => d.parts[i].label);
+  if (!auto) {
+    if (dup.length && !confirm(`ข้อ ${dup.join(', ')} มีหมายเลขซ้ำกันในการเรียงลำดับ\nส่งเลยหรือกลับไปแก้?`)) return;
+    if (!confirm(c.done < c.all ? `ยังตอบไม่ครบ (ตอบแล้ว ${c.done} จาก ${c.all})\nยืนยันส่งคำตอบ?` : 'ตอบครบแล้ว ยืนยันส่งคำตอบ? ส่งแล้วแก้ไขไม่ได้')) return;
+  }
+  busy('onSend', true, 'กำลังส่ง…');
+  try {
+    const r = await api('onlineSubmit', ON.code, ON.sid, ON.ans);
+    ON.sent = true; clearInterval(ON.timer); onStore(null);
+    ['onJoin', 'onExam', 'onDone'].forEach(x => $(x).classList.toggle('hide', x !== 'onDone'));
+    $('onDoneBody').innerHTML = `<div class="ondone"><div style="font-size:54px">🎉</div><h2 style="margin:6px 0">ส่งคำตอบเรียบร้อย</h2><p style="font-size:18px">${esc(ON.name)}</p>
+      <p style="font-size:20px">ตอนที่ 1 ตอบถูก <b>${r.correct}</b> จาก ${r.n} ข้อ  ได้ <b>${r.mc}</b> จาก ${r.mcMax} คะแนน</p>
+      ${r.pending ? '<p>ข้อเรียงลำดับและข้อเขียน ครูจะตรวจและแจ้งคะแนนรวมภายหลัง</p>' : ''}
+      <button class="btn soft" onclick="openOnline(ON.code)">กลับไปหน้ารายชื่อ</button></div>`;
+  } catch(e){ toast(e.message); busy('onSend', false, 'ส่งคำตอบ'); }
+}
+
+/* ---------- ฝั่งครู: เปิด/ปิดห้องสอบ ดูคำตอบ ---------- */
+let ONT = { st: null, ans: {}, info: null };
+function onlineLink(code){ return APP_URL + (APP_URL.includes('?') ? '&' : '?') + 'online=' + code; }
+async function renderOnlineBar(){
+  const bar = $('enOnline'); if (!bar) return;
+  const S = ES(); if (!EN.data || EX === 'rt1' || !S.nt || !EN.room || !EN.data.words.length || enLocked()) { bar.innerHTML = ''; return; }
+  try { ONT.st = await api('schoolOnlineStatus', store.get(), EN.round, EN.year, EN.room, EX); } catch(e){ bar.innerHTML = ''; return; }
+  const st = ONT.st, list = enStudents(), sub = list.filter(s => st.submitted.includes(s.id)).length;
+  if (st.status !== 'open') {
+    bar.innerHTML = `<b>🖥 สอบออนไลน์ ห้อง ${esc(EN.room)}</b><span>นักเรียนทำข้อสอบบนจอพร้อมกระดาษคำตอบ ระบบตรวจตอนที่ 1 ให้ทันที${sub ? `  (ส่งแล้ว ${sub}/${list.length} คน)` : ''}</span>
+      <label style="display:flex;gap:6px;align-items:center;margin:0">เวลา <input type="number" id="onMin" value="${st.minutes || 90}" min="0" max="240" style="width:80px"> นาที</label>
+      <button type="button" class="btn primary sm" onclick="onlineOpen()">${st.code ? 'เปิดห้องสอบอีกครั้ง' : 'เปิดสอบออนไลน์'}</button>${sub ? '<button type="button" class="btn soft sm" onclick="onlineReview()">ดูคำตอบ / ตรวจ</button>' : ''}`;
+    return;
+  }
+  const link = onlineLink(st.code);
+  bar.innerHTML = `<div class="onqr"><img alt="QR เข้าห้องสอบ" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(link)}"></div>
+    <div style="flex:1 1 260px"><b>🖥 ห้องสอบออนไลน์เปิดอยู่</b><div class="oncode">${esc(st.code)}</div>
+      <small>ให้นักเรียนสแกน QR หรือเปิดลิงก์ แล้วแตะชื่อตัวเอง${st.minutes ? ` (เวลา ${st.minutes} นาที)` : ''}</small><br>
+      <input readonly value="${esc(link)}" onclick="this.select()" style="margin-top:6px;font-size:14px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn soft sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(link)}').then(()=>toast('คัดลอกลิงก์แล้ว'))">คัดลอกลิงก์</button>
+      <button type="button" class="btn soft sm" onclick="renderOnlineBar();loadEntry()">รีเฟรช (ส่งแล้ว ${sub}/${list.length})</button>
+      <button type="button" class="btn soft sm" onclick="onlineReview()">ดูคำตอบ / ตรวจ</button>
+      <button type="button" class="btn danger sm" onclick="onlineClose()">ปิดห้องสอบ</button></div></div>`;
+}
+async function onlineOpen(){
+  try { const r = await api('schoolOnlineOpen', store.get(), EN.round, EN.year, EN.room, EX, +($('onMin') || {}).value || 0); toast('เปิดห้องสอบแล้ว รหัส ' + r.code); renderOnlineBar(); }
+  catch(e){ toast(e.message); }
+}
+async function onlineClose(){
+  if (!confirm('ปิดห้องสอบ? นักเรียนที่ยังไม่ส่งจะส่งคำตอบไม่ได้')) return;
+  try { await api('schoolOnlineClose', store.get(), ONT.st.code); toast('ปิดห้องสอบแล้ว'); renderOnlineBar(); } catch(e){ toast(e.message); }
+}
+async function onlineReview(sid){
+  try {
+    const [ans, info] = await Promise.all([api('schoolOnlineAnswers', store.get(), EN.round, EN.year, EX), ONT.info && ONT.info._k === EX + EN.round ? ONT.info : api('getRTRound', EN.round, EX, store.get())]);
+    ONT.ans = ans; ONT.info = info; ONT.info._k = EX + EN.round;
+  } catch(e){ return toast(e.message); }
+  const list = enStudents().filter(s => ONT.ans[s.id] && (!sid || s.id === sid)), S = ES(), W = EN.data.words.length, it = ONT.info.p2items || [];
+  if (!list.length) return toast('ยังไม่มีนักเรียนส่งคำตอบออนไลน์');
+  $('onaBody').innerHTML = list.map(s => { const a = ONT.ans[s.id], r = EN.rows[s.id];
+    return `<div class="onarev"><h3 style="margin:0 0 6px">เลขที่ ${s.no} ${esc(s.name)} <small style="font-weight:400">ส่ง ${a.at ? new Date(a.at).toLocaleString('th-TH') : ''}  ตอนที่ 1 ได้ ${a.mc} คะแนน</small>
+      <button type="button" class="btn ghost sm" onclick="onlineResetStu('${s.id}')">ให้สอบใหม่</button></h3>
+      ${it.map((x, i) => { const v = r ? r.s[i] : null, sel = `<select onchange="setSent('${s.id}',${i},this.value);this.className='s'+(this.value===''?'':1)" aria-label="คะแนนข้อ ${esc(S.L(i, W))}"><option value="">–</option>${S.lvOf(i).map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+        if (x.type === 'order') { const k = String(x.key || '').split(',').map(Number), g = (a.order || {})[i] || [], wd = String(x.words || '').split('|');
+          return `<div class="onaitem"><b>ข้อ ${esc(S.L(i, W))} เรียงลำดับ</b> คะแนน ${sel} / ${x.max}<div class="ordcmp">${k.map((kv, p) => `<span class="${g[p] === kv ? 'ok' : 'no'}" title="${esc(wd[(g[p] || 0) - 1] || '')}">${p + 1}: ${g[p] || '–'}${g[p] !== kv ? `<small>เฉลย ${kv}</small>` : ''}</span>`).join('')}</div>
+            <small>นักเรียนเรียง: ${esc(g.map(v => wd[(v || 0) - 1] || '…').join(' '))}</small></div>`; }
+        return `<div class="onaitem"><b>ข้อ ${esc(S.L(i, W))} ${x.type === 'essay' ? 'อัตนัย' : 'เขียนตอบ'}</b> คะแนน ${sel} / ${x.max}<div class="onaessay">${esc((a.essay || {})[i] || '(ไม่ได้ตอบ)')}</div></div>`; }).join('')}</div>`; }).join('');
+  $('onaNote').textContent = 'เลือกคะแนนแล้วปิดหน้าต่าง จากนั้นกด "บันทึกทั้งหมด" ที่หน้าบันทึกผล';
+  $('dOnlAns').showModal();
+}
+async function onlineResetStu(sid){
+  if (!confirm('ให้นักเรียนคนนี้สอบใหม่? กระดาษคำตอบออนไลน์เดิมจะถูกลบ (คะแนนที่บันทึกแล้วยังอยู่จนกว่าจะล้างผล)')) return;
+  try { await api('schoolOnlineReset', store.get(), EN.round, EN.year, sid, EX); toast('นักเรียนเข้าสอบใหม่ได้แล้ว'); $('dOnlAns').close(); renderOnlineBar(); } catch(e){ toast(e.message); }
+}
+function onlineBadge(id){ return ONT.st && ONT.st.submitted && ONT.st.submitted.includes(id) ? `<small class="onbadge" onclick="event.stopPropagation();onlineReview('${id}')">🖥 ส่งออนไลน์ · ตรวจ</small>` : ''; }
+
 /* ---------- เริ่มต้น ---------- */
 roomCards('roomsHome', MAIN_ROOMS); roomCards('roomsThai', THAI_ROOMS); loadContent(); trackVisit();
 api('getHomeStats').then(s => {
   $('stSchools').textContent = s.schools; $('stNets').textContent = s.networks; $('stReg').textContent = s.registered;
   if (!s.schools) msg('homeErr', 'ยังไม่พบรายชื่อโรงเรียนในแท็บ Schools', 'warn');
 }).catch(e => msg('homeErr', 'เชื่อมฐานข้อมูลไม่ได้: ' + e.message));
-if (BOOT.page === 'dash') {
+if (BOOT.online) openOnline(BOOT.online);
+else if (BOOT.page === 'dash') {
   if (BOOT.embed) document.body.classList.add('embed');
   EX = EXF[BOOT.ex] ? BOOT.ex : 'rt1'; DS.level = BOOT.level; if (BOOT.level === 'net') DS.net = BOOT.key; if (BOOT.level === 'school') DS.school = BOOT.key;
   go('dash');
 }
-if (!BOOT.embed) (async () => { const t = store.get(); if (!t) return; try { const p = await api('getMe', t); if (BOOT.page === 'dash') { ME = p; navState(); } else enter(p); } catch(e){ store.set(null); } })();
+if (!BOOT.embed) (async () => { const t = store.get(); if (!t) return; try { const p = await api('getMe', t); if (BOOT.page === 'dash' || BOOT.online) { ME = p; navState(); } else enter(p); } catch(e){ store.set(null); } })();
 </script>
 
 <script>['roomCards','renderGrid','spLoad'].some(f => typeof window[f] !== 'function') && window.dispatchEvent(new ErrorEvent('error', { message: 'ไฟล์สคริปต์ไม่ครบ (Js1 / Js2 / Js3)' }));</script>
