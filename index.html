@@ -7,7 +7,7 @@
 <meta name="description" content="ห้องนิเทศก์ออนไลน์ ศน.ปิยะธิดา ช่างประเสริฐ ศึกษานิเทศก์ชำนาญการพิเศษ สพป.สุรินทร์ เขต 1">
 <script>
 /* ===== ตั้งค่าที่เดียว: ลิงก์ Web app ของ Apps Script (ลงท้ายด้วย /exec) อยู่ระหว่างเครื่องหมาย ' ' ===== */
-window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbyzDc-e-ZULUy9zC5Bd9_gLYnHwlbljTA1g7CE65Uv0Tm5A-i9vm5V3UPAHTqwRQ6lLQg/exec';
+window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbzPFf9OFObvhTKC79onNJZ-ZsshpFfuSjmYrwGLMapFe-tXWltxse30lA8FtM1Smn9-TA/exec';
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3888,7 +3888,11 @@ function onRenderSheet(){
 }
 function onSave(){ onStore({ ans: ON.ans, end: ON.end }); onProgress(); }
 function onMc(i, v){ ON.ans.mc[i] = ON.ans.mc[i] === v ? null : v; onSave(); const row = $('onSheet').querySelectorAll('.mcrow')[i]; row.querySelectorAll('.bub').forEach((b, k) => { b.classList.toggle('on', ON.ans.mc[i] === k + 1); b.setAttribute('aria-pressed', ON.ans.mc[i] === k + 1); }); }
-function onOrd(i, k, v){ const a = ON.ans.order[i]; a[k] = a[k] === v ? null : v; onSave(); onRenderSheetKeep(); }
+function onOrd(i, k, v){
+  const a = ON.ans.order[i], lock = new Map(onGiven(ON.data.parts[i]));
+  if (a[k] === v) a[k] = null;
+  else { a.forEach((x, p) => { if (x === v && p !== k && !lock.has(p + 1)) a[p] = null; }); a[k] = v; } // หมายเลขหนึ่งใช้ได้ลำดับเดียว
+  onSave(); onRenderSheetKeep(); }
 function onRenderSheetKeep(){ const x = $('onSheet'), st = x.scrollTop; onRenderSheet(); x.scrollTop = st; }
 function onEssay(i, v){ ON.ans.essay[i] = v; const c = $('onCnt' + i); if (c) c.textContent = v.length + ' ตัวอักษร'; onStore({ ans: ON.ans, end: ON.end }); onProgress(); }
 function onCounts(){
@@ -3918,13 +3922,23 @@ async function onSubmit(auto){
 }
 
 /* ---------- ฝั่งครู: เปิด/ปิดห้องสอบ ดูคำตอบ ---------- */
-let ONT = { st: null, ans: {}, info: null };
+let ONT = { st: null, ans: {}, info: null, poll: null, seen: -1 };
+/* ห้องสอบเปิดอยู่: เช็กทุก 20 วินาที ถ้ามีคนส่งเพิ่ม โหลดคะแนนลงตารางให้อัตโนมัติ */
+function onlinePoll(on){
+  clearInterval(ONT.poll); ONT.poll = null; if (!on) return;
+  ONT.poll = setInterval(async () => {
+    if ($('v-rtentry').classList.contains('hide')) return onlinePoll(false);
+    try { const st = await api('schoolOnlineStatus', store.get(), EN.round, EN.year, EN.room, EX);
+      if (st.submitted.length !== ONT.seen && !EN.dirty.size) { ONT.seen = st.submitted.length; toast('มีนักเรียนส่งคำตอบเพิ่ม โหลดคะแนนแล้ว'); loadEntry(); }
+    } catch(e){} }, 20000);
+}
 function onlineLink(code){ return APP_URL + (APP_URL.includes('?') ? '&' : '?') + 'online=' + code; }
 async function renderOnlineBar(){
   const bar = $('enOnline'); if (!bar) return;
   const S = ES(); if (!EN.data || EX === 'rt1' || !S.nt || !EN.room || !EN.data.words.length || enLocked()) { bar.innerHTML = ''; return; }
   try { ONT.st = await api('schoolOnlineStatus', store.get(), EN.round, EN.year, EN.room, EX); } catch(e){ bar.innerHTML = ''; return; }
   const st = ONT.st, list = enStudents(), sub = list.filter(s => st.submitted.includes(s.id)).length;
+  ONT.seen = st.submitted.length; onlinePoll(st.status === 'open'); renderGridKeep();
   if (st.status !== 'open') {
     bar.innerHTML = `<b>🖥 สอบออนไลน์ ห้อง ${esc(EN.room)}</b><span>นักเรียนทำข้อสอบบนจอพร้อมกระดาษคำตอบ ระบบตรวจตอนที่ 1 ให้ทันที${sub ? `  (ส่งแล้ว ${sub}/${list.length} คน)` : ''}</span>
       <label style="display:flex;gap:6px;align-items:center;margin:0">เวลา <input type="number" id="onMin" value="${st.minutes || 90}" min="0" max="240" style="width:80px"> นาที</label>
@@ -3937,7 +3951,7 @@ async function renderOnlineBar(){
       <small>ให้นักเรียนสแกน QR หรือเปิดลิงก์ แล้วแตะชื่อตัวเอง${st.minutes ? ` (เวลา ${st.minutes} นาที)` : ''}</small><br>
       <input readonly value="${esc(link)}" onclick="this.select()" style="margin-top:6px;font-size:14px">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn soft sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(link)}').then(()=>toast('คัดลอกลิงก์แล้ว'))">คัดลอกลิงก์</button>
-      <button type="button" class="btn soft sm" onclick="renderOnlineBar();loadEntry()">รีเฟรช (ส่งแล้ว ${sub}/${list.length})</button>
+      <button type="button" class="btn soft sm" onclick="loadEntry()">รีเฟรช (ส่งแล้ว ${sub}/${list.length})</button>
       <button type="button" class="btn soft sm" onclick="onlineReview()">ดูคำตอบ / ตรวจ</button>
       <button type="button" class="btn danger sm" onclick="onlineClose()">ปิดห้องสอบ</button></div></div>`;
 }
@@ -3949,7 +3963,11 @@ async function onlineClose(){
   if (!confirm('ปิดห้องสอบ? นักเรียนที่ยังไม่ส่งจะส่งคำตอบไม่ได้')) return;
   try { await api('schoolOnlineClose', store.get(), ONT.st.code); toast('ปิดห้องสอบแล้ว'); renderOnlineBar(); } catch(e){ toast(e.message); }
 }
+function renderGridKeep(){ const x = $('enGridWrap'); if (!x) return renderGrid(); const sl = x.scrollLeft, st = x.scrollTop; renderGrid(); x.scrollLeft = sl; x.scrollTop = st; }
 async function onlineReview(sid){
+  // โหลดคะแนนล่าสุดลงตารางก่อน (ถ้าไม่มีการแก้ค้าง) จะได้เห็นคะแนนตอนที่ 1 ที่ระบบตรวจแล้ว
+  if (!EN.dirty.size) await loadEntry();
+  else toast('มีคะแนนที่ยังไม่บันทึก กด "บันทึกทั้งหมด" ก่อน แล้วเปิดดูคำตอบอีกครั้งเพื่อโหลดคะแนนล่าสุด');
   try {
     const [ans, info] = await Promise.all([api('schoolOnlineAnswers', store.get(), EN.round, EN.year, EX), ONT.info && ONT.info._k === EX + EN.round ? ONT.info : api('getRTRound', EN.round, EX, store.get())]);
     ONT.ans = ans; ONT.info = info; ONT.info._k = EX + EN.round;
