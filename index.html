@@ -7,7 +7,7 @@
 <meta name="description" content="ห้องนิเทศก์ออนไลน์ ศน.ปิยะธิดา ช่างประเสริฐ ศึกษานิเทศก์ชำนาญการพิเศษ สพป.สุรินทร์ เขต 1">
 <script>
 /* ===== ตั้งค่าที่เดียว: ลิงก์ Web app ของ Apps Script (ลงท้ายด้วย /exec) อยู่ระหว่างเครื่องหมาย ' ' ===== */
-window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbwm5eK8_d4yVT4KmeSMZNlRTLORken3aexu6o3VwQXWZxR5vI3ZhXDoQb4ShnYMz0hZ5w/exec';
+window.API_URL = 'https://script.google.com/a/macros/srn1.go.th/s/AKfycbxGcM7rrQw8Fu9QFtdA3nyUfwCaROs0wTyFhR35szt1SWgQRKRwsQuRvDOhJF0rOGCh6g/exec';
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -576,6 +576,43 @@ textarea.essay{width:100%;min-height:180px;line-height:2.1;font-size:18px;backgr
 .evalbar input#evPos{flex:0 1 180px}
 .evalbar .evwarn{flex-basis:100%;color:var(--warn);font-size:13.5px}
 .evalbar.need{background:#FFF6E5;border-color:#EBCB6B}
+.ropts{list-style:none;margin:6px 0 0;padding:0}.ropts li{margin:2px 0;line-height:1.6}
+.nf{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.nf img,.nf .ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--blush)}
+.nf .ph{display:flex;align-items:center;justify-content:center;font-size:46px}
+.nf .tx{display:block;padding:12px 16px 16px}.nf small{color:var(--pink-d);font-weight:600}.nf b{display:block;font-size:19px;margin:2px 0 4px;line-height:1.45}
+.nf .tx>span{color:var(--muted);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nf:hover,.nl-i:hover{box-shadow:0 10px 24px -14px rgba(214,51,108,.55)}
+.nl{display:grid;gap:10px;margin-top:10px}
+.nl-i{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.nl-i img,.nl-i .ph{flex:0 0 96px;width:96px;height:68px;border-radius:12px;object-fit:cover;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:24px}
+.nl-i small{color:var(--pink-d);font-weight:600;font-size:13.5px}.nl-i b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.45}
+.sl{position:relative;border-radius:16px;overflow:hidden;background:#2B1B24}
+.slt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}.slt::-webkit-scrollbar{display:none}
+.sli{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;cursor:pointer}.sli img{width:100%;height:100%;object-fit:cover;display:block}
+.nrgal .sli{aspect-ratio:16/10;cursor:default}.nrgal .sli img{object-fit:contain}
+.sla{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.88);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.sla.p{left:8px}.sla.n{right:8px}
+.slc{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:2px 9px;border-radius:99px}
+.slh{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.slh button{flex:0 0 72px;height:54px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;opacity:.65;background:none}
+.slh button.on{border-color:var(--pink);opacity:1}.slh img{width:100%;height:100%;object-fit:cover}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gi{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:8px}
+.gi .sl{border-radius:12px}.gt{padding:8px 6px 2px}.gt b{display:block;font-size:16.5px}.gt small{color:var(--muted)}
+.pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pic{position:relative;width:86px;height:64px;border-radius:10px;overflow:hidden;background:var(--blush)}.pic img{width:100%;height:100%;object-fit:cover}
+.pic em{position:absolute;left:4px;top:4px;background:var(--pink);color:#fff;font-style:normal;font-size:11px;padding:0 6px;border-radius:99px}
+.pic button{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1}
+dialog.lightbox{width:min(94vw,1140px);max-width:none}
+.lightbox>div{width:100%}
+.lightbox .sli img,.lightbox .slh img{max-height:none;margin:0;border-radius:0}
+.lightbox .nrgal{width:100%}
+.lightbox .nrgal .sli{aspect-ratio:16/10;max-height:62vh}
+.board .nf img,.board .nf .ph{aspect-ratio:auto;height:230px}
+.gph{width:100%;aspect-ratio:4/3;border:none;border-radius:12px;background:var(--blush);font-size:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--pink-d)}.gph span{font-size:15px;font-weight:600}
+.gt a{color:var(--pink-d);white-space:nowrap}
+#albumLinks:empty{display:none}
 </style>
 
 </head>
@@ -690,6 +727,19 @@ textarea.essay{width:100%;min-height:180px;line-height:2.1;font-size:18px;backgr
     <h1>กระดานข่าวประชาสัมพันธ์</h1>
     <p class="sub">ข่าวและประกาศจากห้องนิเทศ</p>
     <div class="news" id="newsAll"></div>
+  </div>
+</section>
+
+<!-- ===== อ่านข่าวเต็ม ===== -->
+<section id="v-newsread" class="hide">
+  <div class="wrap page" style="max-width:920px">
+    <button class="btn ghost" onclick="go('news')" style="padding-left:0">← ข่าวทั้งหมด</button>
+    <p id="nrDate" style="margin:6px 0 0;color:var(--pink-d);font-weight:600"></p>
+    <h1 id="nrTitle" style="margin:4px 0 14px"></h1>
+    <div id="nrGal" class="nrgal"></div>
+    <div id="nrBody" style="white-space:pre-wrap;font-size:18px;line-height:1.85;margin-top:16px"></div>
+    <div class="actions" style="margin-top:18px"><a id="nrLink" class="btn primary hide" target="_blank" rel="noopener">เปิดเอกสาร / ลิงก์ที่เกี่ยวข้อง</a><button class="btn soft" onclick="go('home')">หน้าแรก</button></div>
+    <div id="nrMore"></div>
   </div>
 </section>
 
@@ -1241,10 +1291,12 @@ textarea.essay{width:100%;min-height:180px;line-height:2.1;font-size:18px;backgr
   <div id="dcLinkBox" style="margin-top:12px"><label for="dcLink" id="dcLinkLbl">ลิงก์ไฟล์หรือเว็บไซต์ (ถ้ามี)</label><input id="dcLink" placeholder="https://drive.google.com/...">
     <div id="dcUpBox" class="hide" style="margin-top:6px"><label class="btn soft sm" style="display:inline-flex;margin:0">อัปโหลดไฟล์จากเครื่อง (PDF, Word, PowerPoint, รูป ไม่เกิน 20 MB)<input type="file" class="hide" onchange="spKbUpload(this)"></label></div></div>
   <div style="margin-top:12px"><label for="dcImg" id="dcImgLbl">ลิงก์รูปจาก Google Drive</label>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="dcImg" placeholder="วางลิงก์แชร์ของรูป" style="flex:1 1 240px" oninput="imgPrev()">
-      <label class="btn soft sm" style="margin:0;flex:0 0 auto">อัปโหลดรูปจากเครื่อง<input type="file" accept="image/*" class="hide" onchange="uploadCover(this)"></label></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><textarea id="dcImg" rows="2" placeholder="วางลิงก์แชร์ของรูป (บรรทัดละ 1 รูป)" style="flex:1 1 240px;font-size:14px" oninput="imgPrev()"></textarea>
+      <label class="btn soft sm" id="dcImgUpLbl" style="margin:0;flex:0 0 auto;align-self:flex-start">อัปโหลดรูปจากเครื่อง<input id="dcImgUp" type="file" accept="image/*" class="hide" onchange="uploadCover(this)"></label></div>
+    <div class="pics" id="dcPics"></div>
     <img id="dcImgPrev" alt="ตัวอย่างรูป" class="hide" onerror="this.classList.add('hide')" style="display:block;margin-top:8px;max-width:180px;max-height:120px;border-radius:10px;object-fit:cover">
     <small id="dcImgHint" style="color:var(--muted)">กดปุ่ม <b>อัปโหลดรูปจากเครื่อง</b> ง่ายที่สุด หรือวางลิงก์แชร์ของไฟล์รูปใน Drive (ทุกคนที่มีลิงก์ดูได้)</small></div>
+  <label id="dcConsentBox" class="hide" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:400"><input id="dcConsent" type="checkbox" style="width:20px;height:20px;flex:0 0 auto;accent-color:var(--pink)">ผู้ที่อยู่ในภาพหรือผู้ปกครองอนุญาตให้เผยแพร่แล้ว และภาพไม่มีชื่อหรือข้อมูลส่วนตัวของนักเรียน</label>
   <label id="dcPinBox" style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:400"><input id="dcPin" type="checkbox" style="width:20px;height:20px;accent-color:var(--pink)">ปักหมุดไว้บนสุด</label>
   <div class="actions" style="margin-top:18px"><button class="btn primary" id="bDc">บันทึก</button><button type="button" class="btn soft" onclick="dContent.close()">ยกเลิก</button></div>
   <div id="mDc"></div>
@@ -1259,9 +1311,9 @@ textarea.essay{width:100%;min-height:180px;line-height:2.1;font-size:18px;backgr
 </div></dialog>
 
 <dialog id="dPhoto" class="lightbox"><div>
-  <img id="lbImg" alt="">
+  <div id="lbBox" class="nrgal"></div>
   <p id="lbCap" style="text-align:center;margin:10px 0 0;font-weight:600"></p>
-  <div class="actions" style="justify-content:center;margin-top:12px"><button class="btn soft" onclick="stepPhoto(-1)">← ก่อนหน้า</button><button class="btn soft" onclick="dPhoto.close()">ปิด</button><button class="btn soft" onclick="stepPhoto(1)">ถัดไป →</button></div>
+  <div class="actions" style="justify-content:center;margin-top:12px"><button class="btn soft" onclick="stepPhoto(-1)">← ก่อนหน้า</button><a id="lbLink" class="btn soft hide" target="_blank" rel="noopener">เปิดอัลบั้มต้นฉบับ ↗</a><button class="btn soft" onclick="dPhoto.close()">ปิด</button><button class="btn soft" onclick="stepPhoto(1)">ถัดไป →</button></div>
 </div></dialog>
 
 <dialog id="dAddStu"><form onsubmit="saveAddStu(event)">
@@ -1367,7 +1419,7 @@ const BOOT = (() => { const q = new URLSearchParams(location.search), lv = q.get
            key: String(q.get('key') || '').slice(0, 60).replace(/[<>"'&]/g, ''), ex: ['rt1', 'nt3', 'on6', 'on9'].includes(ex) ? ex : 'rt1', online: String(q.get('online') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) }; })();
 </script>
 <script>
-window.__VER = window.__VER || {}; window.__VER.Js1 = '2569-12-24b';
+window.__VER = window.__VER || {}; window.__VER.Js1 = '2569-12-25b';
 let EX = 'rt1';
 const EXF = {
   rt1: { id:'rt1', label:'Pre RT \u0e1b.1', name:'Pre RT', grade:'\u0e1b.1', p2:true,  unit:'\u0e04\u0e33', ok:'\u0e2d\u0e48\u0e32\u0e19\u0e44\u0e14\u0e49', no:'\u0e2d\u0e48\u0e32\u0e19\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49', cat:'\u0e25\u0e31\u0e01\u0e29\u0e13\u0e30\u0e04\u0e33', tag:'PreRT_\u0e1b1', room:'rt', rounds:4, full:'\u0e01\u0e32\u0e23\u0e2d\u0e48\u0e32\u0e19\u0e2d\u0e2d\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e07 Pre RT \u0e1b.1' },
@@ -1525,9 +1577,9 @@ function thDateText(d){ const t = thDate(d); return t ? `${t.d} ${t.m} ${t.y}` :
 async function loadContent(){
   try { CONTENT = await api('getPublicContent'); } catch(e){ CONTENT = {}; }
   ['news','works','photos','albums','links','embeds','spk'].forEach(k => CONTENT[k] = CONTENT[k] || []);
-  renderNews('newsHome', CONTENT.news.slice(0, 3)); renderNews('newsAll', CONTENT.news);
+  renderNews('newsHome', CONTENT.news.slice(0, 4)); renderNews('newsAll', CONTENT.news);
   renderWorks('worksHome', CONTENT.works.slice(0, 3)); renderWorkCats(); renderWorks('worksAll', filteredWorks());
-  renderAlbum(); renderAlbumLinks(); renderLinks(); renderEmbeds();
+  renderAlbum(); renderLinks(); renderEmbeds();
 }
 function host(u){ try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return ''; } }
 function renderEmbeds(){
@@ -1545,18 +1597,41 @@ function renderAlbumLinks(){
     const ph = /photos\.app\.goo\.gl|photos\.google\.com\/(share|album|u\/)/i.test(a.imageUrl || '');
     return `<a class="alb" href="${esc(a.link)}" target="_blank" rel="noopener"><div class="cv" style="background:${c[0]};color:${c[1]}">${a.imageUrl && !ph ? `<img src="${esc(a.imageUrl)}" alt="" onerror="this.outerHTML='\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e20\u0e32\u0e1e'">` : '\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e20\u0e32\u0e1e'}</div><div class="in"><b>${esc(a.title)}</b><br><small style="color:var(--muted)">${thDateText(a.date)}  \u0e40\u0e1b\u0e34\u0e14\u0e43\u0e19 Google Photos \u2197</small></div></a>`; }).join('');
 }
+/* ---------- \u0e02\u0e48\u0e32\u0e27\u0e1b\u0e23\u0e30\u0e0a\u0e32\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e19\u0e18\u0e4c: \u0e01\u0e32\u0e23\u0e4c\u0e14\u0e02\u0e48\u0e32\u0e27\u0e40\u0e14\u0e48\u0e19 + \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23, \u0e2b\u0e19\u0e49\u0e32\u0e2d\u0e48\u0e32\u0e19\u0e02\u0e48\u0e32\u0e27\u0e40\u0e15\u0e47\u0e21\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e20\u0e32\u0e1e\u0e40\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e14\u0e39 ---------- */
+const imgsOf = x => (x.images && x.images.length ? x.images : x.imageUrl ? [x.imageUrl] : []);
+const sized = (u, w) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[-\w]+$/.test(u) ? u + '=w' + w : /^https:\/\/lh3\.googleusercontent\.com\/pw\//.test(u) ? u.replace(/=[^\/]*$/, '') + '=w' + w : u;
+function newsThumb(x, w){ const im = imgsOf(x)[0]; return im ? `<img loading="lazy" alt="" referrerpolicy="no-referrer" src="${esc(sized(im, w))}" onerror="this.outerHTML='<span class=&quot;ph&quot;>\ud83d\udce3</span>'">` : '<span class="ph">\ud83d\udce3</span>'; }
 function renderNews(target, list){
-  $(target).innerHTML = list.map(n => { const t = thDate(n.date) || { d:'', m:'', y:'' };
-    return `<button class="news-item" onclick="openNews('${n.id}')"><span class="news-date"><b>${t.d}</b><span>${t.m} ${String(t.y).slice(-2)}</span></span>
-      <span><h3>${esc(n.title)}${n.pinned ? '<span class="pin">\u0e1b\u0e31\u0e01\u0e2b\u0e21\u0e38\u0e14</span>' : ''}</h3><p>${esc(n.body)}</p></span></button>`; }).join('')
-    || '<div class="empty">\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e48\u0e32\u0e27\u0e1b\u0e23\u0e30\u0e0a\u0e32\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e19\u0e18\u0e4c</div>';
+  const el = $(target); if (!el) return;
+  if (!list.length) { el.innerHTML = '<div class="empty">\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e48\u0e32\u0e27\u0e1b\u0e23\u0e30\u0e0a\u0e32\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e19\u0e18\u0e4c</div>'; return; }
+  const item = n => `<button class="nl-i" onclick="openNews('${n.id}')">${newsThumb(n, 300)}<span><small>${thDateText(n.date)}${n.pinned ? ' <span class="pin">\u0e1b\u0e31\u0e01\u0e2b\u0e21\u0e38\u0e14</span>' : ''}</small><b>${esc(n.title)}</b></span></button>`;
+  if (target === 'newsAll') { el.innerHTML = `<div class="nl">${list.map(item).join('')}</div>`; return; }
+  const f = list[0];
+  el.innerHTML = `<button class="nf" onclick="openNews('${f.id}')">${newsThumb(f, 900)}<span class="tx"><small>${thDateText(f.date)}${f.pinned ? ' <span class="pin">\u0e1b\u0e31\u0e01\u0e2b\u0e21\u0e38\u0e14</span>' : ''}</small><b>${esc(f.title)}</b><span>${esc(String(f.body || '').slice(0, 140))}</span></span></button>
+    ${list.length > 1 ? `<div class="nl">${list.slice(1, 4).map(item).join('')}</div>` : ''}`;
 }
+/* \u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e20\u0e32\u0e1e\u0e40\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e14\u0e39: \u0e1b\u0e31\u0e14\u0e14\u0e49\u0e27\u0e22\u0e19\u0e34\u0e49\u0e27 \u0e1b\u0e38\u0e48\u0e21\u0e25\u0e39\u0e01\u0e28\u0e23 \u0e2b\u0e23\u0e37\u0e2d\u0e41\u0e1b\u0e49\u0e19\u0e1e\u0e34\u0e21\u0e1e\u0e4c */
+function slider(list, title, w, onclick){
+  return `<div class="sl" data-sl><div class="slt" tabindex="0" role="group" aria-label="\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e20\u0e32\u0e1e ${esc(title)} ${list.length} \u0e20\u0e32\u0e1e" onscroll="slSync(this)">${list.map((u, i) => `<div class="sli"${onclick ? ` onclick="${onclick}(${i})"` : ''}><img ${i > 1 ? 'loading="lazy"' : ''} referrerpolicy="no-referrer" alt="\u0e20\u0e32\u0e1e\u0e17\u0e35\u0e48 ${i + 1} ${esc(title)}" src="${esc(sized(u, w))}"></div>`).join('')}</div>
+    ${list.length > 1 ? `<button type="button" class="sla p" onclick="slGo(this,-1)" aria-label="\u0e20\u0e32\u0e1e\u0e01\u0e48\u0e2d\u0e19\u0e2b\u0e19\u0e49\u0e32">\u2039</button><button type="button" class="sla n" onclick="slGo(this,1)" aria-label="\u0e20\u0e32\u0e1e\u0e16\u0e31\u0e14\u0e44\u0e1b">\u203a</button><span class="slc" aria-live="polite">1 / ${list.length}</span>` : ''}</div>`;
+}
+const slAt = t => Math.round(t.scrollLeft / (t.clientWidth || 1));
+function slTo(t, i){ const n = t.children.length; i = (i + n) % n; t.scrollTo({ left: i * t.clientWidth, behavior: Math.abs(i - slAt(t)) > 1 ? 'auto' : 'smooth' }); }
+function slGo(b, d){ const t = b.closest('[data-sl]').querySelector('.slt'); slTo(t, slAt(t) + d); }
+function slSync(t){ const i = slAt(t), s = t.parentNode, c = s.querySelector('.slc'); if (c) c.textContent = `${i + 1} / ${t.children.length}`;
+  const h = s.parentNode.querySelector('.slh'); if (h) [...h.children].forEach((b, k) => b.classList.toggle('on', k === i)); }
+document.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+  const t = e.target.classList && e.target.classList.contains('slt') ? e.target : $('dPhoto').open ? $('dPhoto').querySelector('.slt') : !$('v-newsread').classList.contains('hide') ? $('nrGal').querySelector('.slt') : null;
+  if (t) { e.preventDefault(); slTo(t, slAt(t) + d); } });
+function gallery(list, title){ return !list.length ? '' : slider(list, title, 1600) + (list.length > 1 ? `<div class="slh">${list.map((u, i) => `<button type="button" class="${i ? '' : 'on'}" onclick="slTo(this.parentNode.parentNode.querySelector('.slt'),${i})" aria-label="\u0e44\u0e1b\u0e20\u0e32\u0e1e\u0e17\u0e35\u0e48 ${i + 1}"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(sized(u, 200))}"></button>`).join('')}</div>` : ''); }
 function openNews(id){
   const n = CONTENT.news.find(x => x.id === id); if (!n) return;
-  $('dnDate').textContent = thDateText(n.date); $('dnTitle').textContent = n.title; $('dnBody').textContent = n.body;
-  $('dnImg').classList.toggle('hide', !n.imageUrl); if (n.imageUrl) $('dnImg').src = n.imageUrl;
-  $('dnLink').classList.toggle('hide', !n.link); if (n.link) $('dnLink').href = n.link;
-  $('dNews').showModal();
+  go('newsread');
+  $('nrDate').textContent = thDateText(n.date); $('nrTitle').textContent = n.title; $('nrBody').textContent = n.body || '';
+  $('nrGal').innerHTML = gallery(imgsOf(n), n.title);
+  $('nrLink').classList.toggle('hide', !n.link); if (n.link) $('nrLink').href = n.link;
+  const others = CONTENT.news.filter(x => x.id !== id).slice(0, 4);
+  $('nrMore').innerHTML = others.length ? `<h3 style="margin:30px 0 10px">\u0e02\u0e48\u0e32\u0e27\u0e2d\u0e37\u0e48\u0e19 \u0e46</h3><div class="nl">${others.map(x => `<button class="nl-i" onclick="openNews('${x.id}')">${newsThumb(x, 300)}<span><small>${thDateText(x.date)}</small><b>${esc(x.title)}</b></span></button>`).join('')}</div>` : '';
 }
 const CANDY = [['#FFD6E7','#6E0F38'],['#CDF3E4','#0A4A38'],['#E6DCFF','#35227A'],['#FFF2B8','#5E4300'],['#D3ECFF','#0B4170'],['#FFE9D6','#6E2B08']];
 function renderWorks(target, list){
@@ -1572,22 +1647,44 @@ function renderWorkCats(){
   $('workCats').innerHTML = ['', ...cats].map(c => `<button type="button" class="${c === WORK_CAT ? 'on' : ''}" onclick="WORK_CAT='${esc(c)}';renderWorkCats();renderWorks('worksAll', filteredWorks())">${c ? esc(c) : '\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14'}</button>`).join('');
 }
 function albumPhotos(){ return CONTENT.photos.filter(p => !ALBUM || p.category === ALBUM); }
+/* \u0e20\u0e32\u0e1e\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21: 1 \u0e01\u0e32\u0e23\u0e4c\u0e14\u0e15\u0e48\u0e2d 1 \u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21 (\u0e23\u0e39\u0e1b\u0e17\u0e35\u0e48\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14 \u0e2b\u0e23\u0e37\u0e2d\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21 Google Photos) \u0e40\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e14\u0e39\u0e23\u0e39\u0e1b\u0e43\u0e19\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e44\u0e14\u0e49 \u0e01\u0e14\u0e23\u0e39\u0e1b\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e14\u0e39\u0e40\u0e15\u0e47\u0e21\u0e08\u0e2d */
+const ALB_PICS = {};
+function albumGroups(){ const m = new Map(); CONTENT.photos.forEach(p => { const k = p.category || p.title || '\u0e20\u0e32\u0e1e\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21'; if (!m.has(k)) m.set(k, []); m.get(k).push(p); });
+  const G = [...m.entries()].map(([name, list]) => ({ name, pics: list.map(p => p.imageUrl), date: list.reduce((a, p) => String(p.date) > a ? String(p.date) : a, '') }));
+  CONTENT.albums.forEach(a => { const cv = a.imageUrl && !/photos\.app\.goo\.gl|photos\.google\.com/i.test(a.imageUrl) ? [a.imageUrl] : [];
+    const more = (ALB_PICS[a.id] || []).filter(u => !cv.includes(u));
+    G.push({ name: a.title, pics: cv.concat(more), date: String(a.date || ''), alb: a }); });
+  return G.sort((a, b) => b.date.localeCompare(a.date)); }
+let GAL = [];
+function galCard(g, gi){
+  const n = g.alb && !ALB_PICS[g.alb.id] ? '\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e20\u0e32\u0e1e' : g.pics.length + ' \u0e20\u0e32\u0e1e';
+  return `<div class="gi" id="gi_${gi}">${g.pics.length ? slider(g.pics, g.name, 900, 'openGal' + gi + '_') : `<button class="gph" onclick="openGal${gi}_(0)" aria-label="\u0e40\u0e1b\u0e34\u0e14\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21 ${esc(g.name)}">\ud83d\udcf7<span>\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e20\u0e32\u0e1e</span></button>`}
+    <div class="gt"><b>${esc(g.name)}</b><small>${n}${g.date ? ' \u00b7 ' + thDateText(g.date) : ''}${g.alb ? ` \u00b7 <a href="${esc(g.alb.link)}" target="_blank" rel="noopener">Google Photos \u2197</a>` : ''}</small></div></div>`; }
 function renderAlbum(){
-  const albums = [...new Set(CONTENT.photos.map(p => p.category).filter(Boolean))];
-  $('albumChips').innerHTML = albums.length ? ['', ...albums].map((a, i) => `<button type="button" class="${a === ALBUM ? 'on' : ''}" data-al="${i}">${a ? esc(a) : '\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14'}</button>`).join('') : '';
-  $('albumChips').querySelectorAll('button').forEach(b => b.onclick = () => { ALBUM = b.dataset.al === '0' ? '' : albums[b.dataset.al - 1]; PHOTO_LIMIT = 12; renderAlbum(); });
-  const list = albumPhotos();
-  $('albumGrid').innerHTML = list.slice(0, PHOTO_LIMIT).map((p, i) => `<button onclick="openPhoto(${i})" aria-label="${esc(p.title)}"><img src="${esc(p.imageUrl)}" alt="" loading="lazy"><span>${esc(p.title)}</span></button>`).join('')
-    || (CONTENT.albums.length ? '' : '<div class="empty" style="grid-column:1/-1">\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e20\u0e32\u0e1e\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21</div>');
-  $('moreBtn').classList.toggle('hide', list.length <= PHOTO_LIMIT);
-  $('albumList').innerHTML = albums.map(a => `<option value="${esc(a)}">`).join('');
+  GAL = albumGroups();
+  $('albumChips').innerHTML = ''; $('albumLinks').innerHTML = '';
+  $('albumGrid').className = 'gal';
+  const show = GAL.slice(0, PHOTO_LIMIT);
+  $('albumGrid').innerHTML = show.map(galCard).join('') || '<div class="empty" style="grid-column:1/-1">\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e20\u0e32\u0e1e\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21</div>';
+  show.forEach((g, gi) => { window['openGal' + gi + '_'] = i => openGal(gi, i); });
+  $('moreBtn').classList.toggle('hide', GAL.length <= PHOTO_LIMIT); $('moreBtn').textContent = '\u0e14\u0e39\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21\u0e40\u0e1e\u0e34\u0e48\u0e21';
+  $('albumList').innerHTML = [...new Set(CONTENT.photos.map(p => p.category).filter(Boolean))].map(a => `<option value="${esc(a)}">`).join('');
+  show.forEach((g, gi) => { if (g.alb && !ALB_PICS[g.alb.id]) loadAlb(g.alb).then(() => { const c = $('gi_' + gi); const ng = albumGroups().find(x => x.alb && x.alb.id === g.alb.id); if (c && ng) { GAL[gi] = ng; c.outerHTML = galCard(ng, gi); } }); });
 }
-function openPhoto(i){ LB = albumPhotos(); LBI = i; showPhoto(); $('dPhoto').showModal(); }
-function showPhoto(){ const p = LB[LBI]; $('lbImg').src = p.imageUrl; $('lbImg').alt = p.title; $('lbCap').textContent = p.title + (p.date ? '  ' + thDateText(p.date) : ''); }
-function stepPhoto(d){ LBI = (LBI + d + LB.length) % LB.length; showPhoto(); }
+function loadAlb(a){ if (!ALB_PICS['p_' + a.id]) ALB_PICS['p_' + a.id] = api('getAlbumPhotos', a.id).then(l => { ALB_PICS[a.id] = Array.isArray(l) ? l : []; }, () => { ALB_PICS[a.id] = []; }); return ALB_PICS['p_' + a.id]; }
+async function openGal(gi, i){ let g = GAL[gi]; if (!g) return;
+  if (g.alb && !ALB_PICS[g.alb.id]) { toast('\u0e01\u0e33\u0e25\u0e31\u0e07\u0e42\u0e2b\u0e25\u0e14\u0e20\u0e32\u0e1e\u0e43\u0e19\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u2026'); await loadAlb(g.alb); g = albumGroups().find(x => x.alb && x.alb.id === g.alb.id) || g; GAL[gi] = g; }
+  if (!g.pics.length) { if (g.alb) window.open(g.alb.link, '_blank'); return; }
+  openPhotoList(g.pics.map(u => ({ imageUrl: u, date: g.date })), i, g.name, g.alb && g.alb.link); }
+function openPhotoList(list, i, name, link){ LB = list; LBI = i;
+  $('lbLink').classList.toggle('hide', !link); if (link) $('lbLink').href = link;
+  $('lbBox').innerHTML = gallery(list.map(p => p.imageUrl), name); $('lbCap').textContent = name + (list[0] && list[0].date ? '  ' + thDateText(list[0].date) : '');
+  $('dPhoto').showModal(); const t = $('lbBox').querySelector('.slt'); if (t) setTimeout(() => { t.scrollLeft = i * t.clientWidth; slSync(t); }, 30); }
+function openPhoto(i){ const l = albumPhotos(); openPhotoList(l, i, ALBUM || '\u0e20\u0e32\u0e1e\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21'); }
+function stepPhoto(d){ const t = $('lbBox').querySelector('.slt'); if (t) slTo(t, slAt(t) + d); }
 
 /* ---------- \u0e19\u0e33\u0e17\u0e32\u0e07 ---------- */
-const VIEWS = ['home','thai','news','works','rt','soon','login','register','school','admin','rtentry','rtrep','dash','sped','online'];
+const VIEWS = ['home','thai','news','newsread','works','rt','soon','login','register','school','admin','rtentry','rtrep','dash','sped','online'];
 function toggleMenu(force){ const h = document.querySelector('header.top'), on = typeof force === 'boolean' ? force : !h.classList.contains('open');
   h.classList.toggle('open', on); $('menuBtn').setAttribute('aria-expanded', on); }
 function go(v, anchor){
@@ -1698,7 +1795,8 @@ function renderNTRoom(){
       <li>\u0e04\u0e30\u0e41\u0e19\u0e19\u0e40\u0e15\u0e47\u0e21 ${full} \u0e04\u0e30\u0e41\u0e19\u0e19 \u0e2d\u0e2d\u0e01<b>\u0e41\u0e1a\u0e1a\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e30\u0e41\u0e19\u0e19</b>\u0e41\u0e22\u0e01\u0e15\u0e32\u0e21\u0e2a\u0e32\u0e23\u0e30\u0e44\u0e14\u0e49\u0e17\u0e35\u0e48\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e32\u0e23\u0e2a\u0e19\u0e40\u0e17\u0e28\u0e42\u0e23\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19</li></ol></div>
     <h3 style="margin:26px 0 10px;font-size:20px">\u0e15\u0e2d\u0e19\u0e17\u0e35\u0e48 1 \u0e41\u0e1a\u0e1a\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e15\u0e2d\u0e1a ${lock ? '' : '\u0e41\u0e25\u0e30\u0e40\u0e09\u0e25\u0e22'}</h3>
     <div class="scroll card" style="padding:8px 16px"><table><thead><tr><th>\u0e02\u0e49\u0e2d</th><th>\u0e04\u0e33\u0e16\u0e32\u0e21</th><th>\u0e15\u0e31\u0e27\u0e0a\u0e35\u0e49\u0e27\u0e31\u0e14</th>${lock ? '' : '<th>\u0e40\u0e09\u0e25\u0e22</th>'}</tr></thead><tbody>
-      ${RT.words.map(x => `<tr><td>${x.no}</td><td style="text-align:left">${esc(/^\u0e02\u0e49\u0e2d \d+$/.test(x.text) ? '' : x.text)}</td><td style="text-align:left;white-space:nowrap">${esc(x.category)}</td>${lock ? '' : `<td style="font-size:19px;font-weight:700;color:var(--pink-d)">${esc(x.reading)}</td>`}</tr>`).join('')}</tbody></table></div>
+      ${RT.words.map(x => { const th = EX === 'on9', L = th ? ['', '\u0e01', '\u0e02', '\u0e04', '\u0e07', '\u0e08'] : ['', '(1)', '(2)', '(3)', '(4)', '(5)'], key = th && /^[1-5]$/.test(String(x.reading)) ? L[x.reading] : x.reading;
+        return `<tr><td style="vertical-align:top">${x.no}</td><td style="text-align:left">${pre(/^\u0e02\u0e49\u0e2d \d+$/.test(x.text) ? '' : x.text)}${(x.options || []).filter(Boolean).length ? `<ol class="ropts">${x.options.map((o, k) => `<li><b>${L[k + 1]}${th ? '.' : ''}</b> ${esc(o)}</li>`).join('')}</ol>` : ''}</td><td style="text-align:left;white-space:nowrap;vertical-align:top">${esc(x.category)}</td>${lock ? '' : `<td style="vertical-align:top;text-align:left;min-width:120px"><b style="font-size:19px;color:var(--pink-d)">${esc(key)}</b>${x.exp ? `<div style="font-size:14.5px;margin-top:4px;color:#4A3B55">${esc(x.exp)}</div>` : ''}</td>`}</tr>`; }).join('')}</tbody></table></div>
     ${it.length ? `<h3 style="margin:22px 0 10px;font-size:20px">\u0e15\u0e2d\u0e19\u0e17\u0e35\u0e48 2 \u0e41\u0e1a\u0e1a\u0e40\u0e02\u0e35\u0e22\u0e19\u0e15\u0e2d\u0e1a ${lock ? '' : '(\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e01\u0e32\u0e23\u0e43\u0e2b\u0e49\u0e04\u0e30\u0e41\u0e19\u0e19)'}</h3>
     <div class="scroll card" style="padding:8px 16px"><table><thead><tr><th>\u0e02\u0e49\u0e2d</th><th>\u0e04\u0e33\u0e16\u0e32\u0e21 / \u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a</th><th>\u0e15\u0e31\u0e27\u0e0a\u0e35\u0e49\u0e27\u0e31\u0e14</th><th>\u0e04\u0e30\u0e41\u0e19\u0e19</th>${lock ? '' : '<th>\u0e04\u0e30\u0e41\u0e19\u0e19\u0e40\u0e15\u0e47\u0e21 / \u0e41\u0e19\u0e27\u0e04\u0e33\u0e15\u0e2d\u0e1a</th><th>\u0e04\u0e30\u0e41\u0e19\u0e19\u0e1a\u0e32\u0e07\u0e2a\u0e48\u0e27\u0e19</th>'}</tr></thead><tbody>
       ${it.map((x, i) => `<tr><td>${esc(x.label || W + i + 1)}</td><td style="text-align:left">${pre(x.note)}${x.type ? `<br><small style="color:var(--muted)">${esc({ order: '\u0e40\u0e23\u0e35\u0e22\u0e07\u0e25\u0e33\u0e14\u0e31\u0e1a', essay: '\u0e2d\u0e31\u0e15\u0e19\u0e31\u0e22 \u0e40\u0e02\u0e35\u0e22\u0e19\u0e15\u0e2d\u0e1a', pair: '\u0e1b\u0e23\u0e19\u0e31\u0e22 5 \u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01 2 \u0e04\u0e33\u0e15\u0e2d\u0e1a', match: '\u0e2b\u0e21\u0e27\u0e14\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e19\u0e18\u0e4c', rubric: '\u0e2d\u0e31\u0e15\u0e19\u0e31\u0e22: ' + (x.q || '') }[x.type] || x.type)}</small>` : ''}${x.given ? `<br><small>\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e43\u0e2b\u0e49: ${esc(x.given.split(',').map(g => `\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e17\u0e35\u0e48 ${g.split('=')[0]} = \u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e02 ${g.split('=')[1]}`).join(', '))}</small>` : ''}</td><td style="text-align:left;white-space:nowrap">${esc(x.ind)}</td><td style="white-space:nowrap">\u0e40\u0e15\u0e47\u0e21 ${x.pts || x.max}<br><small>(${(x.w || 1) !== 1 ? `${x.type === 'pair' ? '\u0e16\u0e39\u0e01' : '\u0e44\u0e14\u0e49'} 0\u2013${x.max} \u00d7 ${x.w}` : (x.steps || []).length > 6 ? `0\u2013${x.max} \u0e17\u0e35\u0e25\u0e30 ${Math.abs(x.steps[0] - x.steps[1])}` : (x.steps || []).join(' / ')})</small></td>${lock ? '' : `<td style="text-align:left;font-size:15px">${keyTxt(x) ? `<b style="color:var(--pink-d)">\u0e40\u0e09\u0e25\u0e22 ${esc(keyTxt(x))}</b><br>` : ''}${pre(x.answer)}</td><td style="text-align:left;font-size:15px">${pre(x.partial)}</td>`}</tr>`).join('')}</tbody></table></div>` : ''}
@@ -2000,7 +2098,8 @@ function openContent(id){
   $('dcTitle').textContent = (x ? '\u0e41\u0e01\u0e49\u0e44\u0e02' : '\u0e40\u0e1e\u0e34\u0e48\u0e21') + CT_NAME[CT];
   $('dcT').value = x ? x.title : ''; $('dcDate').value = x ? x.date : new Date().toISOString().slice(0, 10);
   $('dcCat').value = x ? x.category : ''; $('dcBody').value = x ? x.body : ''; $('dcLink').value = x ? x.link : '';
-  $('dcImg').value = x ? x.image : ''; $('dcPin').checked = !!(x && x.pinned);
+  $('dcImg').value = x ? x.image : ''; $('dcPin').checked = !!(x && x.pinned); $('dcConsent').checked = !!(x && x.image);
+  $('dcImgUp').multiple = ['news', 'work'].includes(CT); $('dcImgUpLbl').firstChild.textContent = ['news', 'work'].includes(CT) ? '\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07 (\u0e2b\u0e25\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e44\u0e14\u0e49)' : '\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07';
   $('dcCatBox').classList.toggle('hide', !['work','spk'].includes(CT)); $('dcCatLbl').textContent = CT === 'spk' ? '\u0e2b\u0e21\u0e27\u0e14' : '\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e1c\u0e25\u0e07\u0e32\u0e19';
   $('dcCat').setAttribute('list', CT === 'spk' ? 'spkCats' : 'catList'); $('dcUpBox').classList.toggle('hide', CT !== 'spk'); $('dcPinBox').classList.toggle('hide', !['news','embed'].includes(CT));
   $('dcEmbBox').classList.toggle('hide', CT !== 'embed'); $('dcImg').parentElement.classList.toggle('hide', CT === 'embed');
@@ -2009,27 +2108,40 @@ function openContent(id){
   $('dcDateBox').classList.toggle('hide', CT === 'link');
   $('dcLinkLbl').textContent = CT === 'embed' ? '\u0e27\u0e32\u0e07\u0e42\u0e04\u0e49\u0e14\u0e1d\u0e31\u0e07 <iframe> \u0e2b\u0e23\u0e37\u0e2d\u0e25\u0e34\u0e07\u0e01\u0e4c (YouTube, Google Slides/Docs/Sheets/Forms, Drive, Canva, Looker Studio)' : CT === 'album' ? '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e41\u0e0a\u0e23\u0e4c\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21 Google Photos' : CT === 'link' ? '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e07\u0e32\u0e19' : '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e44\u0e1f\u0e25\u0e4c\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c (\u0e16\u0e49\u0e32\u0e21\u0e35)';
   imgPrev();
-  $('dcImgLbl').textContent = CT === 'link' ? '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e42\u0e25\u0e42\u0e01\u0e49\u0e08\u0e32\u0e01 Google Drive (\u0e43\u0e2a\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48\u0e01\u0e47\u0e44\u0e14\u0e49)' : CT === 'album' ? '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e2b\u0e19\u0e49\u0e32\u0e1b\u0e01\u0e08\u0e32\u0e01 Google Drive (\u0e43\u0e2a\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48\u0e01\u0e47\u0e44\u0e14\u0e49)' : '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01 Google Drive';
+  $('dcImgLbl').textContent = CT === 'link' ? '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e42\u0e25\u0e42\u0e01\u0e49\u0e08\u0e32\u0e01 Google Drive (\u0e43\u0e2a\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48\u0e01\u0e47\u0e44\u0e14\u0e49)' : CT === 'album' ? '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e2b\u0e19\u0e49\u0e32\u0e1b\u0e01\u0e08\u0e32\u0e01 Google Drive (\u0e43\u0e2a\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48\u0e01\u0e47\u0e44\u0e14\u0e49)' : (['news', 'work'].includes(CT) ? '\u0e23\u0e39\u0e1b\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a (\u0e2b\u0e25\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e44\u0e14\u0e49)' : '\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01 Google Drive');
   $('dcTitleBox').querySelector('label').textContent = CT === 'photo' ? '\u0e04\u0e33\u0e1a\u0e23\u0e23\u0e22\u0e32\u0e22\u0e20\u0e32\u0e1e' : CT === 'link' ? '\u0e0a\u0e37\u0e48\u0e2d\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e07\u0e32\u0e19' : CT === 'album' ? '\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21 / \u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21' : '\u0e2b\u0e31\u0e27\u0e02\u0e49\u0e2d';
   $('dContent').showModal();
 }
+/* \u0e23\u0e39\u0e1b\u0e02\u0e2d\u0e07\u0e02\u0e48\u0e32\u0e27/\u0e1c\u0e25\u0e07\u0e32\u0e19: \u0e43\u0e2a\u0e48\u0e44\u0e14\u0e49\u0e2b\u0e25\u0e32\u0e22\u0e23\u0e39\u0e1b \u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14\u0e25\u0e30 1 \u0e25\u0e34\u0e07\u0e01\u0e4c (\u0e23\u0e39\u0e1b\u0e41\u0e23\u0e01\u0e40\u0e1b\u0e47\u0e19\u0e23\u0e39\u0e1b\u0e1b\u0e01) */
+const imgLines = () => $('dcImg').value.split('\n').map(x => x.trim()).filter(Boolean);
+const toImg = u => { const m = u.match(/(?:\/d\/|id=)([-\w]{20,})/); return m ? 'https://lh3.googleusercontent.com/d/' + m[1] : u; };
 function imgPrev(){
-  const u = $('dcImg').value.trim(), m = u.match(/(?:\/d\/|id=)([-\w]{20,})/), src = m ? 'https://lh3.googleusercontent.com/d/' + m[1] : u;
-  const bad = /photos\.app\.goo\.gl|photos\.google\.com\/(share|album|u\/)/i.test(u);
-  $('dcImgPrev').classList.toggle('hide', !u || bad); if (u && !bad) $('dcImgPrev').src = src;
-  if (CT === 'album' && (!u || bad)) { $('dcImgHint').innerHTML = '<span style="color:var(--ok)">\u0e40\u0e27\u0e49\u0e19\u0e27\u0e48\u0e32\u0e07\u0e44\u0e14\u0e49 \u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e30\u0e14\u0e36\u0e07\u0e23\u0e39\u0e1b\u0e1b\u0e01\u0e08\u0e32\u0e01\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e43\u0e2b\u0e49\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e01\u0e14\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 (\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e15\u0e49\u0e2d\u0e07\u0e41\u0e0a\u0e23\u0e4c\u0e41\u0e1a\u0e1a\u0e21\u0e35\u0e25\u0e34\u0e07\u0e01\u0e4c)</span>'; return; }
+  const L = imgLines(), bad = L.some(u => /photos\.app\.goo\.gl|photos\.google\.com\/(share|album|u\/)/i.test(u));
+  $('dcImgPrev').classList.add('hide');
+  $('dcPics').innerHTML = L.map((u, i) => `<span class="pic"><img alt="\u0e23\u0e39\u0e1b\u0e17\u0e35\u0e48 ${i + 1}" referrerpolicy="no-referrer" src="${esc(sized(toImg(u), 200))}" onerror="this.style.opacity=.3">${i ? '' : '<em>\u0e1b\u0e01</em>'}<button type="button" onclick="delPic(${i})" aria-label="\u0e40\u0e2d\u0e32\u0e23\u0e39\u0e1b\u0e17\u0e35\u0e48 ${i + 1} \u0e2d\u0e2d\u0e01">\u00d7</button></span>`).join('');
+  $('dcConsentBox').classList.toggle('hide', !(L.length && ['news', 'work'].includes(CT)));
+  if (CT === 'album' && (!L.length || bad)) { $('dcImgHint').innerHTML = '<span style="color:var(--ok)">\u0e40\u0e27\u0e49\u0e19\u0e27\u0e48\u0e32\u0e07\u0e44\u0e14\u0e49 \u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e30\u0e14\u0e36\u0e07\u0e23\u0e39\u0e1b\u0e1b\u0e01\u0e08\u0e32\u0e01\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e43\u0e2b\u0e49\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e01\u0e14\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 (\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e15\u0e49\u0e2d\u0e07\u0e41\u0e0a\u0e23\u0e4c\u0e41\u0e1a\u0e1a\u0e21\u0e35\u0e25\u0e34\u0e07\u0e01\u0e4c)</span>'; return; }
   $('dcImgHint').innerHTML = bad ? '<span style="color:var(--err)">\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b \u0e43\u0e0a\u0e49\u0e1b\u0e38\u0e48\u0e21 <b>\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07</b> \u0e2b\u0e23\u0e37\u0e2d\u0e43\u0e19\u0e2d\u0e31\u0e25\u0e1a\u0e31\u0e49\u0e21\u0e43\u0e2b\u0e49\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e39\u0e1b \u0e04\u0e25\u0e34\u0e01\u0e02\u0e27\u0e32 &gt; \u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e</span>'
-    : '\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21 <b>\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07</b> \u0e07\u0e48\u0e32\u0e22\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14 \u0e2b\u0e23\u0e37\u0e2d\u0e27\u0e32\u0e07\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e41\u0e0a\u0e23\u0e4c\u0e02\u0e2d\u0e07\u0e44\u0e1f\u0e25\u0e4c\u0e23\u0e39\u0e1b\u0e43\u0e19 Drive (\u0e17\u0e38\u0e01\u0e04\u0e19\u0e17\u0e35\u0e48\u0e21\u0e35\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e14\u0e39\u0e44\u0e14\u0e49)';
+    : ['news', 'work'].includes(CT) ? '\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e44\u0e14\u0e49\u0e2b\u0e25\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e01\u0e31\u0e19 (\u0e04\u0e23\u0e31\u0e49\u0e07\u0e25\u0e30\u0e44\u0e21\u0e48\u0e40\u0e01\u0e34\u0e19 12 \u0e23\u0e39\u0e1b) \u0e23\u0e30\u0e1a\u0e1a\u0e22\u0e48\u0e2d\u0e02\u0e19\u0e32\u0e14\u0e43\u0e2b\u0e49\u0e40\u0e2d\u0e07 \u0e23\u0e39\u0e1b\u0e41\u0e23\u0e01\u0e40\u0e1b\u0e47\u0e19\u0e23\u0e39\u0e1b\u0e1b\u0e01 \u0e01\u0e14 \u00d7 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e2d\u0e32\u0e23\u0e39\u0e1b\u0e2d\u0e2d\u0e01' : '\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21 <b>\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07</b> \u0e07\u0e48\u0e32\u0e22\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14 \u0e2b\u0e23\u0e37\u0e2d\u0e27\u0e32\u0e07\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e41\u0e0a\u0e23\u0e4c\u0e02\u0e2d\u0e07\u0e44\u0e1f\u0e25\u0e4c\u0e23\u0e39\u0e1b\u0e43\u0e19 Drive (\u0e17\u0e38\u0e01\u0e04\u0e19\u0e17\u0e35\u0e48\u0e21\u0e35\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e14\u0e39\u0e44\u0e14\u0e49)';
 }
+function delPic(i){ const L = imgLines(); L.splice(i, 1); $('dcImg').value = L.join('\n'); imgPrev(); }
 async function uploadCover(inp){
-  const f = inp.files[0]; inp.value = ''; if (!f) return;
-  msg('mDc', '\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b\u2026', 'ok');
-  try { const r = await api('adminUploadCover', store.get(), await shrink(f)); $('dcImg').value = r.url; imgPrev();
-    msg('mDc', r.shared ? '\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b\u0e41\u0e25\u0e49\u0e27 \u0e43\u0e2a\u0e48\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e43\u0e2b\u0e49\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34' : '\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e41\u0e25\u0e49\u0e27 \u0e41\u0e15\u0e48\u0e15\u0e31\u0e49\u0e07\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e04\u0e19\u0e14\u0e39\u0e23\u0e39\u0e1b\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49 (\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23) \u0e23\u0e39\u0e1b\u0e2d\u0e32\u0e08\u0e44\u0e21\u0e48\u0e41\u0e2a\u0e14\u0e07\u0e01\u0e31\u0e1a\u0e04\u0e19\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b', r.shared ? 'ok' : 'warn'); }
-  catch(e){ msg('mDc', e.message); }
+  const files = Array.from(inp.files || []); inp.value = ''; if (!files.length) return;
+  const multi = ['news', 'work'].includes(CT);
+  if (files.length > 12) return msg('mDc', '\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e44\u0e14\u0e49\u0e04\u0e23\u0e31\u0e49\u0e07\u0e25\u0e30\u0e44\u0e21\u0e48\u0e40\u0e01\u0e34\u0e19 12 \u0e23\u0e39\u0e1b');
+  let ok = 0, notShared = 0;
+  for (const f of (multi ? files : files.slice(0, 1))) {
+    msg('mDc', `\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e39\u0e1b ${ok + 1}/${multi ? files.length : 1}\u2026`, 'ok');
+    try { const r = await api('adminUploadCover', store.get(), await shrink(f)); ok++; if (!r.shared) notShared++;
+      $('dcImg').value = multi ? imgLines().concat(r.url).join('\n') : r.url; imgPrev(); }
+    catch(e){ msg('mDc', e.message); return; }
+  }
+  msg('mDc', notShared ? '\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e41\u0e25\u0e49\u0e27 \u0e41\u0e15\u0e48\u0e15\u0e31\u0e49\u0e07\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e04\u0e19\u0e14\u0e39\u0e23\u0e39\u0e1b\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49 (\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23) \u0e23\u0e39\u0e1b\u0e2d\u0e32\u0e08\u0e44\u0e21\u0e48\u0e41\u0e2a\u0e14\u0e07\u0e01\u0e31\u0e1a\u0e04\u0e19\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b' : `\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e41\u0e25\u0e49\u0e27 ${ok} \u0e23\u0e39\u0e1b`, notShared ? 'warn' : 'ok');
 }
 async function saveContent(e){
-  e.preventDefault(); busy('bDc', true);
+  e.preventDefault();
+  if (['news', 'work'].includes(CT) && imgLines().length && !$('dcConsent').checked) return msg('mDc', '\u0e01\u0e23\u0e38\u0e13\u0e32\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e27\u0e48\u0e32\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e43\u0e2b\u0e49\u0e40\u0e1c\u0e22\u0e41\u0e1e\u0e23\u0e48\u0e20\u0e32\u0e1e\u0e01\u0e48\u0e2d\u0e19\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01');
+  busy('bDc', true);
   try {
     const r = await api('adminSaveContent', store.get(), { id: CT_EDIT ? CT_EDIT.id : '', type: CT, title:$('dcT').value, date:$('dcDate').value,
       category: CT === 'embed' ? $('dcH').value : $('dcCat').value, body:$('dcBody').value, link:$('dcLink').value, image:$('dcImg').value, pinned:$('dcPin').checked });
@@ -2060,7 +2172,7 @@ let RTE = [], RTP2 = [], RTK = 'oral', RTDOC = null, RTFILES = [];
 </script>
 
 <script>
-window.__VER = window.__VER || {}; window.__VER.Js4 = '2569-12-24b';
+window.__VER = window.__VER || {}; window.__VER.Js4 = '2569-12-25b';
 /* ===== Js4: \u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e21\u0e37\u0e2d \u0e28\u0e19. (\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e02\u0e49\u0e2d\u0e2a\u0e2d\u0e1a \u0e2d\u0e48\u0e32\u0e19\u0e44\u0e1f\u0e25\u0e4c Word/PDF) \u0e41\u0e22\u0e01\u0e08\u0e32\u0e01 Js1 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e44\u0e21\u0e48\u0e43\u0e2b\u0e49\u0e44\u0e1f\u0e25\u0e4c\u0e22\u0e32\u0e27\u0e40\u0e01\u0e34\u0e19\u0e44\u0e1b ===== */
 function rtIsComp(){ return EX === 'rt1' && RTK === 'comp'; }
 function rtIsNT(){ return EX !== 'rt1' && RTK === 'nt'; }
@@ -2078,7 +2190,7 @@ async function loadRTEdit(keepMsg){
   $('rtKind').innerHTML = KIND_OPTS[EX === 'rt1' ? 'rt1' : 'other'].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
   try { const r = await api('adminGetRT', store.get(), +$('rtSetSel').value || 1, EX), X = XM();
     RTK = r.kind || (EX === 'rt1' ? 'oral' : 'mc'); $('rtKind').value = RTK;
-    RTE = r.words.map(w => ({ text: (!X.p2 || RTK === 'nt') && w.text === '\u0e02\u0e49\u0e2d ' + w.no ? '' : w.text, reading: w.reading, category: w.category, options: w.options || [] }));
+    RTE = r.words.map(w => ({ text: (!X.p2 || RTK === 'nt') && w.text === '\u0e02\u0e49\u0e2d ' + w.no ? '' : w.text, reading: w.reading, category: w.category, options: w.options || [], exp: w.exp || '' }));
     $('rtUi').value = r.ui || (EX === 'on9' ? 'digital' : 'sheet');
     $('rtPass').value = r.passage || ''; $('rtGenN').value = RTE.length || ''; $('rtP1w').value = r.p1w || 1;
     RTP2 = (r.p2items || []).map(x => ({ answer: x.answer || '', partial: x.partial || '', note: x.note || '', ind: x.ind || '', type: x.type || '', max: x.max || '', steps: (x.steps || []).join(', '), label: x.label || '', key: x.key || '', given: x.given || '', words: x.words || '', w: x.w || 1, q: x.q || '', prompt: x.prompt || '', lim: x.lim || '' })); $('rtP2Max').value = r.p2max || 2;
@@ -2123,12 +2235,15 @@ function rtLayout(){
     : X.p2 ? '<th>\u0e02\u0e49\u0e2d</th><th>\u0e04\u0e33</th><th>\u0e2d\u0e48\u0e32\u0e19\u0e27\u0e48\u0e32</th><th>\u0e25\u0e31\u0e01\u0e29\u0e13\u0e30\u0e04\u0e33</th><th></th>' : '<th>\u0e02\u0e49\u0e2d</th><th>\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32 / \u0e02\u0e49\u0e2d\u0e2a\u0e2d\u0e1a (\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a)</th><th>\u0e40\u0e09\u0e25\u0e22</th><th>\u0e15\u0e31\u0e27\u0e0a\u0e35\u0e49\u0e27\u0e31\u0e14</th><th></th>';
   renderRTEdit(); renderP2Edit();
 }
+/** \u0e04\u0e27\u0e32\u0e21\u0e2a\u0e39\u0e07\u0e0a\u0e48\u0e2d\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e15\u0e32\u0e21\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 \u0e43\u0e2b\u0e49\u0e40\u0e2b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e04\u0e23\u0e1a\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e31\u0e14 */
+function taRows(t, min){ const s = String(t || ''); return Math.min(16, Math.max(min || 2, s.split('\n').reduce((a, l) => a + Math.max(1, Math.ceil(l.length / 70)), 0))); }
 function renderRTEdit(){
   const X = XM(), C = rtIsComp(), oral = X.p2 && !C;
   $('rtEdit').innerHTML = RTE.map((w, i) => `<tr><td>${i + 1}</td>
     <td>${EX === 'rt1' ? `<input value="${esc(w.text)}" oninput="RTE[${i}].text=this.value" aria-label="${oral ? '\u0e04\u0e33' : '\u0e02\u0e49\u0e2d\u0e2a\u0e2d\u0e1a'}\u0e02\u0e49\u0e2d ${i+1}">`
-      : `<textarea rows="2" oninput="RTE[${i}].text=this.value" aria-label="\u0e04\u0e33\u0e16\u0e32\u0e21\u0e02\u0e49\u0e2d ${i+1}" placeholder="\u0e04\u0e33\u0e16\u0e32\u0e21 (\u0e43\u0e0a\u0e49\u0e41\u0e2a\u0e14\u0e07\u0e15\u0e2d\u0e19\u0e2a\u0e2d\u0e1a\u0e2d\u0e2d\u0e19\u0e44\u0e25\u0e19\u0e4c\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e25\u0e30\u0e02\u0e49\u0e2d)">${esc(w.text)}</textarea>
-         <textarea rows="2" oninput="RTE[${i}].options=this.value.split('\n')" aria-label="\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e02\u0e49\u0e2d ${i+1}" placeholder="\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01 \u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14\u0e25\u0e30 1 \u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01" style="margin-top:4px;font-size:14.5px">${esc((w.options || []).join('\n'))}</textarea>`}</td>
+      : `<textarea rows="${taRows(w.text, 2)}" oninput="RTE[${i}].text=this.value" aria-label="\u0e04\u0e33\u0e16\u0e32\u0e21\u0e02\u0e49\u0e2d ${i+1}" placeholder="\u0e04\u0e33\u0e16\u0e32\u0e21 (\u0e43\u0e0a\u0e49\u0e41\u0e2a\u0e14\u0e07\u0e15\u0e2d\u0e19\u0e2a\u0e2d\u0e1a\u0e2d\u0e2d\u0e19\u0e44\u0e25\u0e19\u0e4c\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e25\u0e30\u0e02\u0e49\u0e2d)">${esc(w.text)}</textarea>
+         <textarea rows="${Math.max(4, taRows((w.options || []).join('\n'), 4))}" oninput="RTE[${i}].options=this.value.split('\n')" aria-label="\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e02\u0e49\u0e2d ${i+1}" placeholder="\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01 \u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14\u0e25\u0e30 1 \u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01" style="margin-top:4px;font-size:14.5px">${esc((w.options || []).join('\n'))}</textarea>
+         <textarea rows="${taRows(w.exp, 1)}" oninput="RTE[${i}].exp=this.value" aria-label="\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e40\u0e09\u0e25\u0e22\u0e02\u0e49\u0e2d ${i+1}" placeholder="\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e40\u0e09\u0e25\u0e22 (\u0e40\u0e2b\u0e47\u0e19\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e04\u0e23\u0e39\u0e17\u0e35\u0e48\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e23\u0e30\u0e1a\u0e1a)" style="margin-top:4px;font-size:14px;background:#FBF8F1">${esc(w.exp || '')}</textarea>`}</td>
     <td><input value="${esc(w.reading)}" oninput="RTE[${i}].reading=this.value" aria-label="${oral ? '\u0e2d\u0e48\u0e32\u0e19\u0e27\u0e48\u0e32' : '\u0e40\u0e09\u0e25\u0e22'} \u0e02\u0e49\u0e2d ${i+1}" ${oral ? '' : 'style="max-width:110px"'}></td>
     <td><input value="${esc(w.category)}" oninput="RTE[${i}].category=this.value" aria-label="${oral ? X.cat : '\u0e15\u0e31\u0e27\u0e0a\u0e35\u0e49\u0e27\u0e31\u0e14'} \u0e02\u0e49\u0e2d ${i+1}" ${oral ? '' : 'placeholder="\u0e40\u0e0a\u0e48\u0e19 \u0e17 1.1 \u0e1b.1/2"'}></td>
     <td><button class="btn danger sm" onclick="RTE.splice(${i},1);renderRTEdit()" aria-label="\u0e25\u0e1a\u0e02\u0e49\u0e2d ${i+1}">\u0e25\u0e1a</button></td></tr>`).join('');
@@ -2459,7 +2574,8 @@ const ONET_RUBRIC = [
 function isThaiMC(lines){ const c = re => lines.filter(l => re.test(String(l).trim())).length, th = c(/^[\u0e01-\u0e07]\.\s/), nu = c(/^\(?[1-4][.)]\s/); return th >= 8 && th > nu && lines.some(l => /^(?:\u0e02\u0e49\u0e2d\s*)?[0-9\u0e50-\u0e59]+\.?\s/.test(String(l).trim())); }
 function parseThaiMC(lines){
   const dg = s => String(s).replace(/[\u0e50-\u0e59]/g, c => '\u0e50\u0e51\u0e52\u0e53\u0e54\u0e55\u0e56\u0e57\u0e58\u0e59'.indexOf(c));
-  const fix = s => thaiPUA(s).replace(/\u0e4d([\u0e48-\u0e4b]?)\u0e32/g, '$1\u0e33').replace(/\s+/g, ' ').trim();
+  const fix = s => thaiPUA(s).replace(/\u0e4d([\u0e48-\u0e4b]?)\u0e32/g, '$1\u0e33').replace(/\s+/g, ' ').trim()
+    .replace(/([\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]) ([\u0e01-\u0e2e])(?=[\u0e40-\u0e44])/g, '$1$2').replace(/([\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]) ([\u0e01-\u0e2e])(?=[\s,.)\u201d\x22]|$)/g, '$1$2'); // \u0e0a\u0e48\u0e2d\u0e07\u0e27\u0e48\u0e32\u0e07\u0e17\u0e35\u0e48 PDF \u0e41\u0e17\u0e23\u0e01\u0e01\u0e25\u0e32\u0e07\u0e04\u0e33 \u0e40\u0e0a\u0e48\u0e19 \u0e23\u0e48\u0e21\u0e23\u0e37\u0e48 \u0e19
   const num = s => { const m = dg(s).match(/(\d+(?:\.\d+)?)/); return m ? +m[1] : 0; };
   const out = { kind: 'nt', set: null, committee: false, words: [], p2items: [], p1w: 1, warn: [] };
   const all = lines.map(fix), text = all.join('\n');
@@ -2530,7 +2646,7 @@ function parseThaiMC(lines){
   mcs.forEach(x => {
     if (out.committee && !x.key) out.warn.push(`\u0e02\u0e49\u0e2d ${x.no}: \u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e40\u0e09\u0e25\u0e22\u0e43\u0e19\u0e44\u0e1f\u0e25\u0e4c \u0e01\u0e23\u0e38\u0e13\u0e32\u0e43\u0e2a\u0e48\u0e40\u0e2d\u0e07`);
     if (x.opts.length !== 4) out.warn.push(`\u0e02\u0e49\u0e2d ${x.no}: \u0e1e\u0e1a\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01 ${x.opts.length} \u0e15\u0e31\u0e27`);
-    out.words.push({ text: [x.lead, x.stem.join('\n')].filter(Boolean).join('\n').slice(0, 2500), reading: x.key, category: '', options: x.opts.map(o => o.slice(0, 400)), exp: x.exp.join(' ') });
+    out.words.push({ text: [x.lead, x.stem.join('\n')].filter(Boolean).join('\n').slice(0, 2500), reading: x.key, category: '', options: x.opts.map(o => o.slice(0, 400)), exp: x.exp.join('') });
   });
   pairs.forEach(x => {
     let key = x.key ? x.key.split(',').map(Number) : x.opts.map((o, i) => /\([^()]*\)\s*$/.test(o) ? i + 1 : 0).filter(Boolean);
@@ -2543,7 +2659,7 @@ function parseThaiMC(lines){
     if (out.committee && !x.key) out.warn.push(`\u0e02\u0e49\u0e2d ${x.no}: \u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e40\u0e09\u0e25\u0e22\u0e2b\u0e21\u0e27\u0e14 \u0e01. \u0e41\u0e25\u0e30\u0e2b\u0e21\u0e27\u0e14 \u0e02.`);
     if (x.tbl.length < 2) out.warn.push(`\u0e02\u0e49\u0e2d ${x.no}: \u0e2d\u0e48\u0e32\u0e19\u0e15\u0e32\u0e23\u0e32\u0e07\u0e2b\u0e21\u0e27\u0e14 \u0e01./\u0e02. \u0e44\u0e21\u0e48\u0e04\u0e23\u0e1a \u0e15\u0e23\u0e27\u0e08\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07`);
     out.p2items.push({ no: x.no, label: String(x.no), type: 'match', note: [x.lead, x.stem.join('\n')].filter(Boolean).join('\n').slice(0, 2000), ind: '', max: 1, w: out.matchW || out.p1w, steps: '1, 0',
-      key: x.key, words: x.tbl.map(r => r[0]).concat(x.tbl.map(r => r[1])).join('|'), answer: x.exp.join(' '), partial: '\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e27\u0e14 \u0e01. \u0e41\u0e25\u0e30\u0e2b\u0e21\u0e27\u0e14 \u0e02. \u0e08\u0e36\u0e07\u0e44\u0e14\u0e49\u0e04\u0e30\u0e41\u0e19\u0e19' });
+      key: x.key, words: x.tbl.map(r => r[0]).concat(x.tbl.map(r => r[1])).join('|'), answer: x.exp.join(''), partial: '\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e27\u0e14 \u0e01. \u0e41\u0e25\u0e30\u0e2b\u0e21\u0e27\u0e14 \u0e02. \u0e08\u0e36\u0e07\u0e44\u0e14\u0e49\u0e04\u0e30\u0e41\u0e19\u0e19' });
   });
   if (essay && essay.subs.length) {
     const fp = Math.max(...essay.pass.map(p => vis(p.l)), 1), pass = []; let pl = ''; essay.pass.forEach(p => { if (!pass.length || vis(pl) < fp * 0.8) pass.push(p.l); else pass[pass.length - 1] += p.l; pl = p.l; }); // \u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14\u0e2a\u0e31\u0e49\u0e19 = \u0e08\u0e1a\u0e22\u0e48\u0e2d\u0e2b\u0e19\u0e49\u0e32
@@ -2581,7 +2697,7 @@ async function importExamDocx(inp){
     if (r.set >= 1 && r.set <= 4 && +$('rtSetSel').value !== r.set) $('rtSetSel').value = r.set;
     if (EX !== 'rt1' && !r.committee && RTE.length === r.words.length && RTE.some(x => x.reading)) {
       // \u0e09\u0e1a\u0e31\u0e1a\u0e19\u0e31\u0e01\u0e40\u0e23\u0e35\u0e22\u0e19: \u0e40\u0e15\u0e34\u0e21\u0e04\u0e33\u0e16\u0e32\u0e21\u0e41\u0e25\u0e30\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e25\u0e07\u0e43\u0e19\u0e02\u0e49\u0e2d\u0e2a\u0e2d\u0e1a\u0e17\u0e35\u0e48\u0e21\u0e35\u0e40\u0e09\u0e25\u0e22\u0e2d\u0e22\u0e39\u0e48\u0e41\u0e25\u0e49\u0e27 \u0e44\u0e21\u0e48\u0e41\u0e15\u0e30\u0e40\u0e09\u0e25\u0e22 \u0e15\u0e31\u0e27\u0e0a\u0e35\u0e49\u0e27\u0e31\u0e14 \u0e41\u0e25\u0e30\u0e15\u0e2d\u0e19\u0e17\u0e35\u0e48 2
-      RTE.forEach((x, i) => { const w = r.words[i]; if (w.text) x.text = w.text; if (w.options && w.options.length) x.options = w.options; if (!x.category && w.category) x.category = w.category; });
+      RTE.forEach((x, i) => { const w = r.words[i]; if (w.text) x.text = w.text; if (w.options && w.options.length) x.options = w.options; if (w.exp && !x.exp) x.exp = w.exp; if (!x.category && w.category) x.category = w.category; });
       (r.p2items || []).forEach(y => { const x = RTP2.find(z => z.label === y.label && z.type === y.type); if (!x) return;
         if (['pair', 'match'].includes(y.type)) { if (y.note) x.note = y.note; if (y.words) x.words = y.words; }
         if (y.type === 'rubric' && y.prompt) x.prompt = y.prompt; });
@@ -2593,7 +2709,7 @@ async function importExamDocx(inp){
     }
     RTK = r.kind; $('rtKind').value = r.kind; RTDOC = r; r.file = f; r.ex = EX;
     try { RTFILES = (await api('adminGetRT', store.get(), +$('rtSetSel').value || 1, EX)).files || []; renderSetFiles(); } catch(e){}
-    RTE = r.words.map(w => ({ text: w.text, reading: w.reading, category: w.category, options: w.options || [] }));
+    RTE = r.words.map(w => ({ text: w.text, reading: w.reading, category: w.category, options: w.options || [], exp: w.exp || '' }));
     $('rtPass').value = r.passage || ''; $('rtGenN').value = RTE.length;
     if (r.kind === 'nt') { $('rtP1w').value = r.p1w || 1; RTP2 = r.p2items.map(x => ({ note: x.note, ind: x.ind, type: x.type, max: x.max, steps: x.steps, answer: x.answer, partial: x.partial, label: x.label || '', key: x.key || '', given: x.given || '', words: x.words || '', w: x.w || 1, q: x.q || '', prompt: x.prompt || '', lim: x.lim || '' })); }
     else { RTP2 = r.p2items.map(x => ({ answer: x.answer, partial: x.partial, note: x.note })); $('rtP2Max').value = r.p2max || 2; }
@@ -2639,7 +2755,7 @@ function loadXLSX(){
 </script>
 
 <script>
-window.__VER = window.__VER || {}; window.__VER.Js2 = '2569-12-24b';
+window.__VER = window.__VER || {}; window.__VER.Js2 = '2569-12-25b';
 /* ---------- \u0e44\u0e2d\u0e04\u0e2d\u0e19\u0e19\u0e48\u0e32\u0e23\u0e31\u0e01 ---------- */
 const ICO_FLOWER = '<svg class="ico-f" viewBox="0 0 24 24" aria-hidden="true"><g fill="#FF8FB8"><circle cx="12" cy="6.2" r="4"/><circle cx="17.6" cy="10.2" r="4"/><circle cx="15.4" cy="16.8" r="4"/><circle cx="8.6" cy="16.8" r="4"/><circle cx="6.4" cy="10.2" r="4"/></g><circle cx="12" cy="12" r="3.4" fill="#FFD45C"/></svg>';
 const ICO_BUD = '<svg class="ico-f" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="#F3E3E8"/><path d="M9 12h6" stroke="#C2333F" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -3818,7 +3934,7 @@ async function formXlsx(spec){
 </script>
 
 <script>
-window.__VER = window.__VER || {}; window.__VER.Js3 = '2569-12-24b';
+window.__VER = window.__VER || {}; window.__VER.Js3 = '2569-12-25b';
 /* ---------- \u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e34\u0e40\u0e17\u0e28\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32\u0e1e\u0e34\u0e40\u0e28\u0e29 ---------- */
 const SPS = { tab: '', year: '', meta: null, me: null, ov: null, pub: null, edit: null, q: '', net: '', flt: '', kbCat: '' };
 const SP_TABS = [
@@ -4416,11 +4532,11 @@ if (!BOOT.embed) (async () => { const t = store.get(); if (!t) return; try { con
 </script>
 
 <script>(() => { const m = [['Js1', 'roomCards'], ['Js4', 'importExamDocx'], ['Js2', 'renderGrid'], ['Js3', 'spLoad']].filter(([n, f]) => typeof window[f] !== 'function').map(([n]) => n);
-  const V = '2569-12-24b', old = ['Js1', 'Js2', 'Js3', 'Js4'].filter(n => !m.includes(n) && (window.__VER || {})[n] !== V);
+  const V = '2569-12-25b', old = ['Js1', 'Js2', 'Js3', 'Js4'].filter(n => !m.includes(n) && (window.__VER || {})[n] !== V);
   if (m.length) window.dispatchEvent(new ErrorEvent('error', { message: 'ไฟล์สคริปต์ ' + m.join(', ') + ' ทำงานไม่ได้' }));
   if (m.includes('Js4')) setTimeout(() => { try {
     // ตรวจว่าโค้ด Js4 ที่ Google ส่งมาตรงกับไฟล์ต้นฉบับหรือไม่ แล้วบอกบรรทัดแรกที่ไม่ตรง
-    const H = ["1505","69890b0c","b6bf2e1c","3fe6e90a","6542e76","b9afcbc3","79b09a23","8a73fddb","41a105ae","307ee0bf","82be37d0","102f425f","2b5d8","6594d085","b2e56b27","c203c7b1","803200c2","5424a632","a82e12b2","9f1303f","2e6ae950","3d7118e4","e7d73842","70482ae3","3fc6b83e","2b5d8","93cca0ac","9eeb17a0","d2bd51df","f65f9aec","c9581565","7e270616","2b5d8","4843cab9","ba29ab89","b3b1df8","1cdafd40","4c1b74fc","9d8de51f","ff7a1551","2b5d8","58eb03ed","eeb85c34","1cdafd40","1e4a2788","2b5d8","a0a85550","b38e95a6","8bf712d7","f0634e1e","68cf6461","e36df36c","4d44349f","88093601","92433a8d","3ba5b326","e156817e","47b6293c","b6c44ef4","bfbb46b","5b33ff3e","4c237a9d","19f5efa1","2b5d8","90b722cd","ef15b543","cbc50e59","1988381f","2a0965d3","caeb758","8e74a090","d3e235db","32e3b8e4","2b5d8","8c37e842","b62ad769","e9fa54c0","23b9e77","77a6d0e3","23282c0f","31f2088c","a4ba18ce","c5fa1b22","3ab6f301","8dcd3de0","5b8f12bd","a06e136d","7fd787e","72da0d39","f2845fd2","602a6af5","4a5399c0","80e86371","c70cc2d8","348c5521","116f2f79","7a9d95db","f49c4e54","b8626d8","c20e3160","ebbbbb0f","55123ca5","113364db","2b5d8","291aec03","7cb7187c","783074ee","e6dea513","6ff18023","988d77f8","1cb1a341","eb56ced8","af33d75e","13b81f1e","ea30f889","59bfe36a","d1c766a0","50b43b2e","97b5cae6","5f20c5f3","2539c9ec","8bf029e","623c372b","74eff800","3fc6b83e","b24d224f","2b5d8","62386a47","3a1e22c1","ac854d63","b27c49f1","2bb581d5","d97fdd51","4d785ca3","a51d360f","453401d6","f6e65f2e","200a7353","f843f0e7","9411faee","fa883efe","364b88b5","5a9d7d8","62543c40","b8626d8","cc588a02","2b5d8","eafa6d11","f670b045","e26c192e","db2cfdab","108f1947","fd77f390","942cfeec","b64ce9a2","f11f0602","57b438e3","e2156362","26c9310f","5c4fbe14","b3df75be","1a55f303","62f09c31","5b0c597c","f5890fa9","5e9d193d","5a9d7d8","b8626d8","107d09fa","2b5d8","f5e9e555","35f78e2b","287cfa8f","66d53f8c","e10df8ac","7e6f1f1a","fc7cfbfe","80be2ec4","fa417d4c","57c89f3","d0b0560a","f917db55","fab07dd0","273e83c6","b5354f7d","464b0f33","5b0c597c","cf434d46","7a7f2cd8","ab5a6741","2c946bd4","5a9d7d8","720afd77","30d34a40","9b340d76","a7c86ab2","1f2c7dfb","219c87c","59ade046","b62742b7","9d13e6b1","bd89a546","e33f0528","4a7d9059","800ecd4","640c9198","29ba1014","695d96a1","6d145bc8","e0ad60a9","76b55d68","1e552b3d","2f434732","2a136f9c","f3c8672f","42c18e76","5a9d7d8","78c33979","4621397c","999e3d48","2191dfbe","6324638d","b754d9ff","b8626d8","a2bfc2cf","f1fb5297","f664ace6","c14311e9","107d09fa","2b5d8","1505","a7274b30","653170ce","57e7621e","b01bcfd7","6b88a38c","4efcb9eb","bf650e07","f2e6387d","88158de3","a586aaba","568168d4","4773d4ba","c6ff179a","88fea21d","8f2a1065","c8b8b842","5b62595","661758ef","e9d0b4d","a55c6043","52ec4db4","707f5a4d","aa9fc8fb","b334b615","d33e1cc8","1cb52d77","c2a74dc0","8c0fabaa","5ab402a","310adc7f","a1608037","636cc840","aa9fc8fb","a6504e07","5b434e08","b8626d8","d050ea71","d1d75bde","83b30a3d","2c529cee","107d09fa","2b5d8","e7c44a7b","a2760c12","85f38a93","27ab630c","412237f1","d7a24834","38aa272e","2b5d55b2","1ab82872","bc283c6b","71e56352","fddc2491","5a8edc34","c614f2a1","fa9eff7e","9b61f040","c45e80fb","b124f0bd","35be7a50","a3dfd10c","6f47c2c1","106f47dd","4941a0fe","cc55a902","c14b4222","36242faa","8ce91bc4","7c4b01e3","531707f1","63eaf9b2","158fa46c","d0accde9","1aef30a5","bbc66f3e","40152bcd","6aaf91f9","eb85a680","4569b4af","b5c70bf3","e58f7716","11c45945","65e399b1","8f6bd2c5","51914b38","b325586f","45e643e7","41b7a9d6","ed53989","ea93a2da","6e285841","c4443a8a","9bd464b3","50a5fa8c","9653c05f","255a471a","861ac9a7","2f50cf62","ec74b52f","8d86fd52","c66c7fec","d87e6d0","6be0ff54","5a9d7d8","6fd76897","6d085ca7","333412e0","84125388","b28f55f0","6be0ff54","5a9d7d8","3f1dabeb","349e99d6","e186cced","562b77b1","3d2e1b91","b9473d93","5ab402a","ad7018c4","85c54386","41ffeb38","f1da5c6b","387eb652","d050ea71","4dfc908","c24a76b9","107d09fa","2b5d8","8a0d8d8b","2dbc4f2e","ab4c94f6","821946fa","ebfe2849","5e168e5b","1e34c5b1","2e167889","4fb8d920","2b5d8","18ebb0a5","74ec9b99","a01e4274","46ff3a43","c2967001","6de64470","3dd66e62","cc44a438","b8626d8","2ebb0029","2b5d8","1505","7b9905bc","9556d6ec","bf9840b7","6d47ca48","6df8b5f6","3fcdbaa2","c7c4a974","485aa26f","22ff37a3","f5436692","e7aa52b2","1252f49","e18d3120","7ae824d5","99b9d7d0","32f00c01","da460a2f","d8d26442","ff2ae79d","21e1bdb5","7d9d45b5","aac6742c","fd7de0ce","a86c0af2","c51f4d1b","7e002cc8","f77d7f08","ae39b756","d865d862","f6052447","d447ab46","1a5389ab","a3b3b463","df7a6732","55fda14d","d0a5c3ec","e86bd81b","b103aee5","f39bb7f0","da333e0d","a85f0a5e","ad7525b8","a71b5f31","cf8966d","62b79148","bbe07599","5df149e8","426b2925","7a49c4f9","4b923620","698f3e82","dcf6feac","22c4cd29","f0ae51f","5a9d7d8","4f532c70","68c5dc74","225e3608","de788ed5","5a9d7d8","7cd5e366","9e6cc93f","6731f326","fbfd4b38","4bd27800","fd14c95f","cdf7d178","9f71a55e","ba09e775","e0f79b0","3f9642ce","dc040558","a0598abe","10089e11","4a9ebda8","1519ccf8","a190c32f","ba09e775","eca948f8","b8626d8","4067e4c1","b1377322","84ad861c","a4335276","cce81526","1bf43d7d","63b3c26a","15b34028","6aa92b7e","15a40d94","5ab402a","41b2e9ae","8d9f0bb0","4fe3c0c0","39d35c60","47507f6a","da9a722f","5ab402a","a48f06f2","b4dfdd67","6b7d26de","7f4180e6","95070665","5ab402a","5ccecf5b","936a4223","48f6672c","7830126","5797c2ef","5edf838f","e95b6909","44f8d429","b66bffb4","41020e8f","bcf45d58","177f312a","a4d00ca0","b8626d8","c4f6dea2","107d09fa","2b5d8","1505","f0148bb0","7773e876","c242457","f92fdfc6","aa26dc1c","ac307f1d","1cb1a341","ee2d7ab9","e44fd933","4aece151","d1fec6fd","1ea816e5","636c899","3fbb1007","2a5e0e2b","d040720","ffb8945b","2722c63c","aae47eda","7bde2de3","448daebc","6f3b393f","59890a0b","e3c49208","1fdfefab","f655dfeb","6be0ff54","5a9d7d8","5318b6fc","ba023c92","7600168b","b3ae1209","b6113fdb","2b9871ab","1a8bc6c3","7011d2a","c480d9ff","4cdc054","162754d4","f177fffe","ba4966a4","5233115a","7d8e2350","1e4ec1ed","2b5d8","9784eb5f","7f5d9634","a903bb7a","36905a5a","d731e173","2b5d8","1505","77d8d63d","2c39bf60","620a2ebd","499ffee1","fca6d507","fd993f19","5713e996","2c180075","1572e2d8","73826997","92c3ec95","b4ec6b74","34f43f4","67cbae35","89437fe4","b21d99be","cf70cbe9","4016e63c","b621fe04","2b5d8","1505","1505"], sc = [...document.scripts].find(x => x.textContent.includes("__VER.Js4")), hh = l => { let x = 5381; for (const c of l) x = (Math.imul(x, 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(16); };
+    const H = ["1505","6988872d","b6bf2e1c","3fe6e90a","6542e76","b9afcbc3","79b09a23","8a73fddb","41a105ae","307ee0bf","82be37d0","102f425f","2b5d8","6594d085","b2e56b27","c203c7b1","803200c2","5424a632","a82e12b2","2c4a87d0","2e6ae950","3d7118e4","e7d73842","70482ae3","3fc6b83e","2b5d8","93cca0ac","9eeb17a0","d2bd51df","f65f9aec","c9581565","7e270616","2b5d8","4843cab9","ba29ab89","b3b1df8","1cdafd40","4c1b74fc","9d8de51f","ff7a1551","2b5d8","58eb03ed","eeb85c34","1cdafd40","1e4a2788","2b5d8","a0a85550","b38e95a6","8bf712d7","f0634e1e","68cf6461","e36df36c","4d44349f","88093601","92433a8d","3ba5b326","e156817e","47b6293c","b6c44ef4","bfbb46b","5b33ff3e","4c237a9d","19f5efa1","2b5d8","235f75c0","1eea3424","90b722cd","ef15b543","cbc50e59","1988381f","46c66c94","5f9f759f","b62363cd","8e74a090","d3e235db","32e3b8e4","2b5d8","8c37e842","b62ad769","e9fa54c0","23b9e77","77a6d0e3","23282c0f","31f2088c","a4ba18ce","c5fa1b22","3ab6f301","8dcd3de0","5b8f12bd","a06e136d","7fd787e","72da0d39","f2845fd2","602a6af5","4a5399c0","80e86371","c70cc2d8","348c5521","116f2f79","7a9d95db","f49c4e54","b8626d8","c20e3160","ebbbbb0f","55123ca5","113364db","2b5d8","291aec03","7cb7187c","783074ee","e6dea513","6ff18023","988d77f8","1cb1a341","eb56ced8","af33d75e","13b81f1e","ea30f889","59bfe36a","d1c766a0","50b43b2e","97b5cae6","5f20c5f3","2539c9ec","8bf029e","623c372b","74eff800","3fc6b83e","b24d224f","2b5d8","62386a47","3a1e22c1","ac854d63","b27c49f1","2bb581d5","d97fdd51","4d785ca3","a51d360f","453401d6","f6e65f2e","200a7353","f843f0e7","9411faee","fa883efe","364b88b5","5a9d7d8","62543c40","b8626d8","cc588a02","2b5d8","eafa6d11","f670b045","e26c192e","db2cfdab","108f1947","fd77f390","942cfeec","b64ce9a2","f11f0602","57b438e3","e2156362","26c9310f","5c4fbe14","b3df75be","1a55f303","62f09c31","5b0c597c","f5890fa9","5e9d193d","5a9d7d8","b8626d8","107d09fa","2b5d8","f5e9e555","35f78e2b","287cfa8f","66d53f8c","e10df8ac","7e6f1f1a","fc7cfbfe","80be2ec4","fa417d4c","57c89f3","d0b0560a","f917db55","fab07dd0","273e83c6","b5354f7d","464b0f33","5b0c597c","cf434d46","7a7f2cd8","ab5a6741","2c946bd4","5a9d7d8","720afd77","30d34a40","9b340d76","a7c86ab2","1f2c7dfb","219c87c","59ade046","b62742b7","9d13e6b1","bd89a546","e33f0528","4a7d9059","800ecd4","640c9198","29ba1014","695d96a1","6d145bc8","e0ad60a9","76b55d68","1e552b3d","2f434732","2a136f9c","f3c8672f","42c18e76","5a9d7d8","78c33979","4621397c","999e3d48","2191dfbe","6324638d","b754d9ff","b8626d8","a2bfc2cf","f1fb5297","f664ace6","c14311e9","107d09fa","2b5d8","1505","a7274b30","653170ce","57e7621e","b01bcfd7","6b88a38c","4efcb9eb","bf650e07","f2e6387d","88158de3","a586aaba","568168d4","4773d4ba","c6ff179a","88fea21d","8f2a1065","c8b8b842","5b62595","661758ef","e9d0b4d","a55c6043","52ec4db4","707f5a4d","aa9fc8fb","b334b615","d33e1cc8","1cb52d77","c2a74dc0","8c0fabaa","5ab402a","310adc7f","a1608037","636cc840","aa9fc8fb","a6504e07","5b434e08","b8626d8","d050ea71","d1d75bde","83b30a3d","2c529cee","107d09fa","2b5d8","e7c44a7b","a2760c12","85f38a93","27ab630c","412237f1","d7a24834","38aa272e","2b5d55b2","1ab82872","bc283c6b","71e56352","fddc2491","5a8edc34","c614f2a1","fa9eff7e","9b61f040","c45e80fb","b124f0bd","35be7a50","a3dfd10c","6f47c2c1","106f47dd","4941a0fe","cc55a902","c14b4222","36242faa","8ce91bc4","7c4b01e3","531707f1","63eaf9b2","158fa46c","d0accde9","1aef30a5","bbc66f3e","40152bcd","6aaf91f9","eb85a680","4569b4af","b5c70bf3","e58f7716","11c45945","65e399b1","8f6bd2c5","51914b38","b325586f","45e643e7","41b7a9d6","ed53989","ea93a2da","6e285841","c4443a8a","9bd464b3","50a5fa8c","9653c05f","255a471a","861ac9a7","2f50cf62","ec74b52f","8d86fd52","c66c7fec","d87e6d0","6be0ff54","5a9d7d8","6fd76897","6d085ca7","333412e0","84125388","b28f55f0","6be0ff54","5a9d7d8","3f1dabeb","349e99d6","e186cced","562b77b1","3d2e1b91","b9473d93","5ab402a","ad7018c4","85c54386","41ffeb38","f1da5c6b","387eb652","d050ea71","4dfc908","c24a76b9","107d09fa","2b5d8","8a0d8d8b","2dbc4f2e","ab4c94f6","821946fa","ebfe2849","5e168e5b","1e34c5b1","2e167889","4fb8d920","2b5d8","18ebb0a5","74ec9b99","a01e4274","46ff3a43","c2967001","6de64470","3dd66e62","cc44a438","b8626d8","2ebb0029","2b5d8","1505","7b9905bc","9556d6ec","bf9840b7","6d47ca48","6df8b5f6","3fcdbaa2","c7c4a974","485aa26f","22ff37a3","f5436692","e7aa52b2","1252f49","e18d3120","7ae824d5","99b9d7d0","32f00c01","da460a2f","d8d26442","fff98ae6","3e7b6195","21e1bdb5","7d9d45b5","aac6742c","fd7de0ce","a86c0af2","c51f4d1b","7e002cc8","f77d7f08","ae39b756","d865d862","f6052447","d447ab46","1a5389ab","a3b3b463","df7a6732","55fda14d","d0a5c3ec","e86bd81b","b103aee5","f39bb7f0","da333e0d","a85f0a5e","ad7525b8","a71b5f31","cf8966d","62b79148","bbe07599","5df149e8","426b2925","7a49c4f9","4b923620","698f3e82","dcf6feac","22c4cd29","f0ae51f","5a9d7d8","4f532c70","68c5dc74","225e3608","de788ed5","5a9d7d8","7cd5e366","9e6cc93f","6731f326","fbfd4b38","4bd27800","fd14c95f","cdf7d178","9f71a55e","ba09e775","e0f79b0","3f9642ce","dc040558","a0598abe","10089e11","4a9ebda8","1519ccf8","a190c32f","ba09e775","eca948f8","b8626d8","4067e4c1","b1377322","84ad861c","a4335276","cce81526","1bf43d7d","63b3c26a","15b34028","6aa92b7e","25cb0b14","5ab402a","41b2e9ae","8d9f0bb0","4fe3c0c0","39d35c60","47507f6a","da9a722f","5ab402a","a48f06f2","b4dfdd67","6b7d26de","7f4180e6","ddc658a5","5ab402a","5ccecf5b","936a4223","48f6672c","7830126","5797c2ef","5edf838f","e95b6909","44f8d429","b66bffb4","41020e8f","bcf45d58","177f312a","a4d00ca0","b8626d8","c4f6dea2","107d09fa","2b5d8","1505","f0148bb0","7773e876","c242457","f92fdfc6","aa26dc1c","ac307f1d","1cb1a341","ee2d7ab9","e44fd933","4aece151","d1fec6fd","1ea816e5","636c899","3fbb1007","2a5e0e2b","d040720","ffb8945b","2722c63c","bcc84c13","7bde2de3","448daebc","6f3b393f","59890a0b","e3c49208","1fdfefab","f655dfeb","6be0ff54","5a9d7d8","5318b6fc","ba023c92","73682e24","b3ae1209","b6113fdb","2b9871ab","1a8bc6c3","7011d2a","c480d9ff","4cdc054","162754d4","f177fffe","ba4966a4","5233115a","7d8e2350","1e4ec1ed","2b5d8","9784eb5f","7f5d9634","a903bb7a","36905a5a","d731e173","2b5d8","1505","77d8d63d","2c39bf60","620a2ebd","499ffee1","fca6d507","fd993f19","5713e996","2c180075","1572e2d8","73826997","92c3ec95","b4ec6b74","34f43f4","67cbae35","89437fe4","b21d99be","cf70cbe9","4016e63c","b621fe04","2b5d8","1505","1505"], sc = [...document.scripts].find(x => x.textContent.includes("__VER.Js4")), hh = l => { let x = 5381; for (const c of l) x = (Math.imul(x, 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(16); };
     if (!sc) return; const L = sc.textContent.split('\n'); let bad = -1; for (let i = 0; i < Math.max(L.length, H.length); i++) if (hh(L[i] || '') !== H[i]) { bad = i; break; }
     let msg = 'Js4: ' + L.length + '/' + H.length + ' บรรทัด'; try { new Function(sc.textContent); msg += ' คอมไพล์ผ่าน'; } catch (e) { msg += ' ' + e.message; }
     if (bad > -1) msg += ' | บรรทัดแรกที่ไม่ตรง: ' + (bad + 1) + ' → ' + JSON.stringify((L[bad] || '').slice(0, 160));
